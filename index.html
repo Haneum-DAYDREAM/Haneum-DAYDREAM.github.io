@@ -257,16 +257,16 @@
 
   /* today */
   .today{width:100%;text-align:left;display:block}
-  .today .body{padding:9px 11px 10px;min-height:56px}
+  .today .body{padding:8px 11px 9px;min-height:42px}
   .lyric{
-    font-family:var(--px9);font-weight:400;font-size:18px;line-height:1.36;
-    letter-spacing:0;color:#2E4457;min-height:38px;
+    font-family:var(--px9);font-weight:400;font-size:11px;line-height:1.55;
+    letter-spacing:0;color:#2E4457;min-height:19px;
     transition:opacity .18s ease,transform .18s ease;
   }
-  .lyric.ko{font-family:var(--px9);font-weight:400;font-size:18px;line-height:1.36}
+  .lyric.ko{font-family:var(--px9);font-weight:400;font-size:11px;line-height:1.55}
   .today.swap .lyric{opacity:0;transform:translateY(-4px)}
   .lyric-src{
-    margin-top:6px;font-family:var(--px);font-size:8.5px;color:#8FA8BA;
+    margin-top:5px;font-family:var(--px);font-size:8.5px;color:#8FA8BA;
     letter-spacing:.03em;transition:opacity .18s ease;
   }
   .today.swap .lyric-src{opacity:0}
@@ -325,6 +325,37 @@
     position:absolute;left:0;top:0;bottom:0;width:0;
     background:linear-gradient(90deg,#8FC8EC,var(--rose));
     transition:width .2s linear;
+  }
+  /* 애플뮤직 곡일 때: 링크 + 출처(songs.md) */
+  .bgm-apple{
+    display:flex;flex-direction:column;gap:2px;padding:5px 7px 6px;
+    background:#F7FCFF;border:1px dashed #C6E0F3;border-radius:2px;
+  }
+  .bgm-apple[hidden]{display:none}
+  .bgm-apple a{
+    font-family:var(--px);font-size:8.5px;line-height:1.3;color:var(--rose-d);
+    text-decoration:none;letter-spacing:.01em;
+  }
+  .bgm-apple a:hover{text-decoration:underline}
+  .bgm-apple small{
+    font-family:'PretendardMy','Pretendard',sans-serif;font-size:8px;line-height:1.35;
+    color:#93A9BA;letter-spacing:.005em;
+  }
+  /* BGM / 애플뮤직 30초 미리듣기 전환 */
+  .bgm-chips{display:flex;gap:4px}
+  .bgm-chip{
+    flex:1 1 0;min-width:0;height:21px;padding:0 4px;border-radius:2px;
+    background:linear-gradient(180deg,#FFFFFF,#EEF8FE);border:1px solid var(--butter-line);
+    font-family:var(--px);font-size:8px;line-height:1;color:#4C7A9C;
+    display:flex;align-items:center;justify-content:center;white-space:nowrap;
+    box-shadow:inset 0 1px 0 #fff,0 1px 0 #DCEBF7;
+    transition:background .15s ease,color .15s ease,transform .12s ease;
+  }
+  .bgm-chip:hover{transform:translateY(-1px)}
+  .bgm-chip:active{transform:scale(.97)}
+  .bgm-chip[aria-pressed="true"]{
+    background:linear-gradient(180deg,#7CC0E6,var(--rose-d));border-color:#2A6C9A;
+    color:#fff;text-shadow:0 1px 0 #1F5C86;
   }
 
   /* ───────── room ───────── */
@@ -560,8 +591,8 @@
     .p-name{font-size:11px}
     .p-count{font-size:9.5px}
     .p-note{font-size:11px;padding:8px 12px 9px}
-    .lyric{font-size:18px;min-height:50px}
-    .lyric.ko{font-size:18px}
+    .lyric{font-size:11px;min-height:34px}
+    .lyric.ko{font-size:11px}
     .lyric-src{font-size:9px}
     .bgm .body{padding:10px 12px 11px}
     .bgm-meta b{font-size:10px}
@@ -800,7 +831,7 @@
                     <b id="bgmTrack">미니홈피 BGM</b>
                     <i id="bgmSrc">오르골 루프 · 약 21초</i>
                   </div>
-                  <button type="button" class="bgm-next" id="bgmNext" aria-label="다음 곡 (랜덤 전환)" title="다음 곡">
+                  <button type="button" class="bgm-next" id="bgmNext" aria-label="다음 미리듣기 곡" title="다음 곡">
                     <svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M0.6 0.6 5.2 5 0.6 9.4zM5.2 0.6 9.4 5 5.2 9.4z"/></svg>
                   </button>
                   <button type="button" class="bgm-play" id="bgmBtn" aria-pressed="false" aria-label="BGM 재생">
@@ -808,6 +839,14 @@
                   </button>
                 </div>
                 <div class="bgm-bar" aria-hidden="true"><i id="bgmBar"></i></div>
+                <div class="bgm-apple" id="bgmAppleInfo" hidden>
+                  <a id="bgmLink" href="https://music.apple.com/us/album/daydream/1888138163" target="_blank" rel="noopener">Apple Music에서 듣기 ↗</a>
+                  <small>Preview provided courtesy of iTunes</small>
+                </div>
+                <div class="bgm-chips" role="group" aria-label="BGM 선택">
+                  <button type="button" class="bgm-chip" id="bgmChipMini" aria-pressed="true">미니홈피 BGM</button>
+                  <button type="button" class="bgm-chip" id="bgmChipApple" aria-pressed="false">애플뮤직 30초 미리듣기</button>
+                </div>
                 <audio id="bgmAudio" preload="none" playsinline loop></audio>
               </div>
             </div>
@@ -923,7 +962,7 @@
       no: "02", title: "Haneumcraft", kind: "미니 게임 · 한음이 키우기",
       desc: "한음이 키우기! 총 다섯 개의 엔딩을 모아보세요",
       meta: "Bambiz Edition · pixel handheld",
-      img: "art/web/craft.jpg", pos: "50% 24%",
+      img: "art/web/craft.jpg", pos: "50% 50%",
       url: "https://haneum-daydream.github.io/haneum-tamagotchi/"
     },
     {
@@ -1077,7 +1116,12 @@
     else if (e.key === "ArrowLeft") { render((current + 3) % 4); }
   });
 
-  /* ── 방문자 수 · abacus 카운터 (키 없이 쓰는 무료 카운터, CORS 허용) ── */
+  /* 미니앱인지 — window.initialData는 앱이 /api/load 답을 넣어 두는 값 */
+  var IS_MINIAPP = (typeof window.initialData !== "undefined") ||
+                   location.protocol === "pickle:" ||
+                   !/github\.io$/.test(location.hostname);
+
+  /* ── 방문자 수 · 미니앱은 app.py(api/visit)를 거쳐, 웹은 abacus를 바로 부른다 ── */
   var todayNum = $("#todayNum"), totalNum = $("#totalNum"), countLine = $("#pCount"),
       COUNTER_BASE = "https://abacus.jasoncameron.dev",
       COUNTER_NS = "haneum-daydream.github.io",
@@ -1123,6 +1167,36 @@
     });
   }
 
+  /* 미니앱: 백엔드(app.py)가 abacus를 대신 불러 오늘·전체를 한 번에 돌려준다 */
+  function visitViaBackend() {
+    var opts = { method: "POST", cache: "no-store", headers: { Accept: "application/json" } },
+        ctl = null, timer = null;
+    if (typeof AbortController === "function") { ctl = new AbortController(); opts.signal = ctl.signal; }
+    timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    return fetch("api/visit", opts).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error("visit HTTP " + r.status);
+      return r.json();
+    }).then(function (d) {
+      var today = (d && typeof d.today === "number") ? d.today : null,
+          total = (d && typeof d.total === "number") ? d.total : null;
+      if (today === null && total === null) throw new Error("visit payload");
+      return { today: today, total: total };
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  /* 방문 1회 집계 — 환경에 따라 길만 다르고, 오르는 카운터는 웹과 같은 것 */
+  function bumpVisit() {
+    if (IS_MINIAPP) return visitViaBackend();
+    return Promise.all([
+      bumpCounter("myroom-today-" + kstDateKey()),
+      bumpCounter("myroom-total")
+    ]).then(function (v) { return { today: v[0], total: v[1] }; });
+  }
+
   (function visitorCounts() {
     var key = kstDateKey(),
         cache = readCountCache(),
@@ -1134,37 +1208,44 @@
     paintCount(totalNum, total, true);
     countLine.title = "방문할 때마다 오늘·전체 방문 수가 올라가요";
 
-    /* 2) 실제 카운터 호출 — 페이지를 열 때마다 오늘·전체 +1 */
-    function settle(el, promise, field) {
-      promise.then(function (value) {
-        paintCount(el, value, false);
-        cache = readCountCache();
-        if (field === "total") { cache.total = value; cache.date = cache.date || key; }
-        else { cache.today = value; cache.date = key; }
-        writeCountCache(cache);
-      }, function () {
-        /* 실패해도 레이아웃은 그대로 — 마지막 값 또는 -- 유지 */
-        el.classList.add("stale");
-        countLine.title = "방문자 카운터에 연결하지 못했어요 · 마지막으로 확인된 값";
-      });
+    /* 2) 실제 카운터 호출 — 방문할 때마다 오늘·전체 +1 */
+    function fail() {
+      /* 실패해도 레이아웃은 그대로 — 마지막 값 또는 -- 유지 */
+      todayNum.classList.add("stale");
+      totalNum.classList.add("stale");
+      countLine.title = "방문자 카운터에 연결하지 못했어요 · 마지막으로 확인된 값";
     }
-    settle(todayNum, bumpCounter("myroom-today-" + key), "today");
-    settle(totalNum, bumpCounter("myroom-total"), "total");
+
+    bumpVisit().then(function (d) {
+      cache = readCountCache();
+      if (typeof d.today === "number") {
+        paintCount(todayNum, d.today, false);
+        cache.today = d.today;
+        cache.date = key;
+      }
+      if (typeof d.total === "number") {
+        paintCount(totalNum, d.total, false);
+        cache.total = d.total;
+      }
+      writeCountCache(cache);
+      if (typeof d.today !== "number" && typeof d.total !== "number") fail();
+    }, fail);
   })();
 
-  /* ── BGM · 미니홈피 오르골 루프가 기본, '다음 곡'으로 Apple Music 30초 미리듣기 ──
-     미니앱은 바깥 주소를 막아 두므로 이 파일에 함께 들어가는 오르골 루프가 실제로 나는 소리예요. */
-  var MINIHOME_BGM = { no: "", name: "미니홈피 BGM", url: "bgm_minihome.mp3", src: "오르골 루프 · 약 21초", local: true };
+  /* ── BGM · 기본은 미니홈피 오르골 루프, '애플뮤직 30초 미리듣기'를 누르면 DAYDREAM 트랙 ──
+     미니앱은 바깥 주소를 막아 두어서, 미리듣기는 앱이 대신 받아 주는 이름(preview/apple/us/{trackId}.m4a)을 쓰고
+     웹(GitHub Pages)에서는 previewUrl을 그대로 쓴다. */
+  var MINIHOME_BGM = { local: true, no: "", name: "미니홈피 BGM", file: "bgm_minihome.mp3", desc: "오르골 루프 · 약 21초" };
   var PREVIEWS = [
-    { no: "01", name: "Imagine", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/20/07/ed/2007eda4-1b04-bb6c-81d2-397cc551fbf3/mzaf_2105301224738420265.plus.aac.p.m4a" },
-    { no: "02", name: "Daydream", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e7/80/99/e780996d-3624-4efc-1e23-1e936064cd9c/mzaf_18031146055607278330.plus.aac.p.m4a" },
-    { no: "03", name: "Kingdom come", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/be/fe/a9befecb-a599-438a-49dd-33d80caeb03d/mzaf_13103528831597075870.plus.aac.p.m4a" },
-    { no: "04", name: "WANNA", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/f7/f7/41f7f7ac-b7ec-45c1-a74d-2320693d6525/mzaf_5436949511004222734.plus.aac.p.m4a" },
-    { no: "05", name: "Hélas (why do we live)", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/5f/6e/345f6ef6-3517-d6c5-06f5-06d46f8c7562/mzaf_10027740665379354301.plus.aac.p.m4a" },
-    { no: "06", name: "Only 1", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bb/f5/42/bbf54223-4ee9-57e1-eea6-7a4d9333add0/mzaf_1939758316834120166.plus.aac.p.m4a" },
-    { no: "07", name: "Imperfect", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/97/30/8c97305b-84cd-4dc7-22d1-c630988b512a/mzaf_13270098939923255777.plus.aac.p.m4a" },
-    { no: "08", name: "After the dream", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/12/74/8e127486-5668-3230-5a5c-93447cff50e6/mzaf_1832392865269403821.plus.aac.p.m4a" },
-    { no: "09", name: "MidsummerNight", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/0f/c3/470fc390-ba11-b5ba-54d8-e0438427082c/mzaf_12581048267976257322.plus.aac.p.m4a" }
+    { no: "01", name: "Imagine", trackId: "1888138167", view: "https://music.apple.com/us/album/imagine/1888138163?i=1888138167&uo=4", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/20/07/ed/2007eda4-1b04-bb6c-81d2-397cc551fbf3/mzaf_2105301224738420265.plus.aac.p.m4a" },
+    { no: "02", name: "Daydream", trackId: "1888138171", view: "https://music.apple.com/us/album/daydream/1888138163?i=1888138171&uo=4", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e7/80/99/e780996d-3624-4efc-1e23-1e936064cd9c/mzaf_18031146055607278330.plus.aac.p.m4a" },
+    { no: "03", name: "Kingdom come", trackId: "1888138265", view: "https://music.apple.com/us/album/kingdom-come/1888138163?i=1888138265&uo=4", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/be/fe/a9befecb-a599-438a-49dd-33d80caeb03d/mzaf_13103528831597075870.plus.aac.p.m4a" },
+    { no: "04", name: "WANNA", trackId: "1888138269", view: "https://music.apple.com/us/album/wanna/1888138163?i=1888138269&uo=4", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/f7/f7/41f7f7ac-b7ec-45c1-a74d-2320693d6525/mzaf_5436949511004222734.plus.aac.p.m4a" },
+    { no: "05", name: "Hélas (why do we live)", trackId: "1888138273", view: "https://music.apple.com/us/album/h%C3%A9las-why-do-we-live/1888138163?i=1888138273&uo=4", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/5f/6e/345f6ef6-3517-d6c5-06f5-06d46f8c7562/mzaf_10027740665379354301.plus.aac.p.m4a" },
+    { no: "06", name: "Only 1", trackId: "1888138278", view: "https://music.apple.com/us/album/only-1/1888138163?i=1888138278&uo=4", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bb/f5/42/bbf54223-4ee9-57e1-eea6-7a4d9333add0/mzaf_1939758316834120166.plus.aac.p.m4a" },
+    { no: "07", name: "Imperfect", trackId: "1888138282", view: "https://music.apple.com/us/album/imperfect/1888138163?i=1888138282&uo=4", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/97/30/8c97305b-84cd-4dc7-22d1-c630988b512a/mzaf_13270098939923255777.plus.aac.p.m4a" },
+    { no: "08", name: "After the dream", trackId: "1888138287", view: "https://music.apple.com/us/album/after-the-dream/1888138163?i=1888138287&uo=4", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/12/74/8e127486-5668-3230-5a5c-93447cff50e6/mzaf_1832392865269403821.plus.aac.p.m4a" },
+    { no: "09", name: "MidsummerNight", trackId: "1888138290", view: "https://music.apple.com/us/album/midsummernight/1888138163?i=1888138290&uo=4", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/0f/c3/470fc390-ba11-b5ba-54d8-e0438427082c/mzaf_12581048267976257322.plus.aac.p.m4a" }
   ];
   var TRACKS = [MINIHOME_BGM].concat(PREVIEWS);
 
@@ -1172,33 +1253,42 @@
       bgmState = $("#bgmState"), bgmIcon = $("#bgmIcon"),
       bgmTrack = $("#bgmTrack"), bgmSrc = $("#bgmSrc"),
       bgmBar = $("#bgmBar"), bgmAudio = $("#bgmAudio"),
-      trackIdx = -1, bgmOn = false;
+      bgmAppleInfo = $("#bgmAppleInfo"), bgmLink = $("#bgmLink"),
+      bgmChipMini = $("#bgmChipMini"), bgmChipApple = $("#bgmChipApple"),
+      trackIdx = -1, bgmOn = false, userPickedSound = false;
 
   var ICON_PLAY = '<path d="M1.5 0.5 9 5 1.5 9.5z"/>',
-      ICON_PAUSE = '<path d="M1 0.5h2.6v9H1zM6.4 0.5H9v9H6.4z"/>',
-      PREVIEW_SRC = "Apple Music · 30s preview";
+      ICON_PAUSE = '<path d="M1 0.5h2.6v9H1zM6.4 0.5H9v9H6.4z"/>';
 
-  function trackLabel(t) { return t.no + ". " + t.name; }
+  function trackLabel(t) { return t.local ? t.name : (t.no + ". " + t.name); }
 
-  /* 미리듣기(1번부터) 중에서 한 곡 고르기 — 0번은 미니홈피 BGM */
-  function pickTrack(avoid) {
+  /* 곡의 실제 주소 — 미니홈피 BGM은 함께 들어 있는 mp3, 미리듣기는 환경에 따라 */
+  function trackSrc(t) {
+    if (t.local) return t.file;
+    return IS_MINIAPP ? ("preview/apple/us/" + t.trackId + ".m4a") : t.url;
+  }
+
+  /* 미리듣기 중에서 한 곡 고르기 (0번은 미니홈피 BGM) */
+  function pickPreview(avoid) {
     var i = 1 + Math.floor(Math.random() * PREVIEWS.length);
-    if (PREVIEWS.length > 1) {
-      while (i === avoid) i = 1 + Math.floor(Math.random() * PREVIEWS.length);
-    }
+    while (PREVIEWS.length > 1 && i === avoid) i = 1 + Math.floor(Math.random() * PREVIEWS.length);
     return i;
   }
 
   function paintTrack(i) {
     var t = TRACKS[i];
     trackIdx = i;
-    var label = t.local ? t.name : trackLabel(t);
-    bgmTrack.textContent = label;
-    bgmTrack.title = label;
-    bgmSrc.textContent = t.local ? t.src : PREVIEW_SRC;
+    bgmTrack.textContent = trackLabel(t);
+    bgmTrack.title = trackLabel(t);
+    bgmSrc.textContent = t.local ? t.desc : "애플뮤직 30초 미리듣기";
     bgmAudio.loop = !!t.local;
-    bgmAudio.setAttribute("src", t.url);
+    bgmAudio.setAttribute("src", trackSrc(t));
     bgmBar.style.width = "0%";
+    /* 애플뮤직 곡일 때만 링크·출처를 곁들인다 (songs.md) */
+    bgmAppleInfo.hidden = !!t.local;
+    if (!t.local) bgmLink.href = t.view;
+    bgmChipMini.setAttribute("aria-pressed", String(!!t.local));
+    bgmChipApple.setAttribute("aria-pressed", String(!t.local));
   }
 
   function bgmUI(on) {
@@ -1224,15 +1314,50 @@
 
   function bgmPause() { bgmAudio.pause(); bgmUI(false); }
 
+  /* 곡 바꾸기 — 앞 곡은 즉시 멈춘다 */
+  function selectTrack(i, autoplay) {
+    userPickedSound = true;
+    try { bgmAudio.pause(); bgmAudio.currentTime = 0; } catch (e) {}
+    paintTrack(i);
+    if (autoplay) bgmPlay();
+  }
+
   bgmBtn.addEventListener("click", function () {
+    userPickedSound = true;
     if (bgmAudio.paused) bgmPlay(); else bgmPause();
   });
 
+  /* 다음 곡 — 01번부터 09번까지 차례로 */
   bgmNext.addEventListener("click", function () {
-    var wasOn = bgmOn || !bgmAudio.paused;
-    paintTrack(pickTrack(trackIdx));
-    if (wasOn) bgmPlay();
+    selectTrack(trackIdx < 1 ? 1 : (trackIdx % PREVIEWS.length) + 1, true);
   });
+
+  /* 미니홈피 BGM으로 돌아오기 */
+  bgmChipMini.addEventListener("click", function () {
+    if (trackIdx === 0 && !bgmAudio.paused) { bgmPause(); return; }
+    selectTrack(0, true);
+  });
+
+  /* 애플뮤직 30초 미리듣기 — 처음엔 한 곡 골라 틀고, 이미 미리듣기 중이면 재생/멈춤 */
+  bgmChipApple.addEventListener("click", function () {
+    if (trackIdx > 0) {
+      userPickedSound = true;
+      if (bgmAudio.paused) bgmPlay(); else bgmPause();
+      return;
+    }
+    selectTrack(pickPreview(-1), true);
+  });
+
+  /* 페이지의 첫 터치부터 미니홈피 BGM이 흐르게 — iOS는 사용자 터치 뒤에만 소리를 낸다.
+     BGM·미리듣기 버튼을 먼저 누른 경우엔 그 선택을 그대로 둔다. */
+  function firstGesture() {
+    document.removeEventListener("pointerdown", firstGesture);
+    document.removeEventListener("keydown", firstGesture);
+    if (userPickedSound) return;
+    selectTrack(trackIdx > 0 ? trackIdx : 0, true);
+  }
+  document.addEventListener("pointerdown", firstGesture);
+  document.addEventListener("keydown", firstGesture);
 
   bgmAudio.addEventListener("play", function () { bgmUI(true); });
   bgmAudio.addEventListener("pause", function () { if (!bgmAudio.ended) bgmUI(false); });
@@ -1242,19 +1367,19 @@
     bgmBar.style.width = Math.min(100, (bgmAudio.currentTime / d) * 100).toFixed(2) + "%";
   });
   bgmAudio.addEventListener("ended", function () {
-    /* 미니홈피 BGM은 loop로 이어지고, 30초 미리듣기만 다음 랜덤 곡으로 */
+    /* 미니홈피 BGM은 loop로 이어지고, 30초 미리듣기만 다음 곡으로 */
     if (TRACKS[trackIdx] && TRACKS[trackIdx].local) return;
-    paintTrack(pickTrack(trackIdx));
-    bgmPlay();
+    selectTrack(pickPreview(trackIdx), true);
   });
   bgmAudio.addEventListener("error", function () {
-    var isLocal = TRACKS[trackIdx] && TRACKS[trackIdx].local;
+    var isLocal = TRACKS[trackIdx] && TRACKS[trackIdx].local,
+        wasOn = bgmOn;
     bgmUI(false);
     if (!isLocal) {
-      /* 미니앱 등 바깥 주소가 막힌 곳 — 미니홈피 BGM으로 되돌아가 바로 이어서 재생 */
+      /* 미리듣기를 못 불러오면 미니홈피 BGM으로 되돌아간다 */
       paintTrack(0);
-      bgmSrc.textContent = "여기선 미니홈피 BGM만 나와요";
-      bgmPlay();
+      bgmSrc.textContent = "미리듣기를 불러오지 못해 BGM으로";
+      if (wasOn) bgmPlay();
       return;
     }
     bgmState.textContent = "ERR";
