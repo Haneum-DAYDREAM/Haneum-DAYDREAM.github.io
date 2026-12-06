@@ -7,6 +7,7 @@
 <title>한음이의 마이룸 — Welcome to my daydream.</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 14 2 8a3.6 3.6 0 0 1 5-5l1 1 1-1a3.6 3.6 0 0 1 5 5Z' fill='%234E97CC'/%3E%3C/svg%3E">
 <style>
+  @font-face{font-family:'Galmuri9';src:url('fonts/Galmuri9.woff2') format('woff2');font-weight:400;font-display:swap}
   @font-face{font-family:'Galmuri';src:url('fonts/Galmuri11.woff2') format('woff2');font-weight:400;font-display:swap}
   @font-face{font-family:'Galmuri';src:url('fonts/Galmuri11-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
   @font-face{font-family:'Pretendard';src:url('fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
@@ -258,11 +259,11 @@
   .today{width:100%;text-align:left;display:block}
   .today .body{padding:9px 11px 10px;min-height:56px}
   .lyric{
-    font-family:'Instrument','Pretendard',serif;font-weight:400;font-size:15px;line-height:1.45;
-    letter-spacing:.005em;color:#2E4457;min-height:38px;
+    font-family:'Galmuri9','Galmuri',monospace;font-weight:400;font-size:18px;line-height:1.36;
+    letter-spacing:0;color:#2E4457;min-height:38px;
     transition:opacity .18s ease,transform .18s ease;
   }
-  .lyric.ko{font-family:'Pretendard',sans-serif;font-weight:400;font-size:13.5px;line-height:1.55}
+  .lyric.ko{font-family:'Galmuri9','Galmuri',monospace;font-weight:400;font-size:18px;line-height:1.36}
   .today.swap .lyric{opacity:0;transform:translateY(-4px)}
   .lyric-src{
     margin-top:6px;font-family:'Galmuri',monospace;font-size:8.5px;color:#8FA8BA;
@@ -384,9 +385,6 @@
     filter:drop-shadow(0 1px 0 rgba(255,255,255,.5));
     animation:minimi-bob 3.6s ease-in-out infinite;
   }
-  .minimi::before{ /* 손가락이 닿는 영역을 조금 넓게 */
-    content:"";position:absolute;inset:-9% -26% 0 -26%;
-  }
   .minimi::after{ /* 바닥 접지 그림자 */
     content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);
     width:74%;height:5px;border-radius:50%;
@@ -396,28 +394,6 @@
   @keyframes minimi-bob{
     0%,100%{transform:translateY(0)}
     50%{transform:translateY(-2.5%)}
-  }
-
-  .bubble{
-    position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);
-    width:max-content;max-width:min(190px,40vw);
-    padding:5px 8px 6px;
-    background:#fff;border:2px solid #4E8FC0;border-radius:0;
-    box-shadow:2px 2px 0 rgba(63,120,165,.22);
-    font-family:'Galmuri',monospace;font-size:9.5px;line-height:1.5;color:#2F4E66;
-    text-align:center;word-break:keep-all;
-    animation:bubble-pop .26s cubic-bezier(.2,.8,.3,1.2);
-  }
-  .bubble::after{
-    content:"";position:absolute;left:50%;margin-left:-5px;top:100%;
-    width:10px;height:9px;
-    background:#fff;
-    border-left:2px solid #4E8FC0;border-right:2px solid #4E8FC0;border-bottom:2px solid #4E8FC0;
-  }
-  .bubble[hidden]{display:none}
-  @keyframes bubble-pop{
-    0%{transform:translateX(-50%) scale(.86);opacity:0}
-    100%{transform:translateX(-50%) scale(1);opacity:1}
   }
 
   .sticky{
@@ -463,7 +439,7 @@
   /* status bar */
   .statusbar{
     position:relative;z-index:2;
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    display:flex;align-items:center;justify-content:flex-end;gap:10px;
     padding:6px 12px;background:#F4FAFE;border-top:1px solid var(--line);
     font-family:'Galmuri',monospace;font-size:8.5px;color:#8AA3B5;letter-spacing:.02em;
   }
@@ -561,10 +537,6 @@
     .rings-top i:nth-child(n+7){display:none}
   }
 
-  @media (max-width:359px){
-    .bubble{font-size:9px;padding:4px 7px 5px}
-  }
-
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition-duration:.01ms!important}
   }
@@ -588,8 +560,8 @@
     .p-name{font-size:11px}
     .p-count{font-size:9.5px}
     .p-note{font-size:11px;padding:8px 12px 9px}
-    .lyric{font-size:17px;min-height:50px}
-    .lyric.ko{font-size:14.5px}
+    .lyric{font-size:18px;min-height:50px}
+    .lyric.ko{font-size:18px}
     .lyric-src{font-size:9px}
     .bgm .body{padding:10px 12px 11px}
     .bgm-meta b{font-size:10px}
@@ -598,7 +570,6 @@
     .obj span{font-size:10px}
     .obj i{font-size:9px}
     .minimi{width:10.6%}
-    .bubble{font-size:10.5px;padding:6px 9px 7px;max-width:min(210px,34vw)}
   }
 
   @media (min-width:980px){
@@ -857,7 +828,7 @@
           <div class="roomstage">
             <div class="room-grid">
             <div class="room" id="room">
-              <img src="art/web/room.jpg" alt="한음이의 방 — 책상과 LP, 침대 위 게임기, 케이크와 커피가 놓인 테이블, 벽의 달력과 폴라로이드" width="1254" height="1254">
+              <img src="art/room_pixel_dot_soft2.png" alt="한음이의 방 — 책상과 PC, 침대 위 게임기, 케이크와 커피가 놓인 테이블, 벽의 달력과 폴라로이드" width="1254" height="1254">
 
               <button type="button" class="pin" data-i="0" style="left:13.5%;top:63.5%" aria-label="01 Track Notes 미리 보기">01<span class="pin-tip">Track Notes</span></button>
               <button type="button" class="pin" data-i="1" style="left:78.5%;top:61%" aria-label="02 Haneumcraft 미리 보기">02<span class="pin-tip">Haneumcraft</span></button>
@@ -865,10 +836,9 @@
               <button type="button" class="pin" data-i="3" style="left:21%;top:33.5%" aria-label="04 Today Haneum 미리 보기">04<span class="pin-tip">Today Haneum</span></button>
 
               <!-- 금발 한음이 미니미 -->
-              <button type="button" class="minimi" id="minimi" aria-label="한음이 미니미 — 눌러서 멘트 바꾸기" title="눌러 보세요">
-                <img class="sprite" src="art/minimi.png" alt="" width="176" height="224">
-                <span class="bubble" id="minimiBubble" aria-live="polite">밤비즈 와줘서 고마워 💙</span>
-              </button>
+              <div class="minimi" id="minimi" role="img" aria-label="한음이 미니미 — 금발 한음이 픽셀 캐릭터">
+                <img class="sprite" src="art/minimi_v5.png" alt="" width="328" height="616">
+              </div>
 
               <span class="glow" aria-hidden="true"></span>
             </div>
@@ -905,7 +875,6 @@
     </div>
 
     <div class="statusbar">
-      <span>♥ 비공식 팬 프로젝트 · 팬이 만든 방</span>
       <span>SEOUL, KR <em>2026.12</em></span>
     </div>
 
@@ -953,22 +922,22 @@
       url: "https://haneum-daydream.github.io/daydream-track-notes/"
     },
     {
-      no: "02", title: "Haneumcraft", kind: "미니 게임 · Bambiz Edition",
-      desc: "밤비를 돌보는 작은 핸드헬드 게임. 레트로 픽셀 톤으로 다시 그린 Bambiz Edition, 오늘의 밤비도 만나 보세요.",
+      no: "02", title: "Haneumcraft", kind: "미니 게임 · 한음이 키우기",
+      desc: "한음이 키우기! 총 다섯 개의 엔딩을 모아보세요",
       meta: "Bambiz Edition · pixel handheld",
       img: "art/web/craft.jpg", pos: "50% 24%",
       url: "https://haneum-daydream.github.io/haneum-tamagotchi/"
     },
     {
       no: "03", title: "Birthday Dream", kind: "생일 팬콘 · 12.20",
-      desc: "열아홉 번째 생일을 여는 초대장. 12월 20일 큐브컨벤션센터에서 두 번의 무대가 열려요.",
+      desc: "12월 20일 큐브컨벤션센터에서 두 번의 생일축하 팬콘서트가 열려요.",
       meta: "12.20 · Cube convention · 13:00 / 18:00",
       img: "art/web/birthday.jpg", pos: "50% 8%",
       url: "https://haneum-daydream.github.io/birthday-dream/"
     },
     {
       no: "04", title: "Today Haneum", kind: "데일리 아카이브",
-      desc: "오늘의 행운의 한음이, 그리고 N년 전 오늘의 장한음. 2023년 4월부터 모은 하루하루의 기록이에요.",
+      desc: "N년 전 오늘의 장한음. 랜덤 게시물도 만나보세요!",
       meta: "2023.04 — · daily archive",
       img: "art/web/today.jpg", pos: "50% 18%",
       url: "https://haneum-daydream.github.io/today-haneum/"
@@ -991,14 +960,6 @@
     ["눈을 떠 봐 이곳에서 이젠 나가", "Daydream · 09 MidsummerNight", true],
     ["그대들의 웃음소리가 꿈을 현실로", "Daydream · 09 MidsummerNight", true],
     ["My daydream is alive.", "Daydream · 09 MidsummerNight", false]
-  ];
-
-  /* 미니미 말풍선 멘트 — 누르거나 5.2초마다 다음 멘트로 */
-  var MINIMI_LINES = [
-    "밤비즈 와줘서 고마워 💙",
-    "Welcome to my daydream",
-    "감기 조심해요!",
-    "오늘도 좋은 하루!"
   ];
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -1034,34 +995,6 @@
   todayCard.addEventListener("click", function () {
     if (!swapping) showLine(false);
   });
-
-  /* ── 미니미 말풍선 ── */
-  (function minimi() {
-    var btn = $("#minimi"), bubble = $("#minimiBubble"), idx = 0, timer = null;
-
-    function paint() {
-      bubble.textContent = MINIMI_LINES[idx];
-      bubble.style.animation = "none";
-      /* 리플로우를 한 번 태워 팝 애니메이션을 다시 시작 */
-      void bubble.offsetWidth;
-      bubble.style.animation = "";
-    }
-    function next(auto) {
-      idx = (idx + 1) % MINIMI_LINES.length;
-      paint();
-      if (auto) restart();
-    }
-    function restart() {
-      clearInterval(timer);
-      timer = setInterval(function () { next(false); }, 5200);
-    }
-    btn.addEventListener("click", function () { next(false); restart(); });
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) clearInterval(timer); else restart();
-    });
-    paint();
-    restart();
-  })();
 
   /* ── preview popup ── */
   var popup = $("#popup"), scrim = $("#scrim"),
