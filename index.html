@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#EAF5FD">
-<title>한음이의 마이룸 — Welcome to my daydream.</title>
+<title>한음이의 마이룸</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 14 2 8a3.6 3.6 0 0 1 5-5l1 1 1-1a3.6 3.6 0 0 1 5 5Z' fill='%234E97CC'/%3E%3C/svg%3E">
 <style>
-  @font-face{font-family:'Galmuri9';src:url('fonts/Galmuri9.woff2') format('woff2');font-weight:400;font-display:swap}
-  @font-face{font-family:'Galmuri';src:url('fonts/Galmuri11.woff2') format('woff2');font-weight:400;font-display:swap}
-  @font-face{font-family:'Galmuri';src:url('fonts/Galmuri11-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-  @font-face{font-family:'Pretendard';src:url('fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  /* 픽셀 폰트 — 미니앱은 ttf·woff만 실어 보내므로 woff로 변환해 둔 파일을 쓴다.
+     뒤에 붙인 'Galmuri11'·'Galmuri9'는 미니앱 내장 픽셀 폰트 이름(파일이 못 실려도 픽셀 유지) */
+  @font-face{font-family:'GalmuriMy';src:url('fonts/Galmuri11.woff') format('woff');font-weight:400;font-display:swap}
+  @font-face{font-family:'GalmuriMy';src:url('fonts/Galmuri11-Bold.woff') format('woff');font-weight:700;font-display:swap}
+  @font-face{font-family:'GalmuriMy9';src:url('fonts/Galmuri9.woff') format('woff');font-weight:400;font-display:swap}
+  @font-face{font-family:'PretendardMy';src:url('fonts/PretendardVariable.woff') format('woff');font-weight:100 900;font-display:swap}
   @font-face{font-family:'Instrument';src:url('fonts/InstrumentSerif-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:'Instrument';src:url('fonts/InstrumentSerif-Italic.ttf') format('truetype');font-weight:400;font-style:italic;font-display:swap}
 
@@ -36,12 +38,14 @@
     --colw:300px;
     --gap:22px;
     --pad:30px;
+    --px:'GalmuriMy','Galmuri11','Galmuri9',monospace;
+    --px9:'GalmuriMy9','Galmuri9','Galmuri11','GalmuriMy',monospace;
   }
 
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%}
   body{
-    font-family:'Pretendard',system-ui,sans-serif;
+    font-family:'PretendardMy','Pretendard',system-ui,sans-serif;
     color:var(--ink);
     background:#E8F3FA;
     -webkit-font-smoothing:antialiased;
@@ -61,7 +65,7 @@
     height:30px;display:flex;align-items:center;gap:8px;padding:0 7px 0 9px;
     background:linear-gradient(180deg,var(--chrome-1) 0%,var(--chrome-2) 100%);
     border-bottom:1px solid #5C9AC2;
-    font-family:'Galmuri',monospace;font-size:10.5px;line-height:1;color:#fff;
+    font-family:var(--px);font-size:10.5px;line-height:1;color:#fff;
     text-shadow:0 1px 0 #4A88B0;
   }
   .titlebar .tb-heart{font-size:10px;transform:translateY(-1px)}
@@ -87,12 +91,12 @@
   .navbtn{
     width:22px;height:20px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
     background:linear-gradient(180deg,#fff,#EFF8FE);border:1px solid #C6DFEF;border-radius:3px;
-    color:#6E9CBC;font-family:'Galmuri';font-size:10px;
+    color:#6E9CBC;font-family:var(--px);font-size:10px;
   }
   .urlbar{
     flex:1;min-width:0;height:23px;display:flex;align-items:center;gap:6px;padding:0 8px;
     background:#fff;border:1px solid #C9E0EF;border-radius:3px;
-    font-family:'Galmuri',monospace;font-size:10.5px;color:#4E6B80;
+    font-family:var(--px);font-size:10.5px;color:#4E6B80;
     box-shadow:inset 0 1px 2px rgba(110,160,200,.14);
   }
   .urlbar .lock{flex:0 0 auto;display:flex;color:#6FAE9E}
@@ -160,7 +164,7 @@
     padding:4px 1px 9px;
     border-bottom:1px dashed #CFE5F4;margin-bottom:10px;
   }
-  .logo{display:flex;align-items:flex-start;gap:9px;min-width:0}
+  .logo{display:flex;align-items:center;gap:9px;min-width:0}
   .logo .mark{margin-top:1px}
   .logo .mark{
     width:34px;height:34px;flex:0 0 auto;border-radius:7px;
@@ -170,13 +174,9 @@
     font-size:16px;color:var(--rose);
   }
   .logo h1{
-    font-family:'Galmuri',monospace;font-weight:700;font-size:20px;line-height:1.15;
-    letter-spacing:-.01em;color:#3A7FB4;white-space:nowrap;
+    font-family:var(--px);font-weight:700;font-size:22px;line-height:1.1;
+    letter-spacing:.01em;color:#3A7FB4;white-space:nowrap;
     text-shadow:1px 1px 0 #fff,2px 2px 0 #BBDDF3;
-  }
-  .logo .sub{
-    display:block;font-family:'Instrument',serif;font-style:italic;font-size:11.5px;
-    letter-spacing:.01em;color:#6E8CA4;margin-top:3px;text-shadow:none;font-weight:400;
   }
 
   .tabs{
@@ -188,7 +188,7 @@
     flex:0 0 auto;height:24px;padding:0 9px;border-radius:2px;
     background:linear-gradient(180deg,#FFFFFF,#EEF8FE);
     border:1px solid var(--butter-line);
-    font-family:'Galmuri',monospace;font-size:9.5px;line-height:1;color:#4C7A9C;
+    font-family:var(--px);font-size:9.5px;line-height:1;color:#4C7A9C;
     display:flex;align-items:center;gap:4px;white-space:nowrap;
     box-shadow:inset 0 1px 0 #fff,0 1px 0 #DCEBF7;
     transition:transform .15s ease,background .15s ease,color .15s ease;
@@ -216,7 +216,7 @@
     display:flex;align-items:center;justify-content:space-between;gap:8px;
     padding:6px 8px;background:linear-gradient(180deg,#F2FAFF,#E5F4FE);
     border-bottom:1px dashed #C6E0F3;
-    font-family:'Galmuri',monospace;font-size:10px;line-height:1;color:var(--rose-d);
+    font-family:var(--px);font-size:10px;line-height:1;color:var(--rose-d);
   }
   .card-head b{display:flex;align-items:center;gap:5px;font-weight:700;letter-spacing:.01em}
   .card-head b::before{
@@ -239,12 +239,12 @@
     font-family:'Instrument',serif;font-style:italic;font-size:16px;line-height:1.15;color:#33506A;
   }
   .p-name{
-    font-family:'Galmuri',monospace;font-size:10px;color:var(--rose-d);line-height:1.4;
+    font-family:var(--px);font-size:10px;color:var(--rose-d);line-height:1.4;
   }
   .p-name em{font-style:normal;color:#7E97A9}
   .p-count{
     display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-    font-family:'Galmuri',monospace;font-size:9px;color:#7E97A9;letter-spacing:.02em;
+    font-family:var(--px);font-size:9px;color:#7E97A9;letter-spacing:.02em;
   }
   .p-count b{color:var(--count);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
   .p-count b.stale{color:#A9C2D4}
@@ -259,14 +259,14 @@
   .today{width:100%;text-align:left;display:block}
   .today .body{padding:9px 11px 10px;min-height:56px}
   .lyric{
-    font-family:'Galmuri9','Galmuri',monospace;font-weight:400;font-size:18px;line-height:1.36;
+    font-family:var(--px9);font-weight:400;font-size:18px;line-height:1.36;
     letter-spacing:0;color:#2E4457;min-height:38px;
     transition:opacity .18s ease,transform .18s ease;
   }
-  .lyric.ko{font-family:'Galmuri9','Galmuri',monospace;font-weight:400;font-size:18px;line-height:1.36}
+  .lyric.ko{font-family:var(--px9);font-weight:400;font-size:18px;line-height:1.36}
   .today.swap .lyric{opacity:0;transform:translateY(-4px)}
   .lyric-src{
-    margin-top:6px;font-family:'Galmuri',monospace;font-size:8.5px;color:#8FA8BA;
+    margin-top:6px;font-family:var(--px);font-size:8.5px;color:#8FA8BA;
     letter-spacing:.03em;transition:opacity .18s ease;
   }
   .today.swap .lyric-src{opacity:0}
@@ -276,11 +276,11 @@
   .dday{display:none;width:100%;text-align:left}
   .dday .body{display:flex;align-items:center;gap:11px;padding:9px 12px 10px}
   .d-num{
-    font-family:'Galmuri',monospace;font-weight:700;font-size:23px;line-height:1;color:var(--rose-d);
+    font-family:var(--px);font-weight:700;font-size:23px;line-height:1;color:var(--rose-d);
     letter-spacing:-.03em;flex:0 0 auto;
   }
   .d-label{font-size:10px;line-height:1.55;color:var(--ink-2);min-width:0}
-  .d-label b{display:block;font-family:'Galmuri',monospace;font-size:9.5px;color:#33506A;font-weight:700;letter-spacing:.01em}
+  .d-label b{display:block;font-family:var(--px);font-size:9.5px;color:#33506A;font-weight:700;letter-spacing:.01em}
   .d-label span{display:block;color:var(--ink-3);font-size:9px;margin-top:2px}
   .dday:hover .card-head,.dday:focus-visible .card-head{background:linear-gradient(180deg,#E8F5FE,#D8ECFA)}
 
@@ -294,7 +294,7 @@
   }
   .bgm-meta{flex:1;min-width:0;line-height:1.25}
   .bgm-meta b{
-    display:block;font-family:'Galmuri',monospace;font-size:9.5px;color:#33506A;letter-spacing:.02em;
+    display:block;font-family:var(--px);font-size:9.5px;color:#33506A;letter-spacing:.02em;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .bgm-meta i{
@@ -344,7 +344,7 @@
     position:absolute;transform:translate(-50%,-50%);
     width:27px;height:27px;border-radius:50%;
     background:#fff;border:2px solid var(--rose);color:var(--rose-d);
-    font-family:'Galmuri',monospace;font-size:9.5px;font-weight:700;line-height:1;
+    font-family:var(--px);font-size:9.5px;font-weight:700;line-height:1;
     display:flex;align-items:center;justify-content:center;
     box-shadow:0 2px 6px rgba(50,110,155,.35),0 0 0 3px rgba(255,255,255,.55);
     transition:transform .22s cubic-bezier(.22,.7,.2,1),background .2s,color .2s;
@@ -367,7 +367,7 @@
   .pin-tip{
     position:absolute;left:50%;top:calc(100% + 7px);transform:translateX(-50%);
     background:#fff;border:1px solid var(--line);border-radius:2px;
-    padding:3px 7px;font-family:'Galmuri',monospace;font-size:8.5px;color:var(--rose-d);
+    padding:3px 7px;font-family:var(--px);font-size:8.5px;color:var(--rose-d);
     white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease;
     box-shadow:2px 2px 0 rgba(40,90,130,.12);z-index:4;
   }
@@ -399,7 +399,7 @@
   .sticky{
     position:relative;display:block;
     padding:12px 12px 13px;border-radius:2px;text-align:center;
-    font-family:'Galmuri',monospace;font-size:10.5px;line-height:1.7;color:#3F6E92;
+    font-family:var(--px);font-size:10.5px;line-height:1.7;color:#3F6E92;
     box-shadow:0 10px 20px -14px rgba(40,90,130,.5);
   }
   .sticky::before{
@@ -426,9 +426,9 @@
     transition:transform .16s ease,background .16s ease,border-color .16s ease;
   }
   .obj:hover,.obj:focus-visible{transform:translateY(-1px);background:#F4FAFF;border-color:#A9CFE7}
-  .obj b{font-family:'Galmuri',monospace;font-size:9px;color:var(--rose);font-weight:700;line-height:1}
+  .obj b{font-family:var(--px);font-size:9px;color:var(--rose);font-weight:700;line-height:1}
   .obj span{
-    display:block;font-family:'Galmuri',monospace;font-size:9.5px;line-height:1.2;color:#33506A;
+    display:block;font-family:var(--px);font-size:9.5px;line-height:1.2;color:#33506A;
     white-space:nowrap;
   }
   .obj i{
@@ -441,7 +441,7 @@
     position:relative;z-index:2;
     display:flex;align-items:center;justify-content:flex-end;gap:10px;
     padding:6px 12px;background:#F4FAFE;border-top:1px solid var(--line);
-    font-family:'Galmuri',monospace;font-size:8.5px;color:#8AA3B5;letter-spacing:.02em;
+    font-family:var(--px);font-size:8.5px;color:#8AA3B5;letter-spacing:.02em;
   }
   .statusbar em{font-style:normal;color:var(--rose)}
 
@@ -467,7 +467,7 @@
     display:flex;align-items:center;gap:7px;padding:6px 7px 6px 9px;
     background:linear-gradient(180deg,var(--chrome-1),var(--chrome-2));
     border-bottom:1px solid #5C9AC2;
-    font-family:'Galmuri',monospace;font-size:10px;color:#fff;text-shadow:0 1px 0 #4A88B0;
+    font-family:var(--px);font-size:10px;color:#fff;text-shadow:0 1px 0 #4A88B0;
     position:sticky;top:0;z-index:2;
   }
   .pp-bar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -481,28 +481,28 @@
   .pp-photo .no{
     position:absolute;left:8px;top:8px;width:24px;height:24px;border-radius:50%;
     background:rgba(255,255,255,.92);color:var(--rose-d);
-    font-family:'Galmuri',monospace;font-size:9.5px;font-weight:700;
+    font-family:var(--px);font-size:9.5px;font-weight:700;
     display:flex;align-items:center;justify-content:center;
     box-shadow:0 2px 8px rgba(30,70,100,.22);
   }
   .pp-kind{
-    margin-top:10px;font-family:'Galmuri',monospace;font-size:8.5px;color:var(--rose);
+    margin-top:10px;font-family:var(--px);font-size:8.5px;color:var(--rose);
     letter-spacing:.04em;
   }
   .pp-title{
-    margin-top:4px;font-family:'Galmuri',monospace;font-weight:700;font-size:17px;line-height:1.2;
+    margin-top:4px;font-family:var(--px);font-weight:700;font-size:17px;line-height:1.2;
     color:#2E4457;letter-spacing:-.01em;
   }
   .pp-desc{margin-top:8px;font-size:11.5px;line-height:1.7;color:var(--ink-2)}
   .pp-meta{
     margin-top:9px;padding-top:8px;border-top:1px dashed #D6E9F6;
-    font-family:'Galmuri',monospace;font-size:8.5px;color:#8CA5B7;letter-spacing:.02em;
+    font-family:var(--px);font-size:8.5px;color:#8CA5B7;letter-spacing:.02em;
   }
   .pp-open{
     margin-top:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;
     height:38px;padding:0 12px;border-radius:2px;text-decoration:none;
     background:linear-gradient(180deg,#74B7E0,var(--rose-d));border:1px solid #2A6C9A;
-    color:#fff;font-family:'Galmuri',monospace;font-size:10.5px;letter-spacing:.06em;
+    color:#fff;font-family:var(--px);font-size:10.5px;letter-spacing:.06em;
     text-shadow:0 1px 0 rgba(35,90,125,.55);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 12px -6px rgba(35,90,125,.75);
   }
@@ -510,7 +510,7 @@
   .pp-open i{font-style:normal;font-size:12px;opacity:.9}
   .pp-nav{
     display:flex;align-items:center;justify-content:space-between;margin-top:9px;
-    font-family:'Galmuri',monospace;font-size:8.5px;color:#8CA5B7;
+    font-family:var(--px);font-size:8.5px;color:#8CA5B7;
   }
   .pp-nav button{padding:4px 6px;color:#6E8CA4;border-radius:2px}
   .pp-nav button:hover{background:#F0F8FE;color:var(--rose-d)}
@@ -626,7 +626,7 @@
       display:flex;align-items:center;justify-content:center;
       background:linear-gradient(180deg,#8CCBEA,#4E97CC);
       border:1px solid #2C6E9E;border-left:0;border-radius:0 2px 2px 0;
-      color:#fff;font-family:'Galmuri',monospace;font-size:8.5px;line-height:1;letter-spacing:.03em;
+      color:#fff;font-family:var(--px);font-size:8.5px;line-height:1;letter-spacing:.03em;
       text-shadow:0 1px 0 rgba(31,92,134,.7);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
       transition:transform .16s ease,filter .16s ease;
@@ -688,7 +688,7 @@
   <!-- title bar -->
   <div class="titlebar">
     <span class="tb-heart">♥</span>
-    <span class="tb-title"><b>한음이의 마이룸</b> <span>— Welcome to my daydream.</span></span>
+    <span class="tb-title"><b>한음이의 마이룸</b></span>
     <span class="winbtns" aria-hidden="true"><i>—</i><i>□</i><i class="x">✕</i></span>
   </div>
 
@@ -752,9 +752,7 @@
         <header class="masthead">
           <div class="logo">
             <span class="mark" aria-hidden="true">♥</span>
-            <h1>한음이<span style="font-size:.72em">의</span> 마이룸
-              <span class="sub">Welcome to my daydream.</span>
-            </h1>
+            <h1>한음이<span style="font-size:.72em">의</span> 마이룸</h1>
           </div>
           <nav class="tabs" aria-label="마이룸 메뉴">
             <button type="button" class="tab" aria-current="page" data-home>홈</button>
@@ -799,8 +797,8 @@
                 <div class="bgm-row">
                   <span class="bgm-note" aria-hidden="true">♫</span>
                   <div class="bgm-meta">
-                    <b id="bgmTrack">DAYDREAM</b>
-                    <i id="bgmSrc">Apple Music · 30s preview</i>
+                    <b id="bgmTrack">미니홈피 BGM</b>
+                    <i id="bgmSrc">오르골 루프 · 약 21초</i>
                   </div>
                   <button type="button" class="bgm-next" id="bgmNext" aria-label="다음 곡 (랜덤 전환)" title="다음 곡">
                     <svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M0.6 0.6 5.2 5 0.6 9.4zM5.2 0.6 9.4 5 5.2 9.4z"/></svg>
@@ -810,7 +808,7 @@
                   </button>
                 </div>
                 <div class="bgm-bar" aria-hidden="true"><i id="bgmBar"></i></div>
-                <audio id="bgmAudio" preload="none" playsinline></audio>
+                <audio id="bgmAudio" preload="none" playsinline loop></audio>
               </div>
             </div>
 
@@ -1154,8 +1152,10 @@
     settle(totalNum, bumpCounter("myroom-total"), "total");
   })();
 
-  /* ── BGM · Apple Music 공식 30초 미리듣기 (1~9번 랜덤) ── */
-  var TRACKS = [
+  /* ── BGM · 미니홈피 오르골 루프가 기본, '다음 곡'으로 Apple Music 30초 미리듣기 ──
+     미니앱은 바깥 주소를 막아 두므로 이 파일에 함께 들어가는 오르골 루프가 실제로 나는 소리예요. */
+  var MINIHOME_BGM = { no: "", name: "미니홈피 BGM", url: "bgm_minihome.mp3", src: "오르골 루프 · 약 21초", local: true };
+  var PREVIEWS = [
     { no: "01", name: "Imagine", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/20/07/ed/2007eda4-1b04-bb6c-81d2-397cc551fbf3/mzaf_2105301224738420265.plus.aac.p.m4a" },
     { no: "02", name: "Daydream", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e7/80/99/e780996d-3624-4efc-1e23-1e936064cd9c/mzaf_18031146055607278330.plus.aac.p.m4a" },
     { no: "03", name: "Kingdom come", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/be/fe/a9befecb-a599-438a-49dd-33d80caeb03d/mzaf_13103528831597075870.plus.aac.p.m4a" },
@@ -1166,6 +1166,7 @@
     { no: "08", name: "After the dream", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/12/74/8e127486-5668-3230-5a5c-93447cff50e6/mzaf_1832392865269403821.plus.aac.p.m4a" },
     { no: "09", name: "MidsummerNight", url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/0f/c3/470fc390-ba11-b5ba-54d8-e0438427082c/mzaf_12581048267976257322.plus.aac.p.m4a" }
   ];
+  var TRACKS = [MINIHOME_BGM].concat(PREVIEWS);
 
   var bgmCard = $("#bgmCard"), bgmBtn = $("#bgmBtn"), bgmNext = $("#bgmNext"),
       bgmState = $("#bgmState"), bgmIcon = $("#bgmIcon"),
@@ -1179,10 +1180,11 @@
 
   function trackLabel(t) { return t.no + ". " + t.name; }
 
+  /* 미리듣기(1번부터) 중에서 한 곡 고르기 — 0번은 미니홈피 BGM */
   function pickTrack(avoid) {
-    var i = Math.floor(Math.random() * TRACKS.length);
-    if (TRACKS.length > 1) {
-      while (i === avoid) i = Math.floor(Math.random() * TRACKS.length);
+    var i = 1 + Math.floor(Math.random() * PREVIEWS.length);
+    if (PREVIEWS.length > 1) {
+      while (i === avoid) i = 1 + Math.floor(Math.random() * PREVIEWS.length);
     }
     return i;
   }
@@ -1190,9 +1192,11 @@
   function paintTrack(i) {
     var t = TRACKS[i];
     trackIdx = i;
-    bgmTrack.textContent = trackLabel(t);
-    bgmTrack.title = trackLabel(t);
-    bgmSrc.textContent = PREVIEW_SRC;
+    var label = t.local ? t.name : trackLabel(t);
+    bgmTrack.textContent = label;
+    bgmTrack.title = label;
+    bgmSrc.textContent = t.local ? t.src : PREVIEW_SRC;
+    bgmAudio.loop = !!t.local;
     bgmAudio.setAttribute("src", t.url);
     bgmBar.style.width = "0%";
   }
@@ -1207,7 +1211,7 @@
   }
 
   function bgmPlay() {
-    if (trackIdx < 0) paintTrack(pickTrack(-1));
+    if (trackIdx < 0) paintTrack(0);
     var p;
     try { p = bgmAudio.play(); } catch (err) { bgmUI(false); bgmState.textContent = "ERR"; return; }
     if (p && p.catch) {
@@ -1238,14 +1242,23 @@
     bgmBar.style.width = Math.min(100, (bgmAudio.currentTime / d) * 100).toFixed(2) + "%";
   });
   bgmAudio.addEventListener("ended", function () {
-    /* 30초 미리듣기가 끝나면 다음 랜덤 곡으로 자동 전환 */
+    /* 미니홈피 BGM은 loop로 이어지고, 30초 미리듣기만 다음 랜덤 곡으로 */
+    if (TRACKS[trackIdx] && TRACKS[trackIdx].local) return;
     paintTrack(pickTrack(trackIdx));
     bgmPlay();
   });
   bgmAudio.addEventListener("error", function () {
+    var isLocal = TRACKS[trackIdx] && TRACKS[trackIdx].local;
     bgmUI(false);
+    if (!isLocal) {
+      /* 미니앱 등 바깥 주소가 막힌 곳 — 미니홈피 BGM으로 되돌아가 바로 이어서 재생 */
+      paintTrack(0);
+      bgmSrc.textContent = "여기선 미니홈피 BGM만 나와요";
+      bgmPlay();
+      return;
+    }
     bgmState.textContent = "ERR";
-    bgmSrc.textContent = "미리듣기를 불러오지 못했어요";
+    bgmSrc.textContent = "BGM을 불러오지 못했어요";
   });
 
   /* ── start ── */
@@ -1261,7 +1274,7 @@
   if (ddayCard) ddayCard.addEventListener("click", function () { openPreview(2); });
 
   showLine(true);
-  paintTrack(pickTrack(-1));          /* 진입 시 1~9번 중 랜덤 1곡 선택 (재생은 버튼을 눌러야) */
+  paintTrack(0);                      /* 진입 시 미니홈피 BGM 선택 (재생은 버튼을 눌러야) */
   SITES.forEach(function (s) { var im = new Image(); im.src = s.img; });
 })();
 </script>
