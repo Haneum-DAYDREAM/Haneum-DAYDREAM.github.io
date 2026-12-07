@@ -319,7 +319,17 @@
 
   /* 방명록 (일촌평) */
   .guestbook .body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:8px}
-  .gb-list{list-style:none;display:flex;flex-direction:column}
+  /* 목록은 칸 안에서 세로 스크롤 — 약 10개 분량이 한눈에 보이고 그 위는 이 안에서 내린다 */
+  .gb-list{
+    list-style:none;display:flex;flex-direction:column;
+    max-height:480px;overflow-y:auto;overscroll-behavior:contain;
+    padding-right:4px;
+    scrollbar-width:thin;scrollbar-color:#B4DBF1 transparent;
+  }
+  .gb-list::-webkit-scrollbar{width:5px}
+  .gb-list::-webkit-scrollbar-track{background:#F2F9FE;border-radius:3px}
+  .gb-list::-webkit-scrollbar-thumb{background:#B4DBF1;border-radius:3px;border:1px solid #F2F9FE}
+  .gb-list::-webkit-scrollbar-thumb:hover{background:#8FC3E4}
   .gb-list li{padding:6px 1px 7px;border-bottom:1px dashed #DCEBF7}
   .gb-list li:first-child{padding-top:0}
   .gb-list li:last-child{border-bottom:0;padding-bottom:0}
@@ -329,6 +339,17 @@
   .gb-list p{font-family:'PretendardMy','Pretendard',sans-serif;font-size:11px;line-height:1.45;color:#3D5870;margin-top:2px;word-break:break-word}
   .gb-note{font-family:'PretendardMy','Pretendard',sans-serif;font-size:9.5px;line-height:1.4;color:#93A9BA}
   .gb-note:empty{display:none}
+  /* 더보기 — 스크롤 목록 바깥, 작성 폼 바로 위. 누르면 다음 20개를 이어 붙인다 */
+  .gb-more{
+    align-self:stretch;height:23px;border-radius:2px;
+    background:linear-gradient(180deg,#FCFEFF,#EFF8FE);border:1px dashed #C6E0F3;
+    font-family:var(--px);font-size:9px;line-height:1;letter-spacing:.04em;color:#5D86A3;
+    box-shadow:inset 0 1px 0 #fff;
+    transition:color .12s ease,border-color .12s ease,background .12s ease;
+  }
+  .gb-more:hover,.gb-more:focus-visible{color:#C4808A;border-color:#EFCBD1;background:linear-gradient(180deg,#FFFDFD,#FFF6F7)}
+  .gb-more:active{transform:translateY(1px)}
+  .gb-more[hidden]{display:none}
   .gb-form{display:flex;flex-direction:column;gap:5px}
   .gb-fields{display:flex;gap:5px;min-width:0}
   .gb-input{
@@ -962,6 +983,7 @@
               <div class="card-head"><b id="gbTtl">방명록</b><i>일촌평</i></div>
               <div class="body">
                 <ul class="gb-list" id="gbList" aria-live="polite"></ul>
+                <button type="button" class="gb-more" id="gbMore" hidden aria-label="방명록 더 보기">더보기</button>
                 <p class="gb-note" id="gbNote">방명록을 불러오는 중…</p>
                 <form class="gb-form" id="gbForm" autocomplete="off">
                   <div class="gb-fields">
@@ -1616,10 +1638,12 @@
      처음부터 못 불러오면 이 기기에 남긴 글(localStorage)을 보여 준다. ── */
   var GB_LOCAL = "haneum-guestbook-local-v1",
       GB_NICK = "haneum-guestbook-nick",
-      GB_COLS = "select=id,nickname,message,created_at&order=created_at.desc&limit=20",
+      GB_PAGE = 20,                       /* 한 번에 보여 주는 글 수(더보기 한 번에 20개) */
+      GB_COLS = "select=id,nickname,message,created_at&order=created_at.desc",
       gbForm = $("#gbForm"), gbName = $("#gbName"), gbPin = $("#gbPin"), gbMsg = $("#gbMsg"),
-      gbList = $("#gbList"), gbNote = $("#gbNote"),
-      gbSending = false, gbDeleting = false, gbHasRemote = false, gbCurrent = [], gbNoteAt = 0;
+      gbList = $("#gbList"), gbNote = $("#gbNote"), gbMore = $("#gbMore"),
+      gbSending = false, gbDeleting = false, gbHasRemote = false, gbCurrent = [], gbNoteAt = 0,
+      gbHasMore = false, gbMoreBusy = false;
 
   function gbSay(msg, bad) {
     if (!gbNote) return;
@@ -1641,6 +1665,43 @@
     var k = new Date(d.getTime() + 9 * 3600 * 1000),
         p = function (n) { return (n < 10 ? "0" : "") + n; };
     return p(k.getUTCMonth() + 1) + "." + p(k.getUTCDate());
+  }
+
+  /* 목록 한 페이지 주소 — 웹은 Supabase REST를 바로, 미니앱은 app.py(/api/guestbook)를 거친다.
+     offset/limit으로 20개씩 끊어서 부른다. */
+  function gbUrl(offset, limit) {
+    var q = "offset=" + (offset || 0) + "&limit=" + (limit || GB_PAGE);
+    return IS_MINIAPP ? "api/guestbook?" + q
+                      : SB_URL + "/rest/v1/guestbook?" + GB_COLS + "&" + q;
+  }
+
+  /* 한 페이지 받아 오기 — 서버가 없거나 잠깐 끊기면 예외 */
+  function gbFetch(offset, limit) {
+    var req;
+    if (IS_MINIAPP) {
+      req = fetch(gbUrl(offset, limit), { cache: "no-store", headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json(); });
+    } else {
+      req = fetch(gbUrl(offset, limit), {
+        cache: "no-store",
+        headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, Accept: "application/json" }
+      }).then(function (r) {
+        if (!r.ok) throw new Error("guestbook " + r.status);
+        return r.json().then(function (rows) { return { ok: true, entries: rows }; });
+      });
+    }
+    return req.then(function (d) {
+      if (!d || d.ok === false) throw new Error("guestbook not ready");
+      return Array.isArray(d.entries) ? d.entries : [];
+    });
+  }
+
+  /* 더보기 버튼 — 더 받을 글이 있을 때만 목록 아래에 보인다 */
+  function gbSyncMore() {
+    if (!gbMore) return;
+    gbMore.hidden = !gbHasMore;
+    gbMore.disabled = !!gbMoreBusy;
+    gbMore.textContent = gbMoreBusy ? "불러오는 중" : "더보기";
   }
 
   function gbReadLocal() {
@@ -1726,52 +1787,85 @@
     return entry.id == null ? Promise.resolve(gbDelLocal(entry, pin)) : gbDelRemote(entry, pin);
   }
 
-  function gbPaint(rows, localOnly) {
-    rows = (rows || []).slice(0, 6);
+  function gbItemHtml(r, i) {
+    return '<li data-key="' + gbEsc(gbKey(r, i)) + '">' +
+           '<div class="gb-item-top"><b>' + gbEsc(r.nickname) + '</b>' +
+           '<span>' + gbEsc(gbDate(r.created_at)) + '</span>' +
+           '<button type="button" class="gb-del" data-gb-del aria-expanded="false" aria-label="' +
+             gbEsc((r.nickname || "") + " 님의 방명록 지우기") + '">삭제</button></div>' +
+           '<p>' + gbEsc(r.message) + '</p>' +
+           '<form class="gb-pin" data-gb-pin hidden autocomplete="off">' +
+             '<span class="gb-pin-lb" aria-hidden="true">비밀번호</span>' +
+             '<input class="gb-input" type="text" maxlength="12" placeholder="비밀번호" aria-label="삭제 비밀번호" autocomplete="off" enterkeyhint="done">' +
+             '<button type="submit" class="gb-pin-ok">지우기</button>' +
+             '<button type="button" class="gb-pin-no" data-gb-cancel>취소</button>' +
+           '</form></li>';
+  }
+
+  /* 목록 그리기 — append면 지금 목록 아래에 이어 붙이고(더보기), 아니면 처음부터 다시 그린다 */
+  function gbPaint(rows, localOnly, append) {
+    rows = rows || [];
+    if (append) {
+      /* 다른 사람이 그새 글을 남겨 offset이 밀려도 같은 글이 두 번 보이지 않게 */
+      var seen = {}, add = [];
+      gbCurrent.forEach(function (r, i) { seen[gbKey(r, i)] = true; });
+      rows.forEach(function (r, i) { if (!seen[gbKey(r, i)]) add.push(r); });
+      var from = gbCurrent.length;
+      gbCurrent = gbCurrent.concat(add);
+      if (add.length) {
+        gbList.insertAdjacentHTML("beforeend", add.map(function (r, i) { return gbItemHtml(r, from + i); }).join(""));
+      }
+      gbSyncMore();
+      return;
+    }
     gbCurrent = rows;
-    gbList.innerHTML = rows.map(function (r, i) {
-      return '<li data-key="' + gbEsc(gbKey(r, i)) + '">' +
-             '<div class="gb-item-top"><b>' + gbEsc(r.nickname) + '</b>' +
-             '<span>' + gbEsc(gbDate(r.created_at)) + '</span>' +
-             '<button type="button" class="gb-del" data-gb-del aria-expanded="false" aria-label="' +
-               gbEsc((r.nickname || "") + " 님의 방명록 지우기") + '">삭제</button></div>' +
-             '<p>' + gbEsc(r.message) + '</p>' +
-             '<form class="gb-pin" data-gb-pin hidden autocomplete="off">' +
-               '<span class="gb-pin-lb" aria-hidden="true">비밀번호</span>' +
-               '<input class="gb-input" type="text" maxlength="12" placeholder="비밀번호" aria-label="삭제 비밀번호" autocomplete="off" enterkeyhint="done">' +
-               '<button type="submit" class="gb-pin-ok">지우기</button>' +
-               '<button type="button" class="gb-pin-no" data-gb-cancel>취소</button>' +
-             '</form></li>';
-    }).join("");
+    gbList.innerHTML = rows.map(gbItemHtml).join("");
+    /* 다시 그려도 보던 자리는 지킨다 — 새 글을 남겼을 때만 위로 올린다 */
     if (!rows.length) gbSay(localOnly ? "방명록 준비 중이에요" : "첫 번째 방명록을 남겨 주세요 ♥");
     else if (localOnly) gbSay("방명록 준비 중 · 이 기기에 남긴 글만 보여요");
     else if (Date.now() - gbNoteAt > 4000) gbSay("");   /* 방금 띄운 안내는 목록을 다시 그려도 잠깐 남긴다 */
+    gbSyncMore();
   }
 
+  /* 첫 페이지 — 펼쳐 둔 목록이 있으면 그만큼은 접지 않고 다시 맞춘다.
+     limit보다 하나 더 받아(21개) '더 있을 글'을 따로 세지 않고 판단한다. */
   function gbLoad() {
-    var req;
-    if (IS_MINIAPP) {
-      req = fetch("api/guestbook", { cache: "no-store", headers: { Accept: "application/json" } })
-        .then(function (r) { return r.json(); });
-    } else {
-      req = fetch(SB_URL + "/rest/v1/guestbook?" + GB_COLS, {
-        cache: "no-store",
-        headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, Accept: "application/json" }
-      }).then(function (r) {
-        if (!r.ok) throw new Error("guestbook " + r.status);
-        return r.json();
-      }).then(function (rows) { return { ok: true, entries: rows }; });
-    }
-    return req.then(function (d) {
-      if (!d || d.ok === false) throw new Error("guestbook not ready");
+    var want = Math.max(GB_PAGE, gbCurrent.length);
+    return gbFetch(0, want + 1).then(function (rows) {
       gbHasRemote = true;
-      gbPaint(d.entries || [], false);
+      gbHasMore = rows.length > want;
+      gbPaint(rows.slice(0, want), false, false);
       return true;
     }).catch(function () {
       if (gbHasRemote) return false;      /* 잠깐 끊긴 것 — 보던 목록은 그대로 */
-      gbPaint(gbReadLocal(), true);
+      gbHasMore = false;
+      gbPaint(gbReadLocal(), true, false);
       return false;
     });
+  }
+
+  /* 더보기 — 지금 목록 다음 20개를 받아 아래에 이어 붙인다 */
+  function gbMoreLoad() {
+    if (!gbMore || gbMoreBusy || !gbHasMore) return;
+    gbMoreBusy = true;
+    gbSyncMore();
+    gbFetch(gbCurrent.length, GB_PAGE + 1).then(function (rows) {
+      gbHasMore = rows.length > GB_PAGE;
+      gbPaint(rows.slice(0, GB_PAGE), false, true);
+    }).catch(function () {
+      gbSay("더 불러오지 못했어요. 잠시 뒤에 다시 눌러 주세요", true);
+    }).then(function () {
+      gbMoreBusy = false;
+      gbSyncMore();
+    });
+  }
+
+  /* 글 하나 지운 뒤 목록의 빈자리 수기 — 다음 글이 있으면 하나만 더 받아 붙인다 */
+  function gbFill() {
+    gbFetch(gbCurrent.length, 1).then(function (rows) {
+      if (rows.length) gbPaint(rows, false, true);
+      else { gbHasMore = false; gbSyncMore(); }
+    }).catch(function () {});
   }
 
   function gbSend(nickname, message, pin) {
@@ -1820,7 +1914,12 @@
               created_at: (got && got.created_at) || new Date().toISOString()
             };
         gbHasRemote = true;
-        gbPaint([entry].concat(gbCurrent), false);
+        /* 맨 위에 넣고, 펼쳐 둔 만큼은 유지한다 — 넘치면 마지막 글을 접고 더보기를 다시 보이게 */
+        var keep = Math.max(GB_PAGE, gbCurrent.length),
+            merged = [entry].concat(gbCurrent);
+        if (merged.length > keep) gbHasMore = true;
+        gbPaint(merged.slice(0, keep), false, false);
+        gbList.scrollTop = 0;
         gbMsg.value = "";
         if (gbPin) gbPin.value = "";
         gbSay("방명록을 남겼어요 ♥");
@@ -1828,7 +1927,7 @@
         var rows = gbReadLocal();
         rows.unshift({ nickname: nickname, message: message, pin: pin, created_at: new Date().toISOString() });
         gbWriteLocal(rows);
-        gbPaint(gbReadLocal(), true);
+        gbPaint(gbReadLocal(), true, false);
         gbMsg.value = "";
         if (gbPin) gbPin.value = "";
         gbSay("방명록 준비 중이라 이 기기에만 남겨 두었어요");
@@ -1891,10 +1990,10 @@
         }
         if (entry && entry.id != null) {
           gbPaint(gbCurrent.filter(function (r) { return String(r.id) !== String(entry.id); }),
-                  !gbHasRemote);
-          setTimeout(gbLoad, 800);         /* 서버 목록과 한 번 더 맞춘다 */
+                  !gbHasRemote, false);
+          if (gbHasMore) gbFill();            /* 지운 만큼 다음 글 하나로 빈자리 수기 */
         } else {
-          gbPaint(gbReadLocal(), true);
+          gbPaint(gbReadLocal(), true, false);
         }
         gbSay("방명록을 지웠어요");
       }).catch(function () {
@@ -1902,6 +2001,8 @@
       }).then(function () { gbDeleting = false; });
     });
   }
+
+  if (gbMore) gbMore.addEventListener("click", gbMoreLoad);
 
   gbLoad();
   /* 새 글은 화면을 다시 열 때·돌아올 때와 2분마다 한 번만 확인한다 (백엔드를 자주 깨우지 않게) */

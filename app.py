@@ -21,7 +21,8 @@ TIMEOUT = 6            # 요청 하나가 6초를 넘지 않게
 SUPABASE_URL = "https://poqisxptpkuurzfhsalm.supabase.co"
 SUPABASE_KEY = "sb_publishable_1gnmXLFyKYTOwN3MdLoNzg_UYQqrilo"
 GB_COLUMNS = "id,nickname,message,created_at"   # pin은 절대 클라이언트로 내보내지 않는다
-GB_LIMIT = 20
+GB_LIMIT = 20           # 한 번에 돌려주는 글 수(기본값)
+GB_MAX_LIMIT = 100      # 한 요청에 허용하는 최대 글 수 — 과도한 조회를 막는다
 GB_PIN_MAX = 12
 GB_ID_RE = re.compile(r"^[0-9A-Za-z_-]{1,40}$")
 
@@ -50,6 +51,15 @@ def sb_headers(extra=None):
 def _count(value):
     # bool은 int의 하위형이라 숫자 판별에서 빼 둔다
     return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def _query_int(name, default, lo, hi):
+    """쿼리스트링의 정수 — 없거나 이상하면 기본값, 범위는 lo~hi로 자른다."""
+    try:
+        value = int(request.args.get(name, default))
+    except (TypeError, ValueError):
+        return default
+    return max(lo, min(hi, value))
 
 
 def remember_visit(day, counts):
@@ -143,11 +153,20 @@ def visit_read():
 
 @app.get("/api/guestbook")
 def guestbook_list():
-    """최근 방명록 — 테이블이 아직 없어도 화면이 깨지지 않게 늘 200으로 답한다."""
+    """최근 방명록 — offset/limit으로 20개씩 끊어 준다.
+
+    화면은 limit=21(20+1)을 보내 21개가 오면 '더 있을 글'로 보고 20개만 그린다.
+    테이블이 아직 없어도 화면이 깨지지 않게 늘 200으로 답한다.
+    """
+    offset = _query_int("offset", 0, 0, 1000000)
+    limit = _query_int("limit", GB_LIMIT, 1, GB_MAX_LIMIT)
+    params = {"select": GB_COLUMNS, "order": "created_at.desc", "limit": limit}
+    if offset:
+        params["offset"] = offset
     try:
         res = requests.get(
             f"{SUPABASE_URL}/rest/v1/guestbook",
-            params={"select": GB_COLUMNS, "order": "created_at.desc", "limit": GB_LIMIT},
+            params=params,
             headers=sb_headers(),
             timeout=TIMEOUT,
         )
