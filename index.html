@@ -960,7 +960,7 @@
                 <form class="gb-form" id="gbForm" autocomplete="off">
                   <div class="gb-fields">
                     <input class="gb-input" id="gbName" type="text" maxlength="12" placeholder="닉네임" aria-label="닉네임" enterkeyhint="next">
-                    <input class="gb-input" id="gbPin" type="password" maxlength="12" placeholder="비밀번호" aria-label="비밀번호" autocomplete="new-password" enterkeyhint="next">
+                    <input class="gb-input" id="gbPin" type="text" maxlength="12" placeholder="비밀번호" aria-label="비밀번호" autocomplete="off" enterkeyhint="next">
                   </div>
                   <div class="gb-fields">
                     <input class="gb-input" id="gbMsg" type="text" maxlength="60" placeholder="방명록 한마디" aria-label="방명록 한마디" enterkeyhint="send">
@@ -1723,7 +1723,7 @@
              '<p>' + gbEsc(r.message) + '</p>' +
              '<form class="gb-pin" data-gb-pin hidden autocomplete="off">' +
                '<span class="gb-pin-lb" aria-hidden="true">비밀번호</span>' +
-               '<input class="gb-input" type="password" maxlength="12" placeholder="••••" aria-label="삭제 비밀번호" enterkeyhint="done">' +
+               '<input class="gb-input" type="text" maxlength="12" placeholder="비밀번호" aria-label="삭제 비밀번호" autocomplete="off" enterkeyhint="done">' +
                '<button type="submit" class="gb-pin-ok">지우기</button>' +
                '<button type="button" class="gb-pin-no" data-gb-cancel>취소</button>' +
              '</form></li>';
