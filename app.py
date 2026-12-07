@@ -6,6 +6,8 @@
 · 방명록은 Supabase `guestbook` 테이블을 대신 읽고 쓴다(글마다 비밀번호 `pin`, 삭제는 pin이 맞을 때만).
 """
 
+import json
+import os
 import re
 from datetime import datetime, timedelta, timezone
 
@@ -23,8 +25,10 @@ GB_LIMIT = 20
 GB_PIN_MAX = 12
 GB_ID_RE = re.compile(r"^[0-9A-Za-z_-]{1,40}$")
 
-# 이 프로세스가 마지막으로 올린 값 — site_visits SELECT가 막혀 있을 때 GET /api/visit의 fallback
-LAST_COUNTS = {"day": None, "today": None, "total": None}
+# 요청마다 프로세스가 새로 뜨므로, 마지막으로 올린 값은 파일에 적어 둔다
+# — site_visits SELECT가 막혀 있을 때 GET /api/visit의 fallback
+DATA_DIR = os.environ.get("DATA_DIR", ".")
+VISIT_FILE = os.path.join(DATA_DIR, "visit_last.json")
 
 
 def kst_date_key():
@@ -48,6 +52,29 @@ def _count(value):
     return value if isinstance(value, int) and not isinstance(value, bool) else None
 
 
+def remember_visit(day, counts):
+    """마지막으로 올린 값을 파일에 남긴다(요청마다 프로세스가 새로 뜨므로)."""
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        with open(VISIT_FILE, "w", encoding="utf-8") as fh:
+            json.dump({"day": day, "today": counts.get("today"), "total": counts.get("total")}, fh)
+    except Exception:
+        pass
+
+
+def last_visit(day):
+    """파일에 남은 마지막 값 — today는 같은 날짜일 때만 돌려준다."""
+    try:
+        with open(VISIT_FILE, encoding="utf-8") as fh:
+            data = json.load(fh)
+        return {
+            "today": _count(data.get("today")) if data.get("day") == day else None,
+            "total": _count(data.get("total")),
+        }
+    except Exception:
+        return {"today": None, "total": None}
+
+
 def bump_visit():
     """Supabase RPC `bump_visit(p_day)` — 오늘·전체를 +1 하고 올라간 뒤의 두 숫자를 돌려준다.
 
@@ -69,7 +96,7 @@ def bump_visit():
             return {"today": None, "total": None}
         counts = {"today": _count(row.get("today_count")), "total": _count(row.get("total_count"))}
         if counts["today"] is not None or counts["total"] is not None:
-            LAST_COUNTS.update(day=day, today=counts["today"], total=counts["total"])
+            remember_visit(day, counts)
         return counts
     except Exception:
         return {"today": None, "total": None}
@@ -92,10 +119,8 @@ def read_visit():
                 return {"today": found.get(day), "total": found.get("total")}
     except Exception:
         pass
-    # SELECT 권한이 없을 때(anon 롤) — 이 프로세스가 오늘 마지막으로 올린 값
-    if LAST_COUNTS.get("day") == day:
-        return {"today": LAST_COUNTS.get("today"), "total": LAST_COUNTS.get("total")}
-    return {"today": None, "total": None}
+    # SELECT 권한이 없을 때(anon 롤) — 마지막으로 올린 값을 파일에서
+    return last_visit(day)
 
 
 @app.get("/api/load")
