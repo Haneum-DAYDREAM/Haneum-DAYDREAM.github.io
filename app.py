@@ -2,10 +2,11 @@
 
 미니앱은 바깥 주소를 직접 부를 수 없으므로,
 · 방문자 수는 웹(haneum-daydream.github.io)과 같은 abacus 카운터를 이 백엔드가 대신 호출해 숫자만 돌려주고,
-· 방명록은 Supabase `guestbook` 테이블을 대신 읽고 쓴다.
+· 방명록은 Supabase `guestbook` 테이블을 대신 읽고 쓴다(글마다 비밀번호 `pin`, 삭제는 pin이 맞을 때만).
 키 이름은 index.html의 COUNTER_NS / myroom-v2-today-* / myroom-v2-total 과 같아야 한다.
 """
 
+import re
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -19,8 +20,10 @@ TIMEOUT = 4            # 요청 하나가 10초를 넘지 않게 (카운터 두 
 
 SUPABASE_URL = "https://poqisxptpkuurzfhsalm.supabase.co"
 SUPABASE_KEY = "sb_publishable_1gnmXLFyKYTOwN3MdLoNzg_UYQqrilo"
-GB_COLUMNS = "id,nickname,message,created_at"
+GB_COLUMNS = "id,nickname,message,created_at"   # pin은 절대 클라이언트로 내보내지 않는다
 GB_LIMIT = 20
+GB_PIN_MAX = 12
+GB_ID_RE = re.compile(r"^[0-9A-Za-z_-]{1,40}$")
 
 
 def kst_date_key():
@@ -100,6 +103,7 @@ def guestbook_add():
     data = request.get_json(silent=True) or {}
     nickname = (data.get("nickname") or "").strip()[:12]
     message = (data.get("message") or "").strip()[:60]
+    pin = (data.get("pin") or "").strip()[:GB_PIN_MAX]
     if not nickname or not message:
         return jsonify(ok=False, error="empty"), 400
     try:
@@ -107,12 +111,47 @@ def guestbook_add():
             f"{SUPABASE_URL}/rest/v1/guestbook",
             headers=sb_headers({"Content-Type": "application/json",
                                 "Prefer": "return=representation"}),
-            json={"nickname": nickname, "message": message},
+            json={"nickname": nickname, "message": message, "pin": pin},
             timeout=TIMEOUT,
         )
         if res.status_code >= 400:
             return jsonify(ok=False, error="not-ready")
         rows = res.json()
-        return jsonify(ok=True, entry=rows[0] if isinstance(rows, list) and rows else None)
+        entry = rows[0] if isinstance(rows, list) and rows else None
+        if isinstance(entry, dict):
+            entry = {k: entry.get(k) for k in GB_COLUMNS.split(",")}
+        return jsonify(ok=True, entry=entry)
+    except Exception:
+        return jsonify(ok=False, error="offline")
+
+
+@app.post("/api/guestbook/delete")
+def guestbook_delete():
+    """글 하나 삭제 — id와 pin이 둘 다 맞을 때만 지워진다.
+
+    Supabase `DELETE /rest/v1/guestbook?id=eq.{id}&pin=eq.{pin}`에
+    `Prefer: return=representation`으로 보내, 지워진 줄 수를 그대로 돌려준다.
+    (0이면 비밀번호가 틀린 것 — 지운 줄이 하나도 없다.)
+    """
+    data = request.get_json(silent=True) or {}
+    gid = str(data.get("id") if data.get("id") is not None else "").strip()
+    pin = (data.get("pin") or "").strip()[:GB_PIN_MAX]
+    if not GB_ID_RE.match(gid) or not pin:
+        return jsonify(ok=False, error="empty"), 400
+    try:
+        res = requests.delete(
+            f"{SUPABASE_URL}/rest/v1/guestbook",
+            params={"id": "eq." + gid, "pin": "eq." + pin},
+            headers=sb_headers({"Prefer": "return=representation"}),
+            timeout=TIMEOUT,
+        )
+        if res.status_code >= 400:
+            return jsonify(ok=False, error="not-ready")
+        try:
+            rows = res.json()
+        except ValueError:
+            rows = []
+        deleted = len(rows) if isinstance(rows, list) else 0
+        return jsonify(ok=True, deleted=deleted)
     except Exception:
         return jsonify(ok=False, error="offline")

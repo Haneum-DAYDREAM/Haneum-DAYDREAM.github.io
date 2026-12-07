@@ -335,7 +335,8 @@
   }
   .gb-input::placeholder{color:#A8BCCA}
   .gb-input:focus{outline:none;border-color:#7CC0E6;background:#fff;box-shadow:inset 0 1px 2px rgba(110,160,200,.12),0 0 0 2px rgba(124,192,230,.22)}
-  #gbName{flex:0 0 34%}
+  #gbName{flex:1 1 auto}
+  #gbPin{flex:0 0 38%}
   #gbMsg{flex:1 1 auto}
   .gb-send{
     height:27px;border-radius:2px;
@@ -345,6 +346,46 @@
     transition:transform .12s ease;
   }
   .gb-send:active{transform:scale(.98)}
+  .gb-note.bad{color:#C97C86}
+  /* 글마다 붙는 작은 삭제 버튼 */
+  .gb-del{
+    flex:0 0 auto;margin-left:5px;padding:0 1px 1px;
+    font-family:var(--px);font-size:8px;line-height:1.5;letter-spacing:.02em;color:#AEC2D0;
+    border-bottom:1px solid transparent;transition:color .12s ease,border-color .12s ease;
+  }
+  .gb-del:hover,.gb-del:focus-visible{color:#C4808A;border-bottom-color:#EFCBD1}
+  .gb-del[aria-expanded="true"]{color:#C4808A;border-bottom-color:#EFCBD1}
+  /* 삭제 비밀번호 — 말풍선처럼 글 아래에 열리는 인라인 칸 */
+  .gb-pin{
+    display:flex;align-items:center;gap:4px;margin-top:6px;padding:5px 5px 5px 7px;
+    background:#FFF9F8;border:1px dashed #EFCBD1;border-radius:2px;
+  }
+  .gb-pin[hidden]{display:none}
+  .gb-pin.bad{animation:gbShake .42s ease}
+  @keyframes gbShake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-3px)}
+    40%{transform:translateX(3px)}
+    60%{transform:translateX(-2px)}
+    80%{transform:translateX(2px)}
+  }
+  .gb-pin-lb{flex:0 0 auto;font-family:var(--px9);font-size:8.5px;line-height:1;color:#B77E87;letter-spacing:.02em}
+  .gb-pin .gb-input{flex:1 1 auto;height:23px;padding:0 6px;font-size:10px;background:#fff;border-color:#EDD3D7;outline:none}
+  .gb-pin .gb-input::placeholder{color:#D8B7BC;letter-spacing:.08em}
+  .gb-pin .gb-input:focus{border-color:#E1A2AB;outline:none;box-shadow:0 0 0 2px rgba(225,162,171,.2)}
+  .gb-pin-ok,.gb-pin-no{
+    flex:0 0 auto;height:23px;padding:0 6px;border-radius:2px;
+    font-family:var(--px);font-size:8.5px;line-height:1;transition:transform .12s ease;
+  }
+  .gb-pin-ok{
+    background:linear-gradient(180deg,#E8A6AD,#C97F89);border:1px solid #B26E78;
+    color:#fff;text-shadow:0 1px 0 #96545E;box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .gb-pin-no{
+    background:linear-gradient(180deg,#FFFFFF,#F3F8FC);border:1px solid #D9E7F1;
+    color:#7E93A3;box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  .gb-pin-ok:active,.gb-pin-no:active{transform:scale(.96)}
 
   /* bgm */
   .bgm .body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:7px}
@@ -915,6 +956,9 @@
                 <form class="gb-form" id="gbForm" autocomplete="off">
                   <div class="gb-fields">
                     <input class="gb-input" id="gbName" type="text" maxlength="12" placeholder="닉네임" aria-label="닉네임" enterkeyhint="next">
+                    <input class="gb-input" id="gbPin" type="password" maxlength="12" placeholder="비밀번호" aria-label="비밀번호" autocomplete="new-password" enterkeyhint="next">
+                  </div>
+                  <div class="gb-fields">
                     <input class="gb-input" id="gbMsg" type="text" maxlength="60" placeholder="방명록 한마디" aria-label="방명록 한마디" enterkeyhint="send">
                   </div>
                   <button type="submit" class="gb-send" id="gbSend">남기기</button>
@@ -1526,9 +1570,16 @@
       GB_LOCAL = "haneum-guestbook-local-v1",
       GB_NICK = "haneum-guestbook-nick",
       GB_COLS = "select=id,nickname,message,created_at&order=created_at.desc&limit=20",
-      gbForm = $("#gbForm"), gbName = $("#gbName"), gbMsg = $("#gbMsg"),
+      gbForm = $("#gbForm"), gbName = $("#gbName"), gbPin = $("#gbPin"), gbMsg = $("#gbMsg"),
       gbList = $("#gbList"), gbNote = $("#gbNote"),
-      gbSending = false, gbHasRemote = false, gbCurrent = [];
+      gbSending = false, gbDeleting = false, gbHasRemote = false, gbCurrent = [], gbNoteAt = 0;
+
+  function gbSay(msg, bad) {
+    if (!gbNote) return;
+    gbNote.textContent = msg || "";
+    gbNote.classList.toggle("bad", !!bad);
+    gbNoteAt = Date.now();
+  }
 
   function gbEsc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -1553,17 +1604,101 @@
     try { localStorage.setItem(GB_LOCAL, JSON.stringify(rows.slice(0, 6))); } catch (e) {}
   }
 
+  /* 한 글의 열쇠 — 서버에 올라간 글은 id, 이 기기에만 남긴 글은 순번 */
+  function gbKey(r, i) {
+    return (r && r.id != null) ? "id:" + r.id : "local:" + i;
+  }
+
+  function gbItemByKey(key) {
+    for (var i = 0; i < gbCurrent.length; i++) {
+      if (gbKey(gbCurrent[i], i) === key) return gbCurrent[i];
+    }
+    return null;
+  }
+
+  /* 삭제 비밀번호 칸 열기/닫기 — 한 번에 한 글만 열린다 */
+  function gbPanel(li, open) {
+    if (!li || !li.querySelector) return;
+    var f = li.querySelector("[data-gb-pin]"), b = li.querySelector("[data-gb-del]"),
+        inp = f && f.querySelector("input");
+    if (!f) return;
+    if (!open) {
+      f.hidden = true; f.classList.remove("bad"); li.classList.remove("open");
+      if (inp) inp.value = "";
+      if (b) b.setAttribute("aria-expanded", "false");
+      return;
+    }
+    var openLis = gbList.querySelectorAll("li.open");
+    for (var i = 0; i < openLis.length; i++) if (openLis[i] !== li) gbPanel(openLis[i], false);
+    f.hidden = false; li.classList.add("open");
+    if (b) b.setAttribute("aria-expanded", "true");
+    if (inp) { try { inp.focus(); } catch (e) {} }
+  }
+
+  /* 서버 글 삭제 — 맞는 비밀번호면 지운 줄이 돌아오고(길이>=1), 아니면 빈 배열 */
+  function gbDelRemote(entry, pin) {
+    if (IS_MINIAPP) {
+      return fetch("api/guestbook/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ id: entry.id, pin: pin })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || d.ok === false) throw new Error("guestbook not ready");
+        return (d.deleted || 0) > 0;
+      });
+    }
+    return fetch(SB_URL + "/rest/v1/guestbook?id=eq." + encodeURIComponent(entry.id) +
+                 "&pin=eq." + encodeURIComponent(pin), {
+      method: "DELETE",
+      headers: {
+        apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, Accept: "application/json",
+        Prefer: "return=representation"
+      }
+    }).then(function (r) {
+      if (!r.ok) throw new Error("guestbook " + r.status);
+      return r.json();
+    }).then(function (rows) { return Array.isArray(rows) && rows.length > 0; });
+  }
+
+  /* 이 기기에만 남긴 글 삭제 — 비밀번호가 맞을 때만 지운다 */
+  function gbDelLocal(entry, pin) {
+    var rows = gbReadLocal(), gone = false, kept = [];
+    rows.forEach(function (r) {
+      if (!gone && r.id == null && r.created_at === entry.created_at &&
+          r.nickname === entry.nickname && r.message === entry.message) {
+        if (String(r.pin == null ? "" : r.pin) === pin) { gone = true; return; }
+      }
+      kept.push(r);
+    });
+    if (gone) gbWriteLocal(kept);
+    return gone;
+  }
+
+  function gbDelete(entry, pin) {
+    if (!entry) return Promise.resolve(false);
+    return entry.id == null ? Promise.resolve(gbDelLocal(entry, pin)) : gbDelRemote(entry, pin);
+  }
+
   function gbPaint(rows, localOnly) {
     rows = (rows || []).slice(0, 6);
     gbCurrent = rows;
-    gbList.innerHTML = rows.map(function (r) {
-      return '<li><div class="gb-item-top"><b>' + gbEsc(r.nickname) + '</b>' +
-             '<span>' + gbEsc(gbDate(r.created_at)) + '</span></div>' +
-             '<p>' + gbEsc(r.message) + '</p></li>';
+    gbList.innerHTML = rows.map(function (r, i) {
+      return '<li data-key="' + gbEsc(gbKey(r, i)) + '">' +
+             '<div class="gb-item-top"><b>' + gbEsc(r.nickname) + '</b>' +
+             '<span>' + gbEsc(gbDate(r.created_at)) + '</span>' +
+             '<button type="button" class="gb-del" data-gb-del aria-expanded="false" aria-label="' +
+               gbEsc((r.nickname || "") + " 님의 방명록 지우기") + '">삭제</button></div>' +
+             '<p>' + gbEsc(r.message) + '</p>' +
+             '<form class="gb-pin" data-gb-pin hidden autocomplete="off">' +
+               '<span class="gb-pin-lb" aria-hidden="true">비밀번호</span>' +
+               '<input class="gb-input" type="password" maxlength="12" placeholder="••••" aria-label="삭제 비밀번호" enterkeyhint="done">' +
+               '<button type="submit" class="gb-pin-ok">지우기</button>' +
+               '<button type="button" class="gb-pin-no" data-gb-cancel>취소</button>' +
+             '</form></li>';
     }).join("");
-    if (!rows.length) gbNote.textContent = localOnly ? "방명록 준비 중이에요" : "첫 번째 방명록을 남겨 주세요 ♥";
-    else if (localOnly) gbNote.textContent = "방명록 준비 중 · 이 기기에 남긴 글만 보여요";
-    else gbNote.textContent = "";
+    if (!rows.length) gbSay(localOnly ? "방명록 준비 중이에요" : "첫 번째 방명록을 남겨 주세요 ♥");
+    else if (localOnly) gbSay("방명록 준비 중 · 이 기기에 남긴 글만 보여요");
+    else if (Date.now() - gbNoteAt > 4000) gbSay("");   /* 방금 띄운 안내는 목록을 다시 그려도 잠깐 남긴다 */
   }
 
   function gbLoad() {
@@ -1592,12 +1727,12 @@
     });
   }
 
-  function gbSend(nickname, message) {
+  function gbSend(nickname, message, pin) {
     if (IS_MINIAPP) {
       return fetch("api/guestbook", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ nickname: nickname, message: message })
+        body: JSON.stringify({ nickname: nickname, message: message, pin: pin })
       }).then(function (r) { return r.json(); });
     }
     return fetch(SB_URL + "/rest/v1/guestbook", {
@@ -1606,7 +1741,7 @@
         apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, Accept: "application/json",
         "Content-Type": "application/json", Prefer: "return=representation"
       },
-      body: JSON.stringify({ nickname: nickname, message: message })
+      body: JSON.stringify({ nickname: nickname, message: message, pin: pin })
     }).then(function (r) {
       if (!r.ok) throw new Error("guestbook " + r.status);
       return r.json().then(function (rows) { return { ok: true, entry: rows && rows[0] }; });
@@ -1620,27 +1755,104 @@
       e.preventDefault();
       if (gbSending) return;
       var nickname = (gbName.value || "").trim().slice(0, 12),
+          pin = ((gbPin && gbPin.value) || "").trim().slice(0, 12),
           message = (gbMsg.value || "").trim().slice(0, 60);
-      if (!nickname) { gbNote.textContent = "닉네임을 적어 주세요"; gbName.focus(); return; }
-      if (!message) { gbNote.textContent = "방명록 한마디를 적어 주세요"; gbMsg.focus(); return; }
+      if (!nickname) { gbSay("닉네임을 적어 주세요", true); gbName.focus(); return; }
+      if (!pin) { gbSay("삭제에 쓸 비밀번호를 정해 주세요", true); if (gbPin) gbPin.focus(); return; }
+      if (!message) { gbSay("방명록 한마디를 적어 주세요", true); gbMsg.focus(); return; }
       gbSending = true;
-      gbNote.textContent = "남기는 중…";
+      gbSay("남기는 중…");
       try { localStorage.setItem(GB_NICK, nickname); } catch (e2) {}
-      gbSend(nickname, message).then(function (d) {
+      gbSend(nickname, message, pin).then(function (d) {
         if (!d || d.ok === false) throw new Error("guestbook not ready");
-        var entry = d.entry || { nickname: nickname, message: message, created_at: new Date().toISOString() };
+        var got = d.entry || null,
+            entry = {
+              id: got ? got.id : null,
+              nickname: (got && got.nickname) || nickname,
+              message: (got && got.message) || message,
+              created_at: (got && got.created_at) || new Date().toISOString()
+            };
         gbHasRemote = true;
         gbPaint([entry].concat(gbCurrent), false);
         gbMsg.value = "";
-        gbNote.textContent = "방명록을 남겼어요 ♥";
+        if (gbPin) gbPin.value = "";
+        gbSay("방명록을 남겼어요 ♥");
       }).catch(function () {
         var rows = gbReadLocal();
-        rows.unshift({ nickname: nickname, message: message, created_at: new Date().toISOString() });
+        rows.unshift({ nickname: nickname, message: message, pin: pin, created_at: new Date().toISOString() });
         gbWriteLocal(rows);
         gbPaint(gbReadLocal(), true);
         gbMsg.value = "";
-        gbNote.textContent = "방명록 준비 중이라 이 기기에만 남겨 두었어요";
+        if (gbPin) gbPin.value = "";
+        gbSay("방명록 준비 중이라 이 기기에만 남겨 두었어요");
       }).then(function () { gbSending = false; });
+    });
+
+    /* 닉네임 → 비밀번호 → 한마디 (아이폰 키보드의 다음/이동) */
+    function gbNext(from, to) {
+      if (!from || !to) return;
+      from.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); to.focus(); }
+      });
+    }
+    gbNext(gbName, gbPin);
+    gbNext(gbPin, gbMsg);
+  }
+
+  /* 목록 안의 삭제 버튼·비밀번호 칸 — 목록을 다시 그려도 한 번만 걸면 된다 */
+  if (gbList) {
+    gbList.addEventListener("click", function (e) {
+      var el = e.target;
+      if (!el || !el.closest) return;
+      var del = el.closest("[data-gb-del]");
+      if (del) {
+        var li = del.closest("li");
+        if (li) gbPanel(li, !li.classList.contains("open"));
+        return;
+      }
+      var no = el.closest("[data-gb-cancel]");
+      if (no) {
+        var li2 = no.closest("li");
+        if (li2) gbPanel(li2, false);
+      }
+    });
+
+    gbList.addEventListener("submit", function (e) {
+      var f = e.target;
+      if (!f || !f.hasAttribute || !f.hasAttribute("data-gb-pin")) return;
+      e.preventDefault();
+      if (gbDeleting) return;
+      var li = f.closest("li"),
+          entry = li ? gbItemByKey(li.getAttribute("data-key")) : null,
+          inp = f.querySelector("input"),
+          pin = ((inp && inp.value) || "").trim().slice(0, 12);
+      if (!pin) {
+        gbSay("비밀번호를 적어 주세요", true);
+        if (inp) { try { inp.focus(); } catch (e2) {} }
+        return;
+      }
+      gbDeleting = true;
+      gbSay("지우는 중…");
+      gbDelete(entry, pin).then(function (gone) {
+        if (!gone) {
+          gbSay("비밀번호가 맞지 않아요", true);
+          f.classList.remove("bad");
+          void f.offsetWidth;              /* 같은 흔들기가 다시 재생되게 */
+          f.classList.add("bad");
+          if (inp) { try { inp.focus(); inp.select(); } catch (e3) {} }
+          return;
+        }
+        if (entry && entry.id != null) {
+          gbPaint(gbCurrent.filter(function (r) { return String(r.id) !== String(entry.id); }),
+                  !gbHasRemote);
+          setTimeout(gbLoad, 800);         /* 서버 목록과 한 번 더 맞춘다 */
+        } else {
+          gbPaint(gbReadLocal(), true);
+        }
+        gbSay("방명록을 지웠어요");
+      }).catch(function () {
+        gbSay("지금은 지울 수 없어요. 잠시 뒤에 다시 해 주세요", true);
+      }).then(function () { gbDeleting = false; });
     });
   }
 
