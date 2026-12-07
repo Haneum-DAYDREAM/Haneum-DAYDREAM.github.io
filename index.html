@@ -915,7 +915,8 @@
             <button type="button" class="tab" data-site="0">Birthday Dream</button>
             <button type="button" class="tab" data-site="1">Haneumcraft</button>
             <button type="button" class="tab" data-site="2">Today Haneum</button>
-            <button type="button" class="tab" data-site="3" data-track>Track Notes</button>
+            <button type="button" class="tab" data-site="3">Winter Daydream</button>
+            <button type="button" class="tab" data-site="4" data-track>Track Notes</button>
           </nav>
         </header>
 
@@ -1009,7 +1010,8 @@
               <button type="button" class="pin" data-i="0" style="left:20.5%;top:25%" aria-label="01 Birthday Dream 미리 보기">01<span class="pin-tip">Birthday Dream</span></button>
               <button type="button" class="pin" data-i="1" style="left:80%;top:57.5%" aria-label="02 Haneumcraft 미리 보기">02<span class="pin-tip">Haneumcraft</span></button>
               <button type="button" class="pin" data-i="2" style="left:64.5%;top:43%" aria-label="03 Today Haneum 미리 보기">03<span class="pin-tip">Today Haneum</span></button>
-              <button type="button" class="pin" data-i="3" data-track style="left:13.5%;top:59.5%" aria-label="04 Track Notes 미리 보기">04<span class="pin-tip">Track Notes</span></button>
+              <button type="button" class="pin" data-i="3" style="left:72%;top:26%" aria-label="04 Winter Daydream 미리 보기">04<span class="pin-tip">Winter Daydream</span></button>
+              <button type="button" class="pin" data-i="4" data-track style="left:13.5%;top:59.5%" aria-label="05 Track Notes 미리 보기">05<span class="pin-tip">Track Notes</span></button>
 
               <!-- 금발 한음이 미니미 -->
               <div class="minimi" id="minimi" role="img" aria-label="한음이 미니미 — 금발 한음이 픽셀 캐릭터">
@@ -1033,7 +1035,8 @@
               <button type="button" class="obj" data-i="0"><b>01</b><span>Birthday Dream<i>12.20 팬콘</i></span></button>
               <button type="button" class="obj" data-i="1"><b>02</b><span>Haneumcraft<i>한음이 키우기!</i></span></button>
               <button type="button" class="obj" data-i="2"><b>03</b><span>Today Haneum<i>N년전 한음</i></span></button>
-              <button type="button" class="obj" data-i="3" data-track><b>04</b><span>Track Notes<i>웹 매거진</i></span></button>
+              <button type="button" class="obj" data-i="3"><b>04</b><span>Winter Daydream<i>겨울 트리 광장</i></span></button>
+              <button type="button" class="obj" data-i="4" data-track><b>05</b><span>Track Notes<i>웹 매거진</i></span></button>
             </div>
           </div>
 
@@ -1046,7 +1049,8 @@
         <button type="button" class="stab" data-rsite="0" title="Birthday Dream">팬콘</button>
         <button type="button" class="stab" data-rsite="1" title="Haneumcraft">게임</button>
         <button type="button" class="stab" data-rsite="2" title="Today Haneum">데일리</button>
-        <button type="button" class="stab" data-rsite="3" data-track title="Track Notes">매거진</button>
+        <button type="button" class="stab" data-rsite="3" title="Winter Daydream">트리</button>
+        <button type="button" class="stab" data-rsite="4" data-track title="Track Notes">매거진</button>
       </nav>
     </div>
 
@@ -1116,7 +1120,14 @@
       url: "https://haneum-daydream.github.io/today-haneum/"
     },
     {
-      no: "04", title: "Track Notes", kind: "웹 매거진 · DAYDREAM",
+      no: "04", title: "Winter Daydream", kind: "겨울 광장 · 트리 꾸미기",
+      desc: "눈 내리는 겨울 광장에서 함께 트리를 꾸미고, 눈사람과 눈오리를 만들며 놀 수 있어요!",
+      meta: "3D Winter Plaza · Tree & Snowmen · 2026",
+      img: "art/web/winter.jpg", pos: "50% 48%",
+      url: "https://haneum-daydream.github.io/winter-cabin/"
+    },
+    {
+      no: "05", title: "Track Notes", kind: "웹 매거진 · DAYDREAM",
       desc: "2nd EP [DAYDREAM] 아홉 트랙을 한 권으로 묶은 감상 매거진. 16페이지, 인쇄본을 그대로 웹으로 옮긴 판본이에요.",
       meta: "2nd EP [DAYDREAM] · 16p · 2026",
       img: "art/web/track.jpg", pos: "50% 42%",
@@ -1124,9 +1135,9 @@
     }
   ];
 
-  /* Track Notes를 숨길 때는 목록에서도 빼 둔다 — 미리보기 이전/다음 이동이 03에서 끝난다 */
+  /* Track Notes를 숨길 때는 목록에서도 빼 둔다 — 미리보기 이전/다음 이동이 04에서 끝난다 */
   if (!SHOW_TRACK_NOTES) {
-    SITES = SITES.filter(function (s) { return s.no !== "04"; });
+    SITES = SITES.filter(function (s) { return s.no !== "05"; });
   }
 
   /* DAYDREAM 실제 가사 발췌 (TRACK NOTES 원고 · 나무위키 대조, 2026-12-04) */
