@@ -301,8 +301,12 @@
   .today.swap .lyric-src{opacity:0}
   .today:hover .card-head,.today:focus-visible .card-head{background:linear-gradient(180deg,#E8F5FE,#D8ECFA)}
 
-  /* dday */
-  .dday{display:none;width:100%;text-align:left}
+  /* dday — 누르면 팬콘 홈페이지로 (a 태그라 밑줄·색은 상속 그대로) */
+  .dday{
+    display:none;width:100%;text-align:left;text-decoration:none;color:inherit;cursor:pointer;
+    transition:transform .14s ease,box-shadow .14s ease;
+  }
+  .dday:hover,.dday:focus-visible{transform:translateY(-1px);box-shadow:2px 4px 0 #DDEFFA}
   .dday .body{display:flex;align-items:center;gap:11px;padding:9px 12px 10px}
   .d-num{
     font-family:var(--px);font-weight:700;font-size:23px;line-height:1;color:var(--rose-d);
@@ -944,13 +948,13 @@
               </div>
             </div>
 
-            <button type="button" class="card dday" id="ddayCard" aria-label="Birthday Dream 디데이 — 팬콘 미리 보기">
+            <a class="card dday" id="ddayCard" href="https://haneum-daydream.github.io/birthday-dream/" target="_blank" rel="noopener noreferrer" aria-label="Birthday Dream 디데이 — 팬콘 홈페이지 열기">
               <div class="card-head"><b>D-DAY</b><i>birthday dream</i></div>
               <div class="body">
                 <p class="d-num" id="ddayNum">D-15</p>
                 <p class="d-label"><b>2026.12.20 팬콘</b>큐브컨벤션센터<span>13:00 / 18:00</span></p>
               </div>
-            </button>
+            </a>
 
             <section class="card guestbook" id="guestbook" aria-labelledby="gbTtl">
               <div class="card-head"><b id="gbTtl">방명록</b><i>일촌평</i></div>
@@ -1068,7 +1072,7 @@
   var SITES = [
     {
       no: "01", title: "Birthday Dream", kind: "생일 팬콘 · 12.20",
-      desc: "12월 20일 큐브컨벤션센터에서 두 번의 생일축하 팬콘서트가 열려요.",
+      desc: "12월 20일, 한음이의 생일파티에 초대합니다!",
       meta: "12.20 · FAN CONCERT at Cube Convention Center · 13:00 / 18:00",
       img: "art/web/birthday.jpg", pos: "50% 8%",
       url: "https://haneum-daydream.github.io/birthday-dream/"
@@ -1902,8 +1906,6 @@
   if (ddayNum) {
     ddayNum.textContent = diff > 0 ? "D-" + diff : (diff === 0 ? "D-DAY" : "D+" + (-diff));
   }
-  var ddayCard = document.getElementById("ddayCard");
-  if (ddayCard) ddayCard.addEventListener("click", function () { openPreview(2); });
 
   showLine(true);
   paintTrack(0);                      /* BGM 카드엔 01번 곡이 먼저 보이게 (재생은 눌러야) */
