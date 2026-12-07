@@ -319,10 +319,10 @@
 
   /* 방명록 (일촌평) */
   .guestbook .body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:8px}
-  /* 목록은 칸 안에서 세로 스크롤 — 약 10개 분량이 한눈에 보이고 그 위는 이 안에서 내린다 */
+  /* 목록은 칸 안에서 세로 스크롤 — 한눈에 7개(첫 글 40 + 6×46 = 316px)까지 보이고 8번째가 살짝 걸린다 */
   .gb-list{
     list-style:none;display:flex;flex-direction:column;
-    max-height:480px;overflow-y:auto;overscroll-behavior:contain;
+    max-height:330px;overflow-y:auto;overscroll-behavior:contain;
     padding-right:4px;
     scrollbar-width:thin;scrollbar-color:#B4DBF1 transparent;
   }
