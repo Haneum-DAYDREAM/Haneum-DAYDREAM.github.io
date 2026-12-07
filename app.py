@@ -1,9 +1,9 @@
 """한음이의 마이룸 — 방문자 수(TODAY/TOTAL)와 방명록 프록시.
 
-미니앱은 바깥 주소를 직접 부를 수 없으므로,
-· 방문자 수는 웹(haneum-daydream.github.io)과 같은 abacus 카운터를 이 백엔드가 대신 호출해 숫자만 돌려주고,
+미니앱은 바깥 주소를 직접 부를 수 없으므로, 이 백엔드가 대신 부르고 숫자만 돌려준다.
+· 방문자 수는 웹(haneum-daydream.github.io)과 같은 Supabase `public.bump_visit(p_day)` RPC —
+  웹이 페이지에서 RPC를 바로 부르는 것과 같은 표(site_visits)를 올려서 어디서 봐도 숫자가 같다.
 · 방명록은 Supabase `guestbook` 테이블을 대신 읽고 쓴다(글마다 비밀번호 `pin`, 삭제는 pin이 맞을 때만).
-키 이름은 index.html의 COUNTER_NS / myroom-v2-today-* / myroom-v2-total 과 같아야 한다.
 """
 
 import re
@@ -14,9 +14,7 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
-ABACUS_BASE = "https://abacus.jasoncameron.dev"
-COUNTER_NS = "haneum-daydream.github.io"
-TIMEOUT = 4            # 요청 하나가 10초를 넘지 않게 (카운터 두 번 호출)
+TIMEOUT = 6            # 요청 하나가 6초를 넘지 않게
 
 SUPABASE_URL = "https://poqisxptpkuurzfhsalm.supabase.co"
 SUPABASE_KEY = "sb_publishable_1gnmXLFyKYTOwN3MdLoNzg_UYQqrilo"
@@ -25,48 +23,13 @@ GB_LIMIT = 20
 GB_PIN_MAX = 12
 GB_ID_RE = re.compile(r"^[0-9A-Za-z_-]{1,40}$")
 
+# 이 프로세스가 마지막으로 올린 값 — site_visits SELECT가 막혀 있을 때 GET /api/visit의 fallback
+LAST_COUNTS = {"day": None, "today": None, "total": None}
+
 
 def kst_date_key():
     """KST(UTC+9) 날짜 키 — 한국은 서머타임이 없어 고정 오프셋으로 계산한다."""
     return (datetime.now(timezone.utc) + timedelta(hours=9)).strftime("%Y-%m-%d")
-
-
-def counter(kind, key):
-    """kind='hit'이면 +1 한 뒤의 값, 'get'이면 현재 값. 실패하면 None."""
-    url = f"{ABACUS_BASE}/{kind}/{COUNTER_NS}/{key}"
-    try:
-        res = requests.get(url, timeout=TIMEOUT, headers={"Accept": "application/json"})
-        res.raise_for_status()
-        value = res.json().get("value")
-        return value if isinstance(value, int) else None
-    except Exception:
-        return None
-
-
-def read_counts(bump):
-    kind = "hit" if bump else "get"
-    return {
-        "today": counter(kind, "myroom-v2-today-" + kst_date_key()),
-        "total": counter(kind, "myroom-v2-total"),
-    }
-
-
-@app.get("/api/load")
-def load():
-    # 자주 바뀌는 값은 넣지 않는다 — 넣으면 열 때마다 새로고침 배너가 뜬다.
-    return jsonify(ok=True)
-
-
-@app.post("/api/visit")
-def visit():
-    # 방문 1회 집계: TODAY·TOTAL +1 (웹이 abacus를 직접 부를 때와 같은 숫자)
-    return jsonify(read_counts(True))
-
-
-@app.get("/api/visit")
-def visit_read():
-    # 집계 없이 현재 값만
-    return jsonify(read_counts(False))
 
 
 def sb_headers(extra=None):
@@ -78,6 +41,79 @@ def sb_headers(extra=None):
     if extra:
         h.update(extra)
     return h
+
+
+def _count(value):
+    # bool은 int의 하위형이라 숫자 판별에서 빼 둔다
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def bump_visit():
+    """Supabase RPC `bump_visit(p_day)` — 오늘·전체를 +1 하고 올라간 뒤의 두 숫자를 돌려준다.
+
+    응답은 `[{"today_count": 숫자, "total_count": 숫자}]` (객체로 와도 받는다). 실패하면 None.
+    """
+    day = kst_date_key()
+    try:
+        res = requests.post(
+            f"{SUPABASE_URL}/rest/v1/rpc/bump_visit",
+            headers=sb_headers({"Content-Type": "application/json"}),
+            json={"p_day": day},
+            timeout=TIMEOUT,
+        )
+        if res.status_code >= 400:
+            return {"today": None, "total": None}
+        data = res.json()
+        row = data[0] if isinstance(data, list) and data else data
+        if not isinstance(row, dict):
+            return {"today": None, "total": None}
+        counts = {"today": _count(row.get("today_count")), "total": _count(row.get("total_count"))}
+        if counts["today"] is not None or counts["total"] is not None:
+            LAST_COUNTS.update(day=day, today=counts["today"], total=counts["total"])
+        return counts
+    except Exception:
+        return {"today": None, "total": None}
+
+
+def read_visit():
+    """집계 없이 현재 값 — site_visits SELECT가 열려 있으면 표에서, 아니면 마지막으로 올린 값을 돌려준다."""
+    day = kst_date_key()
+    try:
+        res = requests.get(
+            f"{SUPABASE_URL}/rest/v1/site_visits",
+            params={"day": f"in.({day},total)", "select": "day,count"},
+            headers=sb_headers(),
+            timeout=TIMEOUT,
+        )
+        if res.status_code < 400:
+            rows = res.json()
+            if isinstance(rows, list):
+                found = {r.get("day"): _count(r.get("count")) for r in rows if isinstance(r, dict)}
+                return {"today": found.get(day), "total": found.get("total")}
+    except Exception:
+        pass
+    # SELECT 권한이 없을 때(anon 롤) — 이 프로세스가 오늘 마지막으로 올린 값
+    if LAST_COUNTS.get("day") == day:
+        return {"today": LAST_COUNTS.get("today"), "total": LAST_COUNTS.get("total")}
+    return {"today": None, "total": None}
+
+
+@app.get("/api/load")
+def load():
+    # 자주 바뀌는 값은 넣지 않는다 — 넣으면 열 때마다 새로고침 배너가 뜬다.
+    return jsonify(ok=True)
+
+
+@app.post("/api/visit")
+def visit():
+    # 방문 1회 집계: TODAY·TOTAL +1 (웹이 Supabase RPC를 직접 부를 때와 같은 숫자)
+    return jsonify(bump_visit())
+
+
+@app.get("/api/visit")
+def visit_read():
+    # 집계 없이 현재 값만
+    return jsonify(read_visit())
 
 
 @app.get("/api/guestbook")

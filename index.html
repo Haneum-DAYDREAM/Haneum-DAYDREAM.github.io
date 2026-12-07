@@ -652,8 +652,10 @@
     .pin{width:25px;height:25px;font-size:9px}
     .sticky{display:none}
     .obj:last-child{grid-column:auto}
-    .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%}
+    .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%}
     .tab{justify-content:center;padding:0 4px;font-size:9px;height:24px}
+    /* 탭이 홀수(미니앱 5개 — Track Notes 포함)면 마지막 하나가 한 줄을 다 써서 2+2+1이 어색하지 않게 */
+    .tabs .tab:last-child:nth-child(odd){grid-column:1 / -1}
     .rings-top{gap:13px}
     .rings-top i{width:13px;height:11px}
     .rings-top i:nth-child(n+7){display:none}
@@ -1140,6 +1142,10 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* Supabase — 방명록 테이블과 방문자 수 RPC(bump_visit)를 한 곳에서 같이 쓴다(공개용 publishable 키) */
+  var SB_URL = "https://poqisxptpkuurzfhsalm.supabase.co",
+      SB_KEY = "sb_publishable_1gnmXLFyKYTOwN3MdLoNzg_UYQqrilo";
+
   /* 미니앱인지 — window.initialData는 앱이 /api/load 답을 넣어 두는 값 */
   var IS_MINIAPP = (typeof window.initialData !== "undefined") ||
                    location.protocol === "pickle:" ||
@@ -1282,11 +1288,10 @@
     else if (e.key === "ArrowLeft") { stepPreview(-1); }
   });
 
-  /* ── 방문자 수 · 미니앱은 app.py(api/visit)를 거쳐, 웹은 abacus를 바로 부른다 ── */
+  /* ── 방문자 수 · 웹은 Supabase RPC(bump_visit)를 바로, 미니앱은 app.py(api/visit)를 거친다.
+     두 길 모두 같은 public.site_visits를 올리므로 트위터 인앱·사파리·크롬·피클 미니앱 어디서 봐도 같은 숫자다. ── */
   var todayNum = $("#todayNum"), totalNum = $("#totalNum"), countLine = $("#pCount"),
-      COUNTER_BASE = "https://abacus.jasoncameron.dev",
-      COUNTER_NS = "haneum-daydream.github.io",
-      COUNT_CACHE = "haneum-myroom-counts-v2";
+      COUNT_CACHE = "haneum-myroom-counts-v3";   /* v3 — abacus 시절 값이 잠깐 비치지 않게 키를 올렸다 */
 
   /* KST(UTC+9) 날짜 키 — 한국은 서머타임이 없어 UTC+9 고정으로 계산 */
   function kstDateKey() {
@@ -1308,27 +1313,38 @@
     el.classList.toggle("stale", !!stale);
   }
 
-  function bumpCounter(name) {
-    var url = COUNTER_BASE + "/hit/" + COUNTER_NS + "/" + encodeURIComponent(name),
-        opts = { cache: "no-store", headers: { Accept: "application/json" } },
-        ctl = null,
-        timer = null;
+  /* 웹: Supabase RPC bump_visit(p_day) 한 번 — 오늘·전체를 함께 +1 하고 올라간 뒤의 두 숫자를 돌려준다.
+     응답은 [{"today_count":숫자,"total_count":숫자}] (객체로 와도 받는다). 실패하면 null. */
+  function supabaseBump() {
+    var opts = {
+      method: "POST", cache: "no-store",
+      headers: {
+        "apikey": SB_KEY,
+        "Authorization": "Bearer " + SB_KEY,
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({ p_day: kstDateKey() })
+    }, ctl = null, timer = null;
     if (typeof AbortController === "function") { ctl = new AbortController(); opts.signal = ctl.signal; }
     timer = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
-    return fetch(url, opts).then(function (r) {
+    return fetch(SB_URL + "/rest/v1/rpc/bump_visit", opts).then(function (r) {
       clearTimeout(timer);
-      if (!r.ok) throw new Error("counter HTTP " + r.status);
+      if (!r.ok) throw new Error("visit HTTP " + r.status);
       return r.json();
     }).then(function (d) {
-      if (!d || typeof d.value !== "number") throw new Error("counter payload");
-      return d.value;
+      var row = Array.isArray(d) ? d[0] : d,
+          today = (row && typeof row.today_count === "number") ? row.today_count : null,
+          total = (row && typeof row.total_count === "number") ? row.total_count : null;
+      if (today === null && total === null) throw new Error("visit payload");
+      return { today: today, total: total };
     }, function (err) {
       clearTimeout(timer);
       throw err;
     });
   }
 
-  /* 미니앱: 백엔드(app.py)가 abacus를 대신 불러 오늘·전체를 한 번에 돌려준다 */
+  /* 미니앱: 백엔드(app.py)가 Supabase bump_visit을 대신 불러 오늘·전체를 한 번에 돌려준다 */
   function visitViaBackend() {
     var opts = { method: "POST", cache: "no-store", headers: { Accept: "application/json" } },
         ctl = null, timer = null;
@@ -1349,13 +1365,10 @@
     });
   }
 
-  /* 방문 1회 집계 — 환경에 따라 길만 다르고, 오르는 카운터는 웹과 같은 것 */
+  /* 방문 1회 집계 — 환경에 따라 길만 다르고, 올라가는 곳은 웹·미니앱 모두 같은 Supabase 표 */
   function bumpVisit() {
     if (IS_MINIAPP) return visitViaBackend();
-    return Promise.all([
-      bumpCounter("myroom-v2-today-" + kstDateKey()),
-      bumpCounter("myroom-v2-total")
-    ]).then(function (v) { return { today: v[0], total: v[1] }; });
+    return supabaseBump();
   }
 
   (function visitorCounts() {
@@ -1601,9 +1614,7 @@
   /* ── 방명록 — 웹은 Supabase REST(/rest/v1/guestbook)를 바로, 미니앱은 app.py(/api/guestbook)를 거친다.
      테이블이 아직 없거나 잠깐 끊겨도 화면이 깨지지 않게: 보던 목록은 그대로 두고,
      처음부터 못 불러오면 이 기기에 남긴 글(localStorage)을 보여 준다. ── */
-  var SB_URL = "https://poqisxptpkuurzfhsalm.supabase.co",
-      SB_KEY = "sb_publishable_1gnmXLFyKYTOwN3MdLoNzg_UYQqrilo",
-      GB_LOCAL = "haneum-guestbook-local-v1",
+  var GB_LOCAL = "haneum-guestbook-local-v1",
       GB_NICK = "haneum-guestbook-nick",
       GB_COLS = "select=id,nickname,message,created_at&order=created_at.desc&limit=20",
       gbForm = $("#gbForm"), gbName = $("#gbName"), gbPin = $("#gbPin"), gbMsg = $("#gbMsg"),
