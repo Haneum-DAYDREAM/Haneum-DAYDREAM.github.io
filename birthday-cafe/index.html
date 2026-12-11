@@ -1631,6 +1631,7 @@ body.in-game #page-home{display:none}
     itemMiyeokguk:'assets/item_miyeokguk.jpg',
     itemStrawberry:'assets/item_strawberry.jpg',
     itemChoco:'assets/item_choco.jpg',
+    corridorHaneum:'assets/cut_corridor_haneum.jpg',
     noteOpen:'assets/cut_note_open.jpg',
     noteCover:'assets/cut_note_cover.jpg',
     chocoMilk:'assets/cut_chocomilk.jpg',
@@ -1669,13 +1670,13 @@ body.in-game #page-home{display:none}
     /* ================= PROLOGUE · 2년의 짝사랑, 졸업 전 D-7 ================= */
     '0-1':{bg:'window', chap:'PROLOGUE', place:'겨울, 졸업 전 마지막 12월', who:'', text:'2년 전 봄부터였다\n복도에서 스칠 때마다 시선이 자꾸 한 사람에게만 멈추기 시작한 건', next:'0-2'},
     '0-2':{bg:'hall', chap:'PROLOGUE', place:'학교 복도', who:'', text:'어느새 세 번째 겨울이 왔고, 한음 선배의 졸업도 이제 머지않았다\n같은 교복을 입고 이 복도를 함께 걸을 수 있는 날이 손에 꼽힐 만큼 줄어들었다', next:'0-3'},
-    '0-3':{bg:'desk', chap:'PROLOGUE', place:'12월 14일 · D-7', who:'', text:'선배의 생일, 12월 21일까지 딱 일주일\n이 1년이 가기 전에, 선배가 졸업하기 전에 이번엔 꼭 마음을 전하기로 했다', next:'0-4'},
+    '0-3':{bg:'desk', chap:'PROLOGUE', place:'12월 14일 · D-7', who:'', text:'선배의 생일, 12월 21일까지 딱 일주일\n선배가 졸업하기 전에 선배의 생일날, 이번엔 꼭 마음을 전하기로 했다', next:'0-4'},
     '0-4':{bg:'curtain', chap:'PROLOGUE', place:'12월 14일 아침', who:'나', text:'“일주일 안에… 좋아하는 마음은 숨길 수 없다고 꼭 말할 거야”', next:'1-1'},
 
     /* ================= SCENE 01 · 교실 창가 · 12월 아침 ================= */
     '1-1':{bg:'window', chap:'SCENE 01', place:'교실 창가', who:'', text:'12월의 아침, 교실 창가\n창으로 든 빛이 아직 차가운 책상 위에 내려앉아 있었다', next:'1-2'},
     '1-2':{bg:'window', chap:'SCENE 01', place:'교실 창가', who:'', text:'1교시 종이 울리기 직전,\n책상에 엎드려 있던 선배가 창밖의 빛을 등지고 고개를 들었다', next:'1-3'},
-    '1-3':{bg:'desk', chap:'SCENE 01', place:'교실 창가', who:'한음 선배', text:'1교시 곧 시작인데 걸어갈 생각은 아니지?', choice:[
+    '1-3':{bg:'corridorHaneum', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'1교시 곧 시작인데 걸어갈 생각은 아니지?', choice:[
       {t:'뛰면 1분이면 돼요', d:2, go:'1-A1'},
       {t:'선배는 여기 앉아 있잖아요', d:1, go:'1-B1'},
       {t:'…조금만 더. 앉아 있을래요', d:0, go:'1-C1'}
@@ -1701,7 +1702,7 @@ body.in-game #page-home{display:none}
     '1-C1':{bg:'desk', chap:'SCENE 01', place:'교실 창가', who:'한음 선배', text:'시간 얼마 안 남았어\n늦으면 진짜 큰일 난다고', next:'1-C2'},
     '1-C2':{bg:'desk', chap:'SCENE 01', place:'교실 앞', who:'한음 선배', text:'손 잡아\n넘어지면 더 늦어', next:'1-C3'},
     '1-C3':{bg:'hall', chap:'SCENE 01', place:'복도', who:'', text:'손을 잡고 걸었는데 이상하게 늦지 않았다\n문이 닫히기 직전에 우리는 들어갔다\n손은 교실 앞에서야 놓았다', next:'1-C4'},
-    '1-C4':{bg:'desk', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'이제 다 왔는데 손 아직 안 놓았네', next:'1-C5'},
+    '1-C4':{bg:'corridorHaneum', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'이제 다 왔는데 손 아직 안 놓았네', next:'1-C5'},
     '1-C5':{bg:'gaze', chap:'SCENE 01', place:'교실 앞', who:'나', text:'선배가 먼저 웃으며 손을 놔 줬지만 손끝의 온기는 한참 남았다\n일주일 안에 이 손 다시 잡을 수 있을까', next:'1-4'},
 
     /* --- 공통 · 아침 한 잔 --- */
