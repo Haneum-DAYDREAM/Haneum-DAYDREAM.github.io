@@ -997,6 +997,83 @@ body.in-game #page-home{display:none}
 /* DATE 한 줄 맞춤 */
 #page-home .tk-row b{font-size:13px;letter-spacing:-.02em;white-space:nowrap}
 
+
+/* 부드러운 경계 + 한 단계 작은 정갈한 글씨 크기 */
+#page-home .card::before,
+#page-home .gift-card::before,
+#page-home .notice::before,
+#page-home .menu-item::before{display:none!important}
+
+#page-home .card,
+#page-home .gift-card,
+#page-home .event.open,
+#page-home .notice{
+  border:1.5px solid rgba(255,255,255,.92)!important;
+  background:radial-gradient(rgba(164,210,242,.15) 1px,transparent 1px),rgba(255,255,255,.84)!important;
+  background-size:14px 14px,auto!important;
+  box-shadow:0 0 22px 2px rgba(154,206,242,.36),0 10px 26px -14px rgba(72,134,186,.26)!important;
+  backdrop-filter:blur(6px);
+}
+#page-home .gift-card.hi,
+#page-home .event.open{
+  background:radial-gradient(rgba(244,208,92,.14) 1px,transparent 1px),rgba(255,252,238,.88)!important;
+  box-shadow:0 0 22px 2px rgba(235,204,110,.32),0 10px 26px -14px rgba(150,120,20,.2)!important;
+}
+#page-home .menu-item{
+  border:1.5px solid rgba(255,255,255,.92)!important;
+  background:rgba(255,255,255,.86)!important;
+  box-shadow:0 0 16px 1px rgba(154,206,242,.3),0 6px 16px -10px rgba(72,134,186,.2)!important;
+  padding:10px 14px!important;
+}
+#page-home .menu-item.set{
+  background:rgba(255,251,232,.9)!important;
+  box-shadow:0 0 16px 1px rgba(235,204,110,.3),0 6px 16px -10px rgba(150,120,20,.18)!important;
+}
+#page-home .tk{
+  border:1px solid rgba(167,209,239,.65)!important;
+  background:rgba(245,251,255,.78)!important;
+}
+#page-home .sec-en{
+  border:1px solid rgba(255,255,255,.92)!important;
+  box-shadow:0 0 12px rgba(154,206,242,.35)!important;
+  font-size:11px!important;padding:2px 10px!important;
+}
+#page-home .sec-head h2{
+  font-size:17.5px!important;
+  text-shadow:0 0 8px rgba(255,255,255,.95),0 1px 2px rgba(130,185,228,.3)!important;
+}
+#page-home .loc-name{font-size:21.5px!important;text-shadow:0 0 8px rgba(255,255,255,.95)!important}
+#page-home .loc-en{font-size:10px!important}
+#page-home .loc-addr{font-size:13px!important}
+#page-home .tk-row span{font-size:10px!important}
+#page-home .tk-row b{font-size:12.5px!important}
+#page-home .tk-row b i{font-size:10.5px!important}
+#page-home .walk li b{font-size:12.5px!important}
+#page-home .walk li span{font-size:11px!important}
+#page-home .menu-item b{font-size:14px!important}
+#page-home .menu-item span{font-size:10.5px!important;padding:2px 9px!important}
+#page-home .gift-card b{font-size:12.5px!important;padding:2px 10px!important}
+#page-home .gift-card p{font-size:12.5px!important;line-height:1.6!important}
+#page-home .gift-card .gr-sub{font-size:10px!important}
+#page-home .hint{font-size:11.5px!important}
+#page-home .hash span{
+  font-size:14px!important;padding:6px 13px!important;
+  border:1px solid rgba(191,224,248,.8)!important;
+  box-shadow:0 0 14px rgba(154,206,242,.32)!important;
+}
+#page-home .booth p{font-size:12.5px!important}
+#page-home .event b{font-size:14px!important}
+#page-home .event p{font-size:11.5px!important}
+#page-home .event.open .ev-go{font-size:11.5px!important;padding:6px 11px!important}
+#page-home .notice li{font-size:12px!important;line-height:1.7!important}
+#page-home .game-cta{
+  border:2px solid rgba(255,255,255,.92)!important;
+  box-shadow:0 0 24px 2px rgba(154,206,242,.38),0 10px 26px -14px rgba(72,134,186,.26)!important;
+}
+#page-home .cta-dlg{border:1.5px solid rgba(142,198,238,.75)!important}
+#page-home .cta-line{font-size:14.5px!important}
+#page-home .cta-choices{font-size:11px!important}
+
 /* =========================================================
    GAME UI — 하늘빛(스카이) 테마 (2026-12-11)
    핑크 계열 → 파스텔/선명한 하늘색, 글자 대비 유지
