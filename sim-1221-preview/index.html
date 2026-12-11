@@ -1037,8 +1037,8 @@ body.in-game #page-home{display:none}
 }
 #page-home .game-cta::before{
   content:"";position:absolute;inset:-10px;width:auto;height:auto;border-radius:0;z-index:0;
-  background:url("assets/bg_corridor.jpg") center/cover no-repeat;
-  filter:blur(4px);transform:scale(1.04);
+  background:url("assets/cut_window.jpg") center 25%/cover no-repeat;
+  filter:blur(5px);transform:scale(1.05);
 }
 #page-home .game-cta::after{
   content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:0;z-index:0;
@@ -1149,7 +1149,7 @@ body.in-game #page-home{display:none}
   box-shadow:0 0 24px 2px rgba(154,206,242,.38),0 10px 26px -14px rgba(72,134,186,.26)!important;
 }
 #page-home .cta-dlg{border:1.5px solid rgba(142,198,238,.75)!important}
-#page-home .cta-line{font-size:14.5px!important}
+#page-home .cta-line{font-size:clamp(11.5px,3.3vw,14px)!important;white-space:nowrap!important;letter-spacing:-.03em!important}
 #page-home .cta-choices{font-size:11px!important}
 
 /* =========================================================
