@@ -802,6 +802,14 @@ body.in-game #page-home{display:none}
 /* 나눔고딕 700 : 홈 공지 일정 텍스트 */
 .tk-row b,#page-home .tk-row b{font-weight:700}
 .sec-head h2,#page-home .sec-head h2{font-weight:700}
+
+/* 카페 메뉴 */
+.menu-list{display:grid;gap:8px}
+.menu-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.88);border:1px solid rgba(168,210,240,.75);box-shadow:0 4px 12px -6px rgba(32,88,136,.18)}
+.menu-item b{font-size:14px;font-weight:700;color:#143350}
+.menu-item span{font-size:11px;font-weight:700;color:#3d8cc4;background:rgba(162,215,245,.25);padding:4px 9px;border-radius:999px}
+.menu-item.set{background:linear-gradient(135deg,rgba(232,246,255,.96),rgba(255,255,255,.94));border-color:rgba(90,166,216,.65)}
+.menu-item.set span{color:#1d4a72;background:rgba(162,215,245,.45)}
 </style>
 </head>
 <body>
@@ -867,6 +875,16 @@ body.in-game #page-home{display:none}
     </section>
 
     <section id="menu" class="sec">
+      <div class="sec-head"><span class="sec-en">Menu</span><h2>카페 메뉴</h2></div>
+      <div class="menu-list">
+        <div class="menu-item"><b>콜드브루 커피</b><span>DRINK</span></div>
+        <div class="menu-item"><b>딸기라떼</b><span>DRINK</span></div>
+        <div class="menu-item"><b>초코라떼</b><span>DRINK</span></div>
+        <div class="menu-item set"><b>음료+쿠키 세트</b><span>SET</span></div>
+      </div>
+    </section>
+
+    <section id="gift" class="sec">
       <div class="sec-head"><span class="sec-en">Gift</span><h2>특전 안내</h2></div>
       <div class="gift">
         <div class="gift-card">
