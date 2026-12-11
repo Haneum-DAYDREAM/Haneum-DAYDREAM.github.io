@@ -1073,7 +1073,7 @@ body.in-game #page-home{display:none}
         <div class="bdm-veil" data-bdm-close></div>
         <div class="bdm-box" role="dialog" aria-modal="true" aria-labelledby="bdmTitle">
           <b id="bdmTitle">쪽지 삭제</b>
-          <p id="bdmMsg">쪽지를 남길 때 정한 비밀번호 4자리를 입력해 주세요.</p>
+          <p id="bdmMsg">비밀번호 4자리</p>
           <input id="bdmPw" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="••••">
           <div class="bdm-btns">
             <button type="button" id="bdmCancel">취소</button>
@@ -1997,7 +1997,7 @@ body.in-game #page-home{display:none}
       delId = id;
       if(typeof toastEl !== 'undefined' && toastEl) toastEl.classList.remove('on');   /* 안내 문구가 가리지 않게 */
       delPw.value = '';
-      delMsg.textContent = '쪽지를 남길 때 정한 비밀번호 4자리를 입력해 주세요.';
+      delMsg.textContent = '비밀번호 4자리';
       delWrap.hidden = false;
       setTimeout(()=>delPw.focus(), 40);
     }
@@ -2012,10 +2012,10 @@ body.in-game #page-home{display:none}
       const idx = state.notes.findIndex(n => n.id === delId);
       if(idx < 0){ closeDelete(); render(false); return; }
       const n = state.notes[idx];
-      if(!isPw(v)){ delMsg.textContent = '숫자 4자리를 입력해 주세요.'; delPw.focus(); return; }
+      if(!isPw(v)){ delMsg.textContent = '숫자 4자리'; delPw.focus(); return; }
       /* 작성자가 정한 비밀번호로만 삭제 (관리자 마스터 비밀번호 없음) */
-      if(!n.pw){ delMsg.textContent = '비밀번호 없이 남겨진 쪽지는 지울 수 없어요.'; return; }
-      if(hash(v) !== n.pw){ delMsg.textContent = '비밀번호가 맞지 않아요. 다시 확인해 주세요.'; delPw.value = ''; delPw.focus(); return; }
+      if(!n.pw){ delMsg.textContent = '지울 수 없는 쪽지예요'; return; }
+      if(hash(v) !== n.pw){ delMsg.textContent = '비밀번호가 달라요'; delPw.value = ''; delPw.focus(); return; }
       state.notes.splice(idx, 1);
       write();
       closeDelete();
@@ -2062,7 +2062,7 @@ body.in-game #page-home{display:none}
       const text = (textEl.value || '').replace(/\s+$/,'').trim();
       const pw = (pwEl.value || '').trim();
       if(!text){ toast('선배에게 남길 한마디를 적어 주세요'); textEl.focus(); return; }
-      if(!isPw(pw)){ toast('비밀번호는 숫자 4자리로 정해 주세요'); pwEl.focus(); return; }
+      if(!isPw(pw)){ toast('숫자 4자리만 넣어 주세요'); pwEl.focus(); return; }
       state.name = name;
       state.notes.push({id:'n' + Date.now(), name, text: text.slice(0, MAX), at: Date.now(), pw: hash(pw)});
       write();
@@ -2071,7 +2071,7 @@ body.in-game #page-home{display:none}
       updLen();
       sendBtn.blur();
       render(true);
-      toast('쪽지를 붙였어요 (삭제는 비밀번호 4자리)');
+      toast('쪽지를 붙였어요');
       const last = notesEl.lastElementChild;
       if(last) setTimeout(() => last.scrollIntoView({block:'nearest', behavior:'smooth'}), 80);
     });
