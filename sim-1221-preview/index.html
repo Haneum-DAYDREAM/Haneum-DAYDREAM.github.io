@@ -1609,7 +1609,7 @@ body.in-game #page-home{display:none}
     hall:'assets/bg_corridor.jpg',      /* 복도 (일러스트) */
     music:'assets/bg_music.jpg',        /* 음악실 피아노 (일러스트) */
     vending:'assets/bg_vending.jpg',    /* 복도 자판기 (일러스트) */
-    roof:'assets/bg_rooftop.jpg',       /* 옥상 (일러스트) */
+    roof:'assets/bg_rooftop.jpg', roofChin:'assets/cut_roof_chin.jpg',       /* 옥상 (일러스트) */
     dusk:'assets/bg_dusk.jpg',          /* 해 질 무렵 교실 (일러스트) */
     keys:'assets/bg_music_keys.jpg',    /* 음악실 건반 클로즈업 (일러스트) */
     deskWide:'assets/cut_desk.jpg',     /* 책상에 팔 베고 엎드린 와이드 (IMG_4679 확장) */
@@ -1713,16 +1713,19 @@ body.in-game #page-home{display:none}
     /* --- 2R · 옥상 --- */
     '2-R1':{bg:'roof', chap:'SCENE 02', place:'옥상', who:'', text:'옥상에 올라오니 바람이 차서 목도리를 한 번 더 감았다\n하늘을 올려다보던 선배가 나를 보고 고개를 돌렸다', next:'2-R2'},
     '2-R2':{bg:'sky', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'여기 바닥 차가우니까 이거 깔아', next:'2-R2b'},
-    '2-R2b':{bg:'roof', chap:'SCENE 02', place:'옥상', who:'', text:'선배가 벗어 준 패딩 위에 나란히 앉으니\n겨울 하늘이랑 학교 아래 풍경이 한눈에 내려다보였다', next:'2-R2c'},
-    '2-R2c':{bg:'sky', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'여기 생각보다 꽤 높네\n아침에 애들이 방학 때 놀이공원 가자고 하던데, 넌 놀이기구 잘 타?', next:'2-RQ1'},
-    '2-RQ1':{bg:'sky', chap:'SCENE 02', place:'옥상', who:'나', text:'저는 다 잘 타요!\n선배는 번지점프랑 귀신의 집 중에 고르면 뭐가 나아요?', next:'2-RQ2'},
+    '2-R2b':{bg:'roof', chap:'SCENE 02', place:'옥상', who:'나', text:'와… 여기 생각보다 되게 높네요
+선배는 높은 거 무서워해요?', next:'2-R2c'},
+    '2-R2c':{bg:'roofChin', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'막 무서운 건 아닌데 괜히 밑에 보면 아찔하긴 하지
+왜, 너 높은 거 잘 봐?', next:'2-RQ1'},
+    '2-RQ1':{bg:'roofChin', chap:'SCENE 02', place:'옥상', who:'나', text:'네 저는 괜찮은데
+그럼 밸런스 게임! 번지점프랑 귀신의 집 중에 고르면 뭐가 나아요?', next:'2-RQ2'},
     '2-RQ2':{bg:'chin', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'번지점프? 그걸 굳이 왜 뛰어\n차라리 귀신의 집이 낫지, 적어도 땅엔 발 붙이고 있잖아', choice:[
       {t:'그 논리면 귀신의 집이죠', d:2, go:'2-RQ3A'},
       {t:'번지점프가 더 짜릿하잖아요', d:-1, go:'2-RQ3B'},
       {t:'둘 다 싫어요. 여기 앉아 있는 게 낫죠', d:1, go:'2-RQ3C'}
     ]},
     '2-RQ3A':{bg:'gaze', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'듣고 보니 그렇네\n무서운 건 참으면 되는데 떨어지는 건 내 맘대로 안 되잖아', next:'2-R3'},
-    '2-RQ3B':{bg:'chin', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'번지점프 좋아하는구나? 취향은 존중할게\n대신 뛰게 되면 줄은 내가 꼭 잡고 있을게', next:'2-R3'},
+    '2-RQ3B':{bg:'roofChin', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'번지점프 좋아하는구나? 취향은 존중할게\n대신 뛰게 되면 줄은 내가 꼭 잡고 있을게', next:'2-R3'},
     '2-RQ3C':{bg:'gaze', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'…그건 나도', next:'2-R3'},
     '2-R3':{bg:'sky', chap:'SCENE 02', place:'옥상', who:'', text:'패딩 위 선배 옆\n앉을 자리는 한 사람 반쯤이었다', choice:[
       {t:'옆에 딱 붙어 앉는다', d:2, go:'2-RA1'},
