@@ -1770,7 +1770,7 @@ body.in-game #page-home{display:none}
     '2-FD1B':{bg:'chin', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'훠궈 백탕 완전 좋지! 나 매운 걸 못 먹어서 홍탕은 너 먹고 난 백탕 먹을래', next:'2-FD2'},
     '2-FD1C':{bg:'arm', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'마라탕 3단계…? 나 매운 거 못 먹는데 진심이야?', next:'2-FD1C2'},
     '2-FD1C2':{bg:'gaze', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'알았어\n그럼 그날은 내가 물만 마시고 앉아 있을게\n대신 다음엔 내가 고를게', next:'2-FD2'},
-    '2-FD2':{bg:'deskWide', chap:'SCENE 02', place:'오후', who:'', text:'대답 대신 노트 아래로 한 줄이 내려왔다\n“그날은 내가 계산할게.” …그날 점심이 조금 기다려졌다', next:'3-1', branch:[{min:7, go:'3-H1'}, {min:3, go:'3-1'}, {min:-99, go:'3-L0_1'}]},
+    '2-FD2':{bg:'deskWide', chap:'SCENE 02', place:'오후', who:'', text:'대답 대신 선배가 메뉴를 적어 둔 쪽지를 내 쪽으로 슬쩍 밀었다\n“그날은 꼭 같이 가자.” …그날 점심이 조금 기다려졌다', next:'3-1', branch:[{min:7, go:'3-H1'}, {min:3, go:'3-1'}, {min:-99, go:'3-L0_1'}]},
 
     /* ================= SCENE 03 · 방과 후 · 교실 ================= */
     /* --- 3H · 고호감도 전용 도입 --- */
@@ -2220,7 +2220,7 @@ body.in-game #page-home{display:none}
   }
 
   function setItem(node){
-    if(node && node.itemImg){
+    if(false && node && node.itemImg){
       elItem.style.backgroundImage = 'url(' + node.itemImg + ')';
       elItem.classList.add('on');
       requestAnimationFrame(positionItem);
