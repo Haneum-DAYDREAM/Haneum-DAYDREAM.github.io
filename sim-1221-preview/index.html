@@ -1765,9 +1765,17 @@ body.in-game #page-home{display:none}
     '2-FD1B':{bg:'chin', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'훠궈 백탕 완전 좋지! 나 매운 걸 못 먹어서 홍탕은 너 먹고 난 백탕 먹을래', next:'2-FD2'},
     '2-FD1C':{bg:'arm', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'마라탕 3단계…? 나 매운 거 못 먹는데 진심이야?', next:'2-FD1C2'},
     '2-FD1C2':{bg:'gaze', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'알았어\n그럼 그날은 내가 물만 마시고 앉아 있을게\n대신 다음엔 내가 고를게', next:'2-FD2'},
-    '2-FD2':{bg:'deskWide', chap:'SCENE 02', place:'오후', who:'', text:'대답 대신 노트 아래로 한 줄이 내려왔다\n“그날은 내가 계산할게.” …그날 점심이 조금 기다려졌다', next:'3-1'},
+    '2-FD2':{bg:'deskWide', chap:'SCENE 02', place:'오후', who:'', text:'대답 대신 노트 아래로 한 줄이 내려왔다\n“그날은 내가 계산할게.” …그날 점심이 조금 기다려졌다', next:'3-1', branch:[{min:6, go:'3-1H'}, {min:3, go:'3-1'}, {min:-99, go:'3-1L'}]},
 
     /* ================= SCENE 03 · 방과 후 · 교실 ================= */
+    
+    '3-1H':{bg:'smile', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'방과 후 교실, 선배가 먼저 문 앞에서 기다리고 있다가 나를 보자마자 환하게 웃었다\n"아침부터 기다렸는데 왜 이제 와, 나 뭐 하나 찾느라 잠깐만"', next:'3-2'},
+    '3-1L':{bg:'desk', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'방과 후 조용한 교실, 가방을 챙기던 선배가 뒤늦게 나를 보고 살짝 고개를 끄덕였다\n"어, 아직 안 갔네. 잠깐 뭐 좀 찾느라"', next:'3-2'},
+    '4-0H':{itemImg:'assets/item_earphones.jpg',bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'주황빛으로 물든 하굣길, 선배가 내 풀린 목도리를 슬쩍 고쳐 매 주며 걸음을 맞췄다\n"바람 차다. 이리 와, 이어폰 한쪽 같이 끼고 가자"', next:'4-2'},
+    '4-0L':{itemImg:'assets/item_earphones.jpg',bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'해 질 무렵 교문 앞, 먼저 가려던 선배가 잠깐 멈춰 서서 조심스럽게 물었다\n"같은 방향이면 잠깐 같이 갈래? 심심하면 이거 한쪽 껴도 되고"', next:'4-2'},
+    '5-3H':{bg:'laugh', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'카페 문 앞에 서성이다가 나를 보자마자 반갑게 다가왔다\n"아까부터 계속 기다렸어, 오늘 진짜 보고 싶었거든"', next:'5-4'},
+    '5-3L':{bg:'gaze', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'창가 쪽에 앉아 있던 선배가 나를 보고 조금 조심스럽게 자리에서 일어났다\n"바쁠 텐데 와 줘서 고마워, 여기 앉을래?"', next:'5-4'},
+
     '3-1':{bg:'desk', chap:'SCENE 03', place:'교실', who:'', text:'방과 후 교실\n선배가 책상 아래를 들여다본 채로 뭘 찾고 있었다', next:'3-2'},
     '3-2':{bg:'desk', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'없어\n분명 여기 뒀는데', next:'3-3'},
     '3-3':{bg:'desk', chap:'SCENE 03', place:'교실', who:'', text:'어떻게 할까', choice:[
@@ -1853,7 +1861,7 @@ body.in-game #page-home{display:none}
 
     /* ================= SCENE 05 · 12월 21일 · 생일 ================= */
     '5-1':{bg:'window', chap:'SCENE 05', place:'12월 21일', who:'', text:'그리고 12월 21일\n그날은 선배의 생일이었다', next:'5-2'},
-    '5-2':{itemImg:'assets/item_gift.jpg',bg:'window', chap:'SCENE 05', place:'12월 21일', who:'', text:'케이크가 든 상자에 하늘색 리본을 묶고 안개꽃다발을 들고 창가 끝자리에 섰다\n오늘은 같이 카페에 가기로 했다', next:'5-3'},
+    '5-2':{itemImg:'assets/item_gift.jpg',bg:'window', chap:'SCENE 05', place:'12월 21일', who:'', text:'케이크가 든 상자에 하늘색 리본을 묶고 안개꽃다발을 들고 창가 끝자리에 섰다\n오늘은 같이 카페에 가기로 했다', next:'5-3', branch:[{min:14, go:'5-3H'}, {min:8, go:'5-3'}, {min:-99, go:'5-3L'}]},
     '5-3':{bg:'smile', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'와 진짜 왔네\n잘 왔어', choice:[
       {t:'생일 축하해요, 선배', d:2, go:'5-a1'},
       {t:'…말 없이 안개꽃다발을 건넨다', d:2, go:'5-b1'},
@@ -2251,6 +2259,12 @@ body.in-game #page-home{display:none}
       return;
     }
     if(curNode && curNode.choice) return;
+    if(curNode && curNode.branch){
+      sfx('tap');
+      const hit = curNode.branch.find(b => state.love >= b.min);
+      go(hit ? hit.go : curNode.next);
+      return;
+    }
     if(curNode && curNode.next){ sfx('tap'); go(curNode.next); }
   }
 
