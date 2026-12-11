@@ -1542,7 +1542,7 @@ body.in-game #page-home{display:none}
   ['tap','up','down','end','choice','choice_low'].forEach(k=>{
     const a = new Audio('assets/sfx_' + k + '.m4a');
     a.preload = 'auto';
-    a.volume = (k === 'end') ? 0.5 : (k === 'choice' || k === 'choice_low') ? 0.45 : 0.42;
+    a.volume = (k === 'end') ? 0.5 : (k === 'choice' || k === 'choice_low') ? 0.45 : (k === 'tap') ? 0.34 : 0.42;
     SFX[k] = a;
   });
   let muted = false;
