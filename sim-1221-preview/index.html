@@ -1633,6 +1633,8 @@ body.in-game #page-home{display:none}
     itemMiyeokguk:'assets/item_miyeokguk.jpg',
     itemStrawberry:'assets/item_strawberry.jpg',
     itemChoco:'assets/item_choco.jpg',
+    itemMintchoco:'assets/item_mintchoco.jpg',
+    itemYujaCake:'assets/item_yujacake.jpg',
     noteOpen:'assets/cut_note_open.jpg',
     noteCover:'assets/cut_note_cover.jpg',
     chocoMilk:'assets/cut_chocomilk.jpg',
@@ -1707,18 +1709,18 @@ body.in-game #page-home{display:none}
     '1-C5':{bg:'gaze', chap:'SCENE 01', place:'교실 앞', who:'나', text:'선배가 먼저 웃으며 손을 놔 줬지만 손끝의 온기는 한참 남았다\n일주일 안에 이 손 다시 잡을 수 있을까', next:'1-4'},
 
     /* --- 공통 · 아침 한 잔 --- */
-    '1-4':{bg:'vending', chap:'SCENE 01', place:'복도 자판기', who:'한음 선배', text:'아침에 뭐 마셨어? 나는 아아 마셨는데', choice:[
+    '1-4':{bg:'vending', chap:'SCENE 01', place:'학교 매점', who:'한음 선배', text:'1교시 전에 잠깐 시간 남는데 매점 들를래? 뭐 마시고 싶어?', choice:[
       {t:'아이스 바닐라 라떼요', d:2, go:'1-v1'},
       {t:'따뜻한 유자차요', d:-2, go:'1-x1'},
       {t:'아아요. 얼음 많이요', d:2, go:'1-y1'}
     ]},
-    '1-v1':{bg:'itemLatte', chap:'SCENE 01', place:'복도 자판기', who:'한음 선배', text:'바닐라 라떼? 아침엔 그게 딱이지', next:'1-v2'},
-    '1-v2':{bg:'chin', chap:'SCENE 01', place:'복도 자판기', who:'한음 선배', text:'얼음은 적게 달라고 해\n네 건 금방 미지근해지니까', next:'1-5'},
-    '1-x1':{bg:'itemYuja', chap:'SCENE 01', place:'복도 자판기', who:'한음 선배', text:'아 나 유자 향 별로 안 좋아하는데… 그건 네가 마셔', next:'1-x2'},
-    '1-x2':{bg:'chin', chap:'SCENE 01', place:'복도 자판기', who:'한음 선배', text:'따뜻한 유자 냄새는 코에 너무 오래 남아서 싫어', next:'1-5'},
-    '1-y1':{bg:'itemAme', chap:'SCENE 01', place:'복도 자판기', who:'한음 선배', text:'아아, 좋은 선택이야', next:'1-y2'},
-    '1-y2':{bg:'chin', chap:'SCENE 01', place:'복도 자판기', who:'한음 선배', text:'너도 시럽 안 넣지? 역시 아아는 그냥 마시는 게 맞지', next:'1-5'},
-    '1-5':{bg:'hall', chap:'SCENE 01', place:'복도', who:'', text:'종이 울리기 전 선배가 음료를 내 손에 쥐여 주며 한 마디를 남겼다', next:'1-6'},
+    '1-v1':{bg:'itemLatte', chap:'SCENE 01', place:'학교 매점', who:'한음 선배', text:'바닐라 라떼? 아침엔 그게 딱이지', next:'1-v2'},
+    '1-v2':{bg:'chin', chap:'SCENE 01', place:'학교 매점', who:'한음 선배', text:'얼음은 적게 달라고 해\n네 건 금방 미지근해지니까', next:'1-5'},
+    '1-x1':{bg:'itemYuja', chap:'SCENE 01', place:'학교 매점', who:'한음 선배', text:'아 나 유자 향 별로 안 좋아하는데… 그건 네가 마셔', next:'1-x2'},
+    '1-x2':{bg:'chin', chap:'SCENE 01', place:'학교 매점', who:'한음 선배', text:'따뜻한 유자 냄새는 코에 너무 오래 남아서 싫어', next:'1-5'},
+    '1-y1':{bg:'itemAme', chap:'SCENE 01', place:'학교 매점', who:'한음 선배', text:'아아, 좋은 선택이야', next:'1-y2'},
+    '1-y2':{bg:'chin', chap:'SCENE 01', place:'학교 매점', who:'한음 선배', text:'너도 시럽 안 넣지? 역시 아아는 그냥 마시는 게 맞지', next:'1-5'},
+    '1-5':{bg:'hall', chap:'SCENE 01', place:'복도', who:'', text:'1교시 종이 울리기 직전, 선배가 매점에서 사 온 음료를 내 손에 쥐여 주며 한 마디를 남겼다', next:'1-6'},
     '1-6':{bg:'desk', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'점심 어디서 먹을래? 정해 놓으면 내가 거기로 갈게', next:'2-1'},
 
     /* ================= SCENE 02 · 점심 · 장소가 갈린다 ================= */
@@ -1945,16 +1947,15 @@ body.in-game #page-home{display:none}
     '5-b1':{itemImg:'assets/item_bouquet.jpg',bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'말 안 해도 알겠어\n안개꽃 내가 좋아하는 거 어떻게 알았어? 괜히 목이 좀 메네', next:'5-CW'},
     '5-c1':{bg:'smile', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'칭찬은 안 해도 기억은 해 둘게\n시간은 딱 맞춰 왔네', next:'5-CW'},
     '5-4':{bg:'chin', chap:'SCENE 05', place:'12월 21일', who:'', text:'상자 뚜껑을 열자 선배가 잠깐 멈췄다', choice:[
-      {t:'미역국이에요. 아침부터 배워서 끓였어요', d:2, go:'5-v1'},
-      {t:'딸기 케이크예요', d:0, go:'5-x1'},
-      {t:'초코 케이크예요', d:1, go:'5-y1'}
+      {t:'초코 케이크예요', d:1, go:'5-y1'},
+      {t:'민트초코 케이크예요', d:0, go:'5-x1'},
+      {t:'유자 케이크예요', d:-1, go:'5-v1'}
     ]},
-    '5-v1':{bg:'itemMiyeokguk', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'미역국이네', next:'5-v2'},
-    '5-v2':{bg:'rest', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'생일엔 이거지\n어머니가 끓여 주시던 그거', next:'5-v3'},
-    '5-v3':{bg:'deskClose', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'이상하다\n남이 끓인 건데 같은 맛이 나', next:'5-5'},
-    '5-x1':{bg:'itemStrawberry', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'딸기 케이크? 뻔한 건데', next:'5-x2'},
-    '5-x2':{bg:'smile', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'뻔한 게 나쁜 건 아니지\n고마워', next:'5-5'},
-    '5-y1':{bg:'itemChoco', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'초코? 무난한데\n오늘은 좀 더 특별해도 됐는데', next:'5-5'},
+    '5-v1':{bg:'itemYujaCake', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'어… 유자 케이크야?', next:'5-v2'},
+    '5-v2':{bg:'gaze', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'아까 내가 유자 향 별로 안 좋아한다고 했는데 까먹었구나', next:'5-5'},
+    '5-x1':{bg:'itemMintchoco', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'민트초코…? 호불호 갈릴 걸 알면서도 골랐구나', next:'5-x2'},
+    '5-x2':{bg:'smile', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'그래도 네가 골라 온 거니까 한 입은 먹어 볼게', next:'5-5'},
+    '5-y1':{bg:'itemChoco', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'초코 케이크네! 달달하고 딱 좋아\n고마워, 잘 먹을게', next:'5-5'},
     '5-CW':{itemImg:'assets/item_gift.jpg',bg:'itemGift', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'어 포장지 블랙 앤 화이트네! 딱 깔끔하고 예쁘다', next:'5-CW2'},
     '5-CW2':{bg:'gaze', chap:'SCENE 05', place:'12월 21일', who:'나', text:'색을 그렇게 정해 두고 사는 사람은 처음 봤어요\n이번 것도 기억해 둘게요', next:'5-4'},
     '5-5':{bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 안개꽃다발을 들어 얼굴을 묻었다\n2년 동안 기다려 온 순간이 바로 눈앞에 있었다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
