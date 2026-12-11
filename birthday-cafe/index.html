@@ -1386,7 +1386,7 @@ body.in-game #page-home{display:none}
             <span class="hh">♥</span><span class="num" id="loveNum">0</span>
             <span class="delta" id="delta"></span>
           </div>
-          <button class="snd" id="btnSound" type="button" aria-label="소리 켜기·끄기">
+          <button class="snd" id="btnSound" type="button" aria-label="소리 켜기·끄기" style="display:none">
             <svg viewBox="0 0 24 24"><path d="M5 9.5v5h3l4.5 3.5V6L8 9.5H5Z"/><path id="sndWave" d="M16.4 9a4.6 4.6 0 0 1 0 6"/><path id="sndMute" d="M17 9.5l4 5M21 9.5l-4 5"/></svg>
           </button>
         </div>
@@ -1785,7 +1785,7 @@ body.in-game #page-home{display:none}
       {t:'훠궈요. 백탕으로요', d:2, go:'2-FD1B'},
       {t:'마라탕이요. 맵기는 3단계로요', d:-2, go:'2-FD1C'}
     ]},
-    '2-FD1A':{bg:'gaze', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'마라반? 1단계면 되겠네\n나 매운 거 못 먹어서 딱 거기까지만', next:'2-FD2'},
+    '2-FD1A':{bg:'itemMaraban', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'마라반? 1단계면 되겠네\n나 매운 거 못 먹어서 딱 거기까지만', next:'2-FD2'},
     '2-FD1B':{bg:'itemHuoguo', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'훠궈 백탕 완전 좋지! 나 매운 걸 못 먹어서 홍탕은 너 먹고 난 백탕 먹을래', next:'2-FD2'},
     '2-FD1C':{bg:'itemMalatang', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'마라탕 3단계…? 나 매운 거 못 먹는데 진심이야?', next:'2-FD1C2'},
     '2-FD1C2':{bg:'gaze', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'알았어\n그럼 그날은 내가 물만 마시고 앉아 있을게\n대신 다음엔 내가 고를게', next:'2-FD2'},
@@ -2054,7 +2054,6 @@ body.in-game #page-home{display:none}
     SFX[k] = a;
   });
   let muted = false;
-  try{ muted = localStorage.getItem(KEY_MUTE) === '1'; }catch(e){}
 
   function applyMute(){
     btnSound.classList.toggle('mute', muted);
@@ -2631,7 +2630,6 @@ body.in-game #page-home{display:none}
     audio.volume = 0.42;
     audio.preload = 'auto';
     let userMuted = false;
-    try{ userMuted = localStorage.getItem('haneum_home_bgm_mute_v1') === '1'; }catch(e){}
 
     function syncBtn(){
       if(!btn) return;
