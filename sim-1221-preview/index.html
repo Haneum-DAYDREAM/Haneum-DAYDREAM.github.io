@@ -582,7 +582,7 @@ body.in-game #page-home{display:none}
 .sky-deco .h2{right:18px;top:640px;font-size:15px;opacity:.6}
 
 /* topbar */
-#page-home .topbar{background:none;padding:calc(16px + env(safe-area-inset-top)) 22px 4px}
+#page-home .topbar{background:none;padding:calc(12px + env(safe-area-inset-top)) 22px 0;justify-content:flex-end}
 #page-home .tb-left{font-family:var(--f-en);font-size:13px;letter-spacing:.24em;color:var(--sx-mid)}
 #page-home .tb-left span{font-family:var(--f-mono);font-size:7px;letter-spacing:.17em;color:var(--sx-meta);margin-top:5px}
 #page-home .dday{font-family:var(--f-mono);font-size:8.5px;font-weight:700;letter-spacing:.1em;color:var(--sx-y-ink);
@@ -602,7 +602,7 @@ body.in-game #page-home{display:none}
 .hero-frame .tape-r{right:-14px;top:-9px;transform:rotate(22deg)}
 .hero-word{margin:16px 0 2px;text-align:center}
 .hero-word .hw-en{display:block;font-family:var(--f-en);font-size:11px;letter-spacing:.34em;color:var(--sx-mid)}
-.hero-title-logo{display:block;width:100%;max-width:330px;height:auto;margin:8px auto 0}
+.hero-title-logo{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 16px}
 .hero-word .hw-sub{display:block;margin-top:10px;font-family:var(--f-mono);font-size:8.5px;
   letter-spacing:.14em;color:var(--sx-meta)}
 .hero-word .hw-jp{display:inline-block;margin-top:12px;font-family:var(--f-body);font-size:10.5px;
@@ -825,18 +825,16 @@ body.in-game #page-home{display:none}
     </div>
 
     <header class="topbar">
-      <div class="tb-left">JANGHANEUM<span>TWENTY TWENTY SIX BIRTHDAY CAFE EVENT</span></div>
       <div class="tb-right"><span class="dday" id="dday">D-8</span></div>
     </header>
 
     <section class="hero">
+      <img class="hero-title-logo" src="assets/home_title_logo.png" alt="좋아하는 마음은 숨길 수 없어!">
       <div class="hero-frame">
         <span class="tape tape-l"></span><span class="tape tape-r"></span>
         <img src="assets/poster_hero.gif" alt="교복을 입고 책상에 엎드린 한음 선배 팬아트 (움직이는 포스터)">
       </div>
       <div class="hero-word">
-        <span class="hw-en">HAPPY BIRTHDAY</span>
-        <img class="hero-title-logo" src="assets/home_title_logo.png" alt="좋아하는 마음은 숨길 수 없어!">
         <span class="hw-sub">2026. 12. 19 – 12. 21 · CAFE SEPT</span>
         <span class="hw-jp">好きな気持ちは隠せない♡</span>
       </div>
