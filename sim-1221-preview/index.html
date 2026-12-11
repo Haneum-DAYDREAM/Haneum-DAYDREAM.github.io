@@ -1626,12 +1626,12 @@ body.in-game #page-home{display:none}
 
   /* ---------- 장면별 BGM (로컬 파일) ---------- */
   const BGM = {
-    'SCENE 01':'assets/bgm_05.m4a',
-    'SCENE 02':'assets/bgm_04.m4a',
-    'SCENE 03':'assets/bgm_03.m4a',
-    'SCENE 04':'assets/bgm_04.m4a',
-    'SCENE 05':'assets/bgm_05.m4a',
-    'EPILOGUE':'assets/bgm_03.m4a',
+    'SCENE 01':'assets/bgm_home.m4a',
+    'SCENE 02':'assets/bgm_home.m4a',
+    'SCENE 03':'assets/bgm_home.m4a',
+    'SCENE 04':'assets/bgm_home.m4a',
+    'SCENE 05':'assets/bgm_home.m4a',
+    'EPILOGUE':'assets/bgm_home.m4a',
     'ENDING 01':'assets/bgm_e1.m4a',
     'ENDING 02':'assets/bgm_e2.m4a',
     'ENDING 03':'assets/bgm_e3.m4a',
@@ -1836,7 +1836,7 @@ body.in-game #page-home{display:none}
     '4-C2':{bg:'window', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'한쪽씩 나눠 듣는 건 생각보다 가까운 거리였다\n노래는 반씩만 들렸다', next:'4-4'},
     '4-4':{itemImg:'assets/item_earphones.jpg',bg:'laugh', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'이어폰에서 노래가 흘러나왔다\n…크리스마스 노래였다', next:'4-5'},
     '4-5':{bg:'sky', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'겨울엔 역시 이 노래지\n너도 이거 좋아해?', choice:[
-      {t:'캐럴이 좋아요. 머라이어 캐리요', d:2, go:'4-v1'},
+      {t:'캐롤이 좋아요. 머라이어 캐리요', d:2, go:'4-v1'},
       {t:'겨울엔 발라드죠', d:1, go:'4-w1'},
       {t:'매년 들어서 지겹지 않아요?', d:-2, go:'4-x1'}
     ]},
@@ -1976,12 +1976,19 @@ body.in-game #page-home{display:none}
     else if(curScene && !elStage.hidden){ const p = bgmEl.play(); if(p && p.catch) p.catch(()=>{}); }
   }
   function playBgm(scene){
-    if(window.__homeBgmPause) window.__homeBgmPause();
     if(scene === curScene) return;
     curScene = scene;
     const src = BGM[scene];
     if(!src) return;
+    if(src === 'assets/bgm_home.m4a'){
+      try{ bgmEl.pause(); }catch(e){}
+      if(!muted && window.__homeBgmResume) window.__homeBgmResume();
+      elStage.dataset.bgm = src;
+      return;
+    }
+    if(window.__homeBgmPause) window.__homeBgmPause();
     try{
+      if(bgmEl.getAttribute('src') === src && !bgmEl.paused) return;
       bgmEl.pause();
       if(bgmEl.getAttribute('src') !== src){
         bgmEl.setAttribute('src', src);
@@ -2540,7 +2547,7 @@ body.in-game #page-home{display:none}
     }
 
     function tryPlay(){
-      if(userMuted || (elStage && !elStage.hidden)) { syncBtn(); return; }
+      if(userMuted) { syncBtn(); return; }
       const p = audio.play();
       if(p && typeof p.then === 'function'){
         p.then(()=>{ syncBtn(); }).catch(()=>{ syncBtn(); });
@@ -2575,7 +2582,7 @@ body.in-game #page-home{display:none}
     }
 
     function unlockHomeBgm(){
-      if(!userMuted && audio.paused && (!elStage || elStage.hidden)){
+      if(!userMuted && audio.paused && (!elStage || elStage.hidden || elStage.dataset.bgm === 'assets/bgm_home.m4a')){
         tryPlay();
       }
     }
