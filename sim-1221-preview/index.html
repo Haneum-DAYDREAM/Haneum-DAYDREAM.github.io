@@ -352,7 +352,8 @@ body.in-game #page-home{display:none}
   color:#fff;letter-spacing:-.02em;word-break:keep-all;
   text-shadow:1.8px 1.8px 0 #f2a7c0,-1.2px -1.2px 0 #f2a7c0,1.2px -1.2px 0 #f2a7c0,-1.2px 1.2px 0 #f2a7c0,
               0 6px 0 #d97fa2,0 14px 22px rgba(140,55,90,.32)}
-.st-logo .st-tag{margin:15px 0 0;font-family:var(--f-pen);font-size:16.5px;color:#8a4f6b;letter-spacing:.02em;
+.st-logo-img{display:block;width:100%;max-width:330px;height:auto;margin:0 auto}
+.st-logo .st-tag{margin:10px 0 0;font-family:var(--f-pen);font-size:16.5px;color:#8a4f6b;letter-spacing:.02em;
   text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.8)}
 .st-btns{position:absolute;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom));z-index:4;
   display:flex;flex-direction:column;align-items:center;gap:9px}
@@ -507,7 +508,7 @@ body.in-game #page-home{display:none}
 @media (max-width:359px){
   .hero-title .ht1{font-size:27px}.hero-title .ht2{font-size:33px}
   .hero-lead{font-size:15px}
-  .st-logo h1{font-size:37px}
+  .st-logo-img{max-width:296px}
   .dlg-box p{font-size:14.5px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -940,7 +941,7 @@ body.in-game #page-home{display:none}
       <button class="st-back" data-go="home">← 카페 홈</button>
 
       <div class="st-logo">
-        <h1>선배에게<br>떨릴 수는 없는<br>거잖아!</h1>
+        <img class="st-logo-img" src="assets/game_title_logo.png" alt="선배에게 떨릴 수는 없는 거잖아!">
         <p class="st-tag">좋아하는 마음은 숨길 수 없어♡</p>
       </div>
 
