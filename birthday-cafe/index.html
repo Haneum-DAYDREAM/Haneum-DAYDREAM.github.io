@@ -1707,7 +1707,7 @@ body.in-game #page-home{display:none}
     '1-C5':{bg:'gaze', chap:'SCENE 01', place:'교실 앞', who:'나', text:'선배가 먼저 웃으며 손을 놔 줬지만 손끝의 온기는 한참 남았다\n일주일 안에 이 손 다시 잡을 수 있을까', next:'1-4'},
 
     /* --- 공통 · 아침 한 잔 --- */
-    '1-4':{bg:'vending', chap:'SCENE 01', place:'학교 매점', who:'한음 선배', text:'1교시 전에 잠깐 시간 남는데 매점 들를래? 뭐 마시고 싶어?', choice:[
+    '1-4':{bg:'vending', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'아, 쉬는 시간에 뭐 하나 마실래? 내가 아까 사 둔 거 있는데', choice:[
       {t:'아이스 바닐라 라떼요', d:2, go:'1-v1'},
       {t:'따뜻한 유자차요', d:-2, go:'1-x1'},
       {t:'아아요. 얼음 많이요', d:2, go:'1-y1'}
@@ -1810,9 +1810,10 @@ body.in-game #page-home{display:none}
       {t:'그럼 남은 며칠이라도 매일 봐요', d:2, go:'3-HB1'},
       {t:'선배 졸업하면 저 심심할 듯요', d:1, go:'3-HC1'}
     ]},
-    '3-HA1':{bg:'smile', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'오, 그 말 약속한 거다?\n나중에 바쁘다고 모른 척하면 진짜 서운해할 거야', next:'3-2'},
-    '3-HB1':{bg:'chin', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'매일 보자고 하면 진짜 매일 올 건데\n너 감당할 수 있겠어?', next:'3-2'},
-    '3-HC1':{bg:'laugh', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'심심하면 언제든 불러\n졸업해도 멀리 가는 거 아니니까', next:'3-2'},
+    '3-HA1':{bg:'smile', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'오, 그 말 약속한 거다?\n나중에 바쁘다고 모른 척하면 진짜 서운해할 거야', next:'3-H_find'},
+    '3-HB1':{bg:'chin', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'매일 보자고 하면 진짜 매일 올 건데\n너 감당할 수 있겠어?', next:'3-H_find'},
+    '3-HC1':{bg:'laugh', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'심심하면 언제든 불러\n졸업해도 멀리 가는 거 아니니까', next:'3-H_find'},
+    '3-H_find':{bg:'desk', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'아 맞다, 교실에 두고 온 거 있어서 잠깐만 들어갔다 가자', next:'3-2'},
 
     /* --- 3L0 · 저호감도 전용 도입 --- */
     '3-L0_1':{bg:'desk', chap:'SCENE 03', place:'교실', who:'', text:'방과 후 조용한 교실, 가방을 챙기던 선배가 뒤늦게 나를 보고 살짝 고개를 끄덕였다', next:'3-L0_2'},
@@ -1837,7 +1838,7 @@ body.in-game #page-home{display:none}
     '4-HC1':{bg:'chin', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'그래? 내 눈엔 다 보였는데\n아무튼 바람 차다, 이거 한쪽 끼고 가자', next:'4-2'},
 
     '4-L1':{itemImg:'assets/item_earphones.jpg',bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'해 질 무렵 교문 앞, 먼저 가려던 선배가 잠깐 멈춰 서서 나를 돌아봤다', next:'4-L2'},
-    '4-L2':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'우리 꽤 오래 봤는데 너 아직도 내 취향 잘 모르지?\n아침에도 그렇고 자꾸 빗나가네', choice:[
+    '4-L2':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'우리 꽤 오래 봤는데 너 아직도 내 취향 잘 모르지?\n은근 자꾸 빗나가네', choice:[
       {t:'지금부터 하나씩 알아가면 되죠', d:2, go:'4-LA1'},
       {t:'맞아요, 선배가 직접 알려 주세요', d:1, go:'4-LB1'},
       {t:'선배 취향이 원래 좀 까다롭잖아요', d:-1, go:'4-LC1'}
@@ -1856,12 +1857,12 @@ body.in-game #page-home{display:none}
     '3-2':{bg:'desk', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'없어\n분명 여기 뒀는데', next:'3-3'},
     '3-3':{bg:'desk', chap:'SCENE 03', place:'교실', who:'', text:'어떻게 할까', choice:[
       {t:'같이 찾아요. 어떤 거예요?', d:2, go:'3-L1'},
-      {t:'편의점 다녀올게요. 기다려요', d:1, go:'3-S1'},
+      {t:'잠깐만요, 저 짐 챙겨서 같이 내려가요', d:1, go:'3-S1'},
       {t:'바빠서 먼저 갈게요', d:-2, go:'3-Q1'}
     ]},
 
     /* --- 3L · 사물함 · 몰래 넣어 둔 초코우유 --- */
-    '3-L1':{bg:'lockerSide', chap:'SCENE 03', place:'사물함 앞', who:'', text:'교실 뒤 사물함 앞에 쪼그려 앉아 있던 선배가 나를 보고 작게 웃었다', next:'3-L2'},
+    '3-L1':{bg:'lockerSide', chap:'SCENE 03', place:'사물함 앞', who:'', text:'같이 찾다 보니 선배가 교실 뒤 내 사물함 앞에서 머뭇거리고 있었다', next:'3-L2'},
     '3-L2':{bg:'lockerPov', chap:'SCENE 03', place:'사물함 앞', who:'한음 선배', text:'사실 아까 네 사물함에 초코우유 하나 몰래 넣어 두려고 했는데', next:'3-L3'},
     '3-L3':{bg:'lockerPov', chap:'SCENE 03', place:'사물함 앞', who:'', text:'선배가 내 사물함 문을 잡은 채 멈칫했다\n…설마 지금 들킨 건가?', choice:[
       {t:'제 사물함인데요', d:2, go:'3-LA1'},
@@ -1983,10 +1984,10 @@ body.in-game #page-home{display:none}
       {t:'케이크 다 먹을 거예요?', d:-1, go:'5-f3'}
     ]},
     '5-f1':{bg:'gaze', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'그래, 그럼 나도 거기 있을게\n이번엔 먼저 안 갈게', next:'EPI'},
-    '5-f2':{bg:'deskClose', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'…손 안 잡을 거면 내가 잡을게\n이제 놓지 마', next:'EPI'},
+    '5-f2':{bg:'deskClose', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'…먼저 잡아 주네\n이제 진짜 놓지 마', next:'EPI'},
     '5-f3':{bg:'arm', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'에이 내가 물어본 거랑 대답이 다르잖아', next:'EPI'},
     '5-fL1':{bg:'smile', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'뭐야, 그럼 진작 말하지\n아직 졸업까지 시간 좀 남았으니까 괜찮아', next:'EPI'},
-    '5-fL2':{bg:'chin', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'그래, 다음엔 유자 빼고\n기억은 해 둘게', next:'EPI'},
+    '5-fL2':{bg:'chin', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'그래, 다음엔 네 취향도 내가 다 맞춰 줄게', next:'EPI'},
 
     /* ================= EPILOGUE · 선배의 일기 ================= */
     'EPI':{bg:'desk', chap:'EPILOGUE', place:'그날 밤', who:'', text:'', next:'END'}
