@@ -1665,12 +1665,12 @@ body.in-game #page-home{display:none}
     duskCool:'assets/cut_dusk_cool.jpg'
   };
   const END_BG = {
-    day1:'assets/end_almost.jpg',   /* 안개꽃다발 들고 선배 */
-    almost:'assets/end_almost.jpg', /* 꽃다발 들고 창가에 기댄 한음 */
-    sseom:'assets/end_lieclose.jpg',/* 가까운 거리, 올려다보는 눈 */
-    comfy:'assets/end_arm.jpg',     /* 팔을 베고 편하게 */
-    friend:'assets/end_lie.jpg',    /* 엎드려 담담하게 */
-    enemy:'assets/end_sky.jpg'      /* 창밖만 올려다보는 옆얼굴 */
+    day1:'assets/end_almost.jpg?v=2',   /* 안개꽃다발 들고 선배 */
+    almost:'assets/end_almost.jpg?v=2', /* 꽃다발 들고 창가에 기댄 한음 */
+    sseom:'assets/end_lieclose.jpg?v=2',/* 가까운 거리, 올려다보는 눈 */
+    comfy:'assets/end_arm.jpg?v=2',     /* 팔을 베고 편하게 */
+    friend:'assets/end_lie.jpg?v=2',    /* 엎드려 담담하게 */
+    enemy:'assets/end_sky.jpg?v=2'      /* 창밖만 올려다보는 옆얼굴 */
   };
 
   /* ---------- 장면별 BGM (로컬 파일) ---------- */
@@ -1904,7 +1904,7 @@ body.in-game #page-home{display:none}
     '3-Q1':{bg:'hallDusk', chap:'SCENE 03', place:'복도', who:'', text:'먼저 나가려는데 뒤에서 책상이 크게 끌리는 소리가 났다\n돌아보니 선배가 나를 보고 있었다\n표정이 조금 굳어 있었다', next:'3-Q2'},
     '3-Q2':{bg:'hallDusk', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'그렇게 급해?', next:'3-Q3'},
     '3-Q3':{bg:'hallDusk', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'알겠어, 가\n대신 내일 늦지 마\n꼭이야', next:'3-Q4'},
-    '3-Q4':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'혼자 먼저 교문을 나서는데 뒤에서 급한 발소리가 들려왔다\n돌아보니 나를 따라 뛰어온 선배가 서 있었다', next:'4-1', branch:[{min:14, go:'4-H1'}, {min:7, go:'4-1'}, {min:-99, go:'4-L1'}]},
+    '3-Q4':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'혼자 먼저 교문을 나서는데 뒤에서 급한 발소리가 들려왔다\n돌아보니 나를 따라 뛰어온 선배가 서 있었다', next:'4-1', branch:[{min:14, go:'4-H1'}, {min:7, go:'4-1'}, {min:-99, go:'4-L2'}]},
 
     '3-END':{bg:'dusk', chap:'SCENE 03', place:'해 질 무렵', who:'', text:'해가 지기 전, 둘이 함께 교문 쪽으로 걸어 나왔다\n노을 아래 나란히 걷다 선배가 한쪽에 멈춰 섰다', next:'3-BP0'},
     '3-BP0':{bg:'bungeoTruck', chap:'SCENE 03', place:'교문 앞 붕어빵 트럭', who:'', text:'교문 앞 트럭에서 방금 구워 낸 듯 따뜻한 김이 모락모락 올라왔다', next:'3-BP1'},
@@ -1916,7 +1916,7 @@ body.in-game #page-home{display:none}
     '3-BP1A':{bg:'itemShu', chap:'SCENE 03', place:'해 질 무렵', who:'한음 선배', text:'좋은 취향이네\n나도 슈붕\n하나 더 있으니까 그건 네 거', lowText:'슈붕 하나 줄게', highText:'역시 슈붕이지! 나도 제일 좋아해\n하나 더 챙겨 왔으니까 둘 다 먹어', next:'3-BP2'},
     '3-BP1B':{bg:'itemPat', chap:'SCENE 03', place:'해 질 무렵', who:'한음 선배', text:'팥? 무난해\n대신 마지막 한 개는 내 거야', lowText:'팥 하나 가져가', highText:'팥붕도 따뜻할 때 먹으면 최고지\n반 나눠 먹자, 네가 좋아하는 쪽으로', next:'3-BP2'},
     '3-BP1C':{bg:'itemPizza', chap:'SCENE 03', place:'해 질 무렵', who:'한음 선배', text:'피붕? 피자 붕어빵을 진짜 먹는 사람이 있구나… 그래도 하나는 줄게', lowText:'피붕…? 난 별로. 그냥 너 다 먹어', highText:'피자 붕어빵? 취향 독특하네 ㅋㅋ\n그래도 네가 좋아하니까 하나 더 사 올 걸 그랬다', next:'3-BP2'},
-    '3-BP2':{bg:'bungeoGive', chap:'SCENE 03', place:'해 질 무렵', who:'', text:'봉투가 따뜻했다\n손이 시린 날엔 그 온도가 먼저 왔다\n…이어폰은 그다음이었다', lowText:'종이봉투만 따뜻했다\n손이 시렸지만 먼저 말 걸기가 조금 조심스러웠다', highText:'봉투보다 선배 손이 더 따뜻했다\n…그 온기가 오래 남아서 집 가기 싫어졌다', next:'4-1', branch:[{min:14, go:'4-H1'}, {min:7, go:'4-1'}, {min:-99, go:'4-L1'}]},
+    '3-BP2':{bg:'bungeoGive', chap:'SCENE 03', place:'해 질 무렵', who:'', text:'봉투가 따뜻했다\n손이 시린 날엔 그 온도가 먼저 왔다\n…이어폰은 그다음이었다', lowText:'종이봉투만 따뜻했다\n손이 시렸지만 먼저 말 걸기가 조금 조심스러웠다', highText:'봉투보다 선배 손이 더 따뜻했다\n…그 온기가 오래 남아서 집 가기 싫어졌다', next:'4-1', branch:[{min:14, go:'4-H1'}, {min:7, go:'4-1'}, {min:-99, go:'4-L2'}]},
 
     /* ================= SCENE 04 · 해 질 무렵 · 이어폰 ================= */
     '4-1':{itemImg:'assets/item_earphones.jpg',bg:'itemEarphones', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'해 질 무렵\n교문 앞 거리가 주황으로 물들고 있었다\n선배가 이어폰 한쪽을 내밀었다', next:'4-2'},
