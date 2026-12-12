@@ -1975,8 +1975,7 @@ body.in-game #page-home{display:none}
     '5-x1':{bg:'itemMintchoco', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'민트초코…? 호불호 갈릴 걸 알면서도 골랐구나', next:'5-x2'},
     '5-x2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'그래도 네가 골라 온 거니까 한 입은 먹어 볼게', lowText:'음… 한 입만 먹어 볼게', highText:'호불호 갈리긴 해도 네가 직접 골라 온 거잖아\n기분 좋게 잘 먹을게', next:'5-5', branch:[{min:20, go:'5-5H'}, {min:10, go:'5-5'}, {min:-99, go:'5-5L'}]},
     '5-y1':{bg:'itemChoco', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'초코 케이크네! 달달하고 딱 좋아\n고마워, 잘 먹을게', lowText:'초코 케이크네. 잘 먹을게', highText:'내가 제일 좋아하는 초코 케이크네!\n네가 골라 온 거라 더 달달하고 좋다, 고마워', next:'5-5', branch:[{min:20, go:'5-5H'}, {min:10, go:'5-5'}, {min:-99, go:'5-5L'}]},
-    '5-CW':{itemImg:'assets/item_gift.jpg',bg:'itemGift', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'어 포장지 블랙 앤 화이트네! 딱 깔끔하고 예쁘다', lowText:'어, 포장지 깔끔하네', highText:'어 포장지 블랙 앤 화이트네! 내가 좋아하는 색까지 기억한 거야? 진짜 센스 있다', next:'5-CW2'},
-    '5-CW2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'나', text:'색을 그렇게 정해 두고 사는 사람은 처음 봤어요\n이번 것도 기억해 둘게요', next:'5-4'},
+    '5-CW':{itemImg:'assets/item_gift.jpg',bg:'itemGift', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'어 포장지 블랙 앤 화이트네! 딱 깔끔하고 예쁘다', lowText:'어, 포장지 깔끔하네', highText:'어 포장지 블랙 앤 화이트네! 내가 좋아하는 색까지 기억한 거야? 진짜 센스 있다', next:'5-4'},
     '5-5H':{bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 안개꽃다발을 들어 얼굴을 묻고 나를 향해 환하게 웃었다\n2년 동안 기다려 온 순간이 바로 눈앞에 있었다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
     '5-5':{bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 안개꽃다발을 들어 얼굴을 묻었다\n2년 동안 기다려 온 순간이 바로 눈앞에 있었다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
     '5-5L':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 잠시 망설이다가 조용히 숨을 골랐다\n솔직하게 말할 수 있을까, 조금 떨렸다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
@@ -2295,6 +2294,8 @@ body.in-game #page-home{display:none}
       if(navHist.length > 200) navHist.shift();
     }
     /* 에필로그는 하트 구간에 따라 선배의 일기 문장이 달라짐 */
+    if(id === '0-1'){ state.yuja = false; }
+    if(id === '1-x1'){ state.yuja = true; }
     if(id === 'EPI'){ node.text = EPI_TEXT[TIER(state.love)]; }
     curNode = node;
     state.node = id;
@@ -2323,7 +2324,12 @@ body.in-game #page-home{display:none}
     const _mid = node.chap === 'SCENE 01' ? 2 : node.chap === 'SCENE 02' ? 5 : node.chap === 'SCENE 03' ? 9 : node.chap === 'SCENE 04' ? 13 : 17;
     const _low = node.chap === 'SCENE 01' ? 0 : node.chap === 'SCENE 02' ? 1 : node.chap === 'SCENE 03' ? 4 : node.chap === 'SCENE 04' ? 7 : 9;
     const _dispText = (state.love <= _low && node.lowText) ? node.lowText : (state.love >= _mid && node.highText) ? node.highText : node.text;
-    typeText(_dispText, instant);
+    const _finalText = (id === '5-v2' && !state.yuja)
+      ? (state.love <= _low ? '사실 나 유자 싫어해… 이번엔 그냥 넘길게'
+        : state.love >= _mid ? '사실 나 유자 향 별로 안 좋아해\n그래도 오늘 네가 챙겨 준 거니까 한 번 먹어 볼게'
+        : '사실 나 유자 싫어해\n그래도 네가 골라 온 거니까 한 번 먹어 볼게')
+      : _dispText;
+    typeText(_finalText, instant);
     setItem(node);
   }
 
