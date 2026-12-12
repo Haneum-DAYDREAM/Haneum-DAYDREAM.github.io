@@ -1620,7 +1620,7 @@ body.in-game #page-home{display:none}
     epiNote:'assets/cut_epi_note.jpg', /* 그날 밤 책상 위 접힌 쪽지 */
     door:'assets/bg_door.jpg', doorDusk:'assets/bg_door_dusk.jpg',          /* 교실 앞 복도 문 (일러스트) */
     doorHaneum:'assets/cut_door_haneum.jpg', /* 교실 문 앞 한음 선배 (일러스트) */
-    classroom:'assets/bg_classroom.jpg',/* 빈 교실 (일러스트) */
+    classroom:'assets/bg_classroom.jpg', classroomDusk:'assets/bg_classroom_dusk.jpg', /* 빈 교실 (일러스트) */
     music:'assets/bg_music.jpg',        /* 음악실 피아노 (일러스트) */
     vending:'assets/bg_vending.jpg',    /* 복도 자판기 (일러스트) */
     roof:'assets/bg_rooftop.jpg', roofHaneum:'assets/cut_roof_haneum.jpg', roofChin:'assets/cut_roof_chin.jpg',       /* 옥상 (일러스트) */
@@ -1876,9 +1876,9 @@ body.in-game #page-home{display:none}
     '5-3L':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'', text:'창가 쪽에 앉아 있던 선배가 나를 보고 조금 조심스럽게 자리에서 일어났다', next:'5-3L2'},
     '5-3L2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'바쁠 텐데 와 줘서 고마워\n우리 이렇게 마주 앉는 건 오랜만이다, 그치?', next:'5-3'},
 
-    '3-1':{bg:'classroom', chap:'SCENE 03', place:'교실', who:'', text:'방과 후 교실\n선배가 가방을 챙기며 교실 뒤쪽을 자꾸 힐끔거리고 있었다', next:'3-2'},
-    '3-2':{bg:'classroom', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'잠깐만… 너 먼저 내려가 있을래? 나 뒤에 잠깐 두고 갈 게 있어서', next:'3-3'},
-    '3-3':{bg:'classroom', chap:'SCENE 03', place:'교실', who:'', text:'어떻게 할까', choice:[
+    '3-1':{bg:'classroomDusk', chap:'SCENE 03', place:'교실', who:'', text:'방과 후 교실\n선배가 가방을 챙기며 교실 뒤쪽을 자꾸 힐끔거리고 있었다', next:'3-2'},
+    '3-2':{bg:'classroomDusk', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'잠깐만… 너 먼저 내려가 있을래? 나 뒤에 잠깐 두고 갈 게 있어서', next:'3-3'},
+    '3-3':{bg:'classroomDusk', chap:'SCENE 03', place:'교실', who:'', text:'어떻게 할까', choice:[
       {t:'무슨 볼일이에요? 저도 같이 갈게요', d:2, go:'3-L1'},
       {t:'잠깐만요, 저 짐 챙겨서 같이 내려가요', d:1, go:'3-S1'},
       {t:'바빠서 먼저 갈게요', d:-5, go:'3-Q1'}
