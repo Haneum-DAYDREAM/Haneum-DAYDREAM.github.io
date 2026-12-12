@@ -2018,8 +2018,8 @@ body.in-game #page-home{display:none}
       text:'“아, 여기까지인 것 같다.”\n선배는 내 말에 대꾸도 없이 자리에서 일어났다.\n\n“그래. 나도 이제 신경 안 쓸게. …생일? 알아서 잘 보내.”\n\n인사도 없이 돌아서는 뒷모습이 꽤 빠르게 멀어졌다.\n올 12월은 꽤 춥고, 꽤 조용히 지나갈 것 같다.\n\n12월 19일–21일, 카페셉트.\n…아마 서로 마주칠 일은 없을지도 모른다.'}
   };
 
-  const LOVE_MAX = 30;
-  const LOVE_MIN = -99;
+  const LOVE_MAX = 999;
+  const LOVE_MIN = -999;
   const KEY_SAVE = 'hbday_sim_save_v2';
   const KEY_AUTO = 'hbday_sim_auto_v2';
   const KEY_MUTE = 'hbday_mute_v1';
@@ -2188,7 +2188,7 @@ body.in-game #page-home{display:none}
   function renderEndHearts(){
     const box = document.getElementById('endHearts');
     box.innerHTML = '';
-    const filled = state.love <= 0 ? 0 : Math.max(1, Math.min(5, Math.round(state.love / LOVE_MAX * 5)));
+    const filled = state.love <= 0 ? 0 : Math.max(1, Math.min(5, Math.round(state.love / 30 * 5)));
     for(let i=0;i<5;i++){
       const s = document.createElement('span');
       s.textContent = '♥';
