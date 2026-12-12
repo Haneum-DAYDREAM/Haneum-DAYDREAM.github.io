@@ -469,26 +469,30 @@ function touchState() {
 
 function stepBody(dt) {
   const t = touchState();
-  const d = clamp(t.depth, 0, 1.25);
+  const d = clamp(t.depth, 0, 1.35);
   const grabMag = Math.hypot(t.gx, t.gy);
   const stretchMode = S.mode === 'stretch';
-  let tsx = 1 + 0.05 * d, tsy = 1 - 0.065 * d;
+
+  // Much more expressive squish: presses down 24%, bulges out 28%
+  let tsx = 1 + 0.28 * d, tsy = 1 - 0.24 * d;
   let tst = 0, tsa = body.sa;
   if (grabMag > 1) {
     tsa = Math.atan2(t.gy, t.gx);
-    tst = clamp(grabMag / (S_ * FILL) * (stretchMode ? 1.5 : 0.75), 0, stretchMode ? 0.30 : 0.15);
-    tsx *= 1 - tst * 0.1;
-    tsy *= 1 - tst * 0.1;
+    tst = clamp(grabMag / (S_ * FILL) * (stretchMode ? 1.6 : 0.9), 0, stretchMode ? 0.45 : 0.26);
+    tsx *= 1 - tst * 0.15;
+    tsy *= 1 - tst * 0.15;
   }
-  const ttx = t.gx * 0.16, tty = t.gy * 0.16;
-  const trot = contacts.size ? clamp(t.gx / S_ * 0.12, -0.1, 0.1) : 0;
+  const ttx = t.gx * 0.22, tty = t.gy * 0.22;
+  const trot = contacts.size ? clamp(t.gx / S_ * 0.15, -0.12, 0.12) : 0;
 
-  [body.sx, body.vx] = springStep(body.sx, body.vx, tsx, SPR.k, SPR.c, dt);
-  [body.sy, body.vy] = springStep(body.sy, body.vy, tsy, SPR.k, SPR.c, dt);
-  [body.st, body.vst] = springStep(body.st, body.vst, tst, SPR.ks, SPR.cs, dt);
-  [body.tx, body.vtx] = springStep(body.tx, body.vtx, ttx, SPR.kt, SPR.ct, dt);
-  [body.ty, body.vty] = springStep(body.ty, body.vty, tty, SPR.kt, SPR.ct, dt);
-  [body.rot, body.vrot] = springStep(body.rot, body.vrot, trot, SPR.kr, SPR.cr, dt);
+  // Livelier spring with satisfying boing-boing bounce (damping ~0.28)
+  const k = 150, c = 7.0;
+  [body.sx, body.vx] = springStep(body.sx, body.vx, tsx, k, c, dt);
+  [body.sy, body.vy] = springStep(body.sy, body.vy, tsy, k, c, dt);
+  [body.st, body.vst] = springStep(body.st, body.vst, tst, 130, 6.5, dt);
+  [body.tx, body.vtx] = springStep(body.tx, body.vtx, ttx, 160, 8.0, dt);
+  [body.ty, body.vty] = springStep(body.ty, body.vty, tty, 160, 8.0, dt);
+  [body.rot, body.vrot] = springStep(body.rot, body.vrot, trot, 120, 6.0, dt);
   body.sa = lerp(body.sa, tsa, 0.25);
 }
 
@@ -669,37 +673,69 @@ const SFX_FILES = {
   stretch: 'assets/sfx_stretch.m4a', squeak: 'assets/sfx_squeak.m4a', burst: 'assets/sfx_burst.m4a',
   rub: 'assets/sfx_rub.m4a'
 };
+
+let actx = null;
+const BUFFERS = {};
 const POOL = {};
+
 const Sound = {
   ready: false,
   init() {
     if (this.ready) return;
     this.ready = true;
-    for (const [k, src] of Object.entries(SFX_FILES)) {
-      const arr = [];
-      const n = (k === 'squish1' || k === 'squish2' || k === 'squeak') ? 4 : 2;
-      for (let i = 0; i < n; i++) {
-        const a = new Audio();
-        a.src = src; a.preload = 'auto'; a.volume = 1;
-        a.setAttribute('playsinline', '');
-        arr.push(a);
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        actx = new AC();
+        if (actx.state === 'suspended') {
+          const resume = () => { if (actx) actx.resume(); window.removeEventListener('pointerdown', resume); };
+          window.addEventListener('pointerdown', resume, { once: true });
+        }
+        for (const [k, src] of Object.entries(SFX_FILES)) {
+          fetch(src).then(r => r.arrayBuffer()).then(buf => actx.decodeAudioData(buf)).then(audioBuf => {
+            BUFFERS[k] = audioBuf;
+          }).catch(() => {});
+        }
       }
-      POOL[k] = arr;
+    } catch (e) {}
+
+    // HTMLAudio fallback pool
+    for (const [k, src] of Object.entries(SFX_FILES)) {
+      const a = new Audio();
+      a.src = src; a.preload = 'auto'; a.volume = 1;
+      a.setAttribute('playsinline', '');
+      POOL[k] = [a];
     }
-    this.play('pokeSoft', 1, 0.001, true);   // unlock on iOS inside the first tap
   },
   play(k, rate = 1, vol = 1, silent = false) {
     if (!S.sound && !silent) return;
+    if (!this.ready) this.init();
+
+    // 1. Web Audio (0ms latency, zero thread blocking, 60fps)
+    if (actx && BUFFERS[k]) {
+      try {
+        if (actx.state === 'suspended') actx.resume();
+        const srcNode = actx.createBufferSource();
+        srcNode.buffer = BUFFERS[k];
+        srcNode.playbackRate.value = clamp(rate, 0.7, 1.4);
+        const gainNode = actx.createGain();
+        gainNode.gain.value = clamp(vol, 0, 1);
+        srcNode.connect(gainNode);
+        gainNode.connect(actx.destination);
+        srcNode.start(0);
+        return;
+      } catch (e) {}
+    }
+
+    // 2. HTMLAudio fallback
     const arr = POOL[k];
-    if (!arr) return;
+    if (!arr || !arr.length) return;
     let slot = arr[0];
     for (const a of arr) {
       if (a.paused || a.ended) { slot = a; break; }
-      if (a.currentTime > slot.currentTime) slot = a;
     }
     try {
       slot.volume = clamp(vol, 0, 1);
-      slot.playbackRate = clamp(rate, 0.6, 1.6);
       slot.currentTime = 0;
       const p = slot.play();
       if (p && p.catch) p.catch(() => {});
@@ -769,9 +805,13 @@ function placeBubble() {
 }
 
 /* ============================================================ input */
+let cvRect = null;
+function updateCvRect() {
+  if (cv) cvRect = cv.getBoundingClientRect();
+}
 function pos(e) {
-  const r = cv.getBoundingClientRect();
-  return { x: e.clientX - r.left, y: e.clientY - r.top };
+  if (!cvRect) updateCvRect();
+  return { x: e.clientX - cvRect.left, y: e.clientY - cvRect.top };
 }
 const BLUSH = (() => {
   const a = facePt(0.17, 0.63), b2 = facePt(0.62, 0.66);
@@ -795,6 +835,7 @@ let lastSquishSfx = 0;
 
 function onDown(e) {
   if (S.rush.on && !S.rush.live) return;
+  updateCvRect();
   const p = pos(e);
   Sound.init();
   const ct = { id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y, depth: 0, grabX: 0, grabY: 0, moved: 0, speed: 0, lastX: p.x, lastY: p.y, t0: now(), lastT: now() };
@@ -802,9 +843,9 @@ function onDown(e) {
   try { cv.setPointerCapture(e.pointerId); } catch (err) {}
   bump(p.x, p.y);
   const zone = zoneAt(p.x, p.y);
-  if (S.mode === 'stretch') Sound.play('stretch', rand(0.94, 1.06), 0.5);
-  else if (zone === 'nose' || zone === 'forehead') Sound.play('poke', rand(0.95, 1.08), 0.65);
-  else Sound.play(Math.random() < 0.55 ? 'squish1' : 'squish2', rand(0.86, 1.12), 0.7);
+  if (S.mode === 'stretch') Sound.play('stretch', rand(0.95, 1.05), 0.7);
+  else if (zone === 'nose' || zone === 'forehead') Sound.play('poke', rand(0.96, 1.08), 0.75);
+  else Sound.play(Math.random() < 0.6 ? 'squish1' : 'squish2', rand(0.92, 1.12), 0.85);
   if (S.mode !== 'stretch') sayKey(zone, 2000);
   S.lastTouch = now();
   $('#hint').style.opacity = '0';
@@ -821,7 +862,7 @@ function onMove(e) {
   ct.x = p.x; ct.y = p.y;
   ct.moved += dist;
   ct.lastX = p.x; ct.lastY = p.y; ct.lastT = t;
-  const gm = S_ * FILL * (S.mode === 'stretch' ? 0.42 : 0.2);
+  const gm = S_ * FILL * (S.mode === 'stretch' ? 0.45 : 0.25);
   ct.grabX = clamp(ct.grabX + dx * 0.9, -gm, gm);
   ct.grabY = clamp(ct.grabY + dy * 0.9, -gm, gm);
   S.lastTouch = t;
@@ -830,11 +871,10 @@ function onMove(e) {
     const st = Math.round(Math.hypot(ct.grabX, ct.grabY) / (S_ * FILL) * 100);
     if (st > S.maxStretch) S.maxStretch = st;
   }
-  if (dist > 1.5 && t - lastSquishSfx > 110) {
+  if (dist > 8 && t - lastSquishSfx > 200) {
     lastSquishSfx = t;
-    const spd = clamp(ct.speed / 900, 0, 1);
-    if (S.mode === 'stretch') Sound.play('stretch', rand(0.92, 1.08), 0.28 + spd * 0.3);
-    else if (Math.random() < 0.6) Sound.play(Math.random() < 0.5 ? 'squeak' : 'squish3', rand(0.9, 1.15), 0.2 + spd * 0.35);
+    if (S.mode === 'stretch') Sound.play('stretch', rand(0.92, 1.08), 0.5);
+    else Sound.play('squish3', rand(0.95, 1.15), 0.5);
     if (Math.random() < 0.25) spawnSpark(p.x, p.y, 1);
   }
 }
@@ -844,12 +884,13 @@ function onUp(e) {
   if (!ct) return;
   contacts.delete(e.pointerId);
   const power = clamp(ct.depth * 0.6 + ct.moved / (S_ * 1.4), 0, 1.5);
-  // jelly kick
-  body.vx += rand(-1, 1) * 0.5 + power * 0.6;
-  body.vy -= power * 1.1;
-  body.vrot += rand(-1, 1) * 0.25 * power;
-  body.vst += (Math.hypot(ct.grabX, ct.grabY) / (S_ * FILL)) * 3;
-  if (power > 0.3) Sound.play('pop', rand(0.9, 1.15), 0.45 + power * 0.2);
+  // Boing spring release kick
+  body.vy -= power * 2.2;
+  body.vx += (body.tx > 0 ? -1 : 1) * power * 0.6;
+  body.vrot += rand(-1, 1) * 0.3 * power;
+  body.vst += (Math.hypot(ct.grabX, ct.grabY) / (S_ * FILL)) * 4.5;
+  if (power > 0.25) Sound.play('squish2', rand(0.96, 1.15), 0.75);
+  else Sound.play('pop', rand(0.98, 1.18), 0.6);
   if (power > 0.85) spawnHeart(ct.x, ct.y + 10, 2);
   if (S.mode === 'stretch' && S.maxStretch > S.bestStretch + 3) {
     S.bestStretch = S.maxStretch;
@@ -857,6 +898,7 @@ function onUp(e) {
     updateRecords();
   }
   S.maxStretch = 0;
+  store.set('mallang.total', S.total);
   if (now() - lastBubbleAt > 2400 && power > 0.5) sayKey('release', 2000);
 }
 
@@ -872,7 +914,6 @@ function bump(x, y) {
   S.count++;
   if (S.rush.on) S.rush.score++;
   S.total++;
-  store.set('mallang.total', S.total);
   S.combo++;
   S.comboT = now();
   S.mallang = clamp(S.mallang + 0.012 + Math.min(S.combo, 40) * 0.0008, 0, 1);
