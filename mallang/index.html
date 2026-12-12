@@ -459,12 +459,15 @@ function springStep(x, v, target, k, c, dt) {
 const contacts = new Map();
 
 function touchState() {
-  let depth = 0, gx = 0, gy = 0, n = 0;
+  let depth = 0, gx = 0, gy = 0, ox = 0, oy = 0, n = 0;
+  const cx = BX + S_ / 2, cy = BY + S_ / 2, rad = Math.max(1, S_ * 0.5);
   for (const ct of contacts.values()) {
     depth = Math.max(depth, ct.depth);
-    gx += ct.grabX; gy += ct.grabY; n++;
+    gx += ct.grabX; gy += ct.grabY;
+    ox += (ct.x - cx) / rad; oy += (ct.y - cy) / rad;
+    n++;
   }
-  return { depth, gx: n ? gx / n : 0, gy: n ? gy / n : 0 };
+  return { depth, gx: n ? gx / n : 0, gy: n ? gy / n : 0, ox: n ? ox / n : 0, oy: n ? oy / n : 0 };
 }
 
 function stepBody(dt) {
@@ -473,17 +476,19 @@ function stepBody(dt) {
   const grabMag = Math.hypot(t.gx, t.gy);
   const stretchMode = S.mode === 'stretch';
 
-  // Much more expressive squish: presses down 24%, bulges out 28%
-  let tsx = 1 + 0.28 * d, tsy = 1 - 0.24 * d;
+  // Expressive squish that yields to directional pull when dragging
+  const dragBlend = clamp(grabMag / (S_ * 0.18), 0, 1);
+  const sq = d * (1 - 0.45 * dragBlend);
+  let tsx = 1 + 0.28 * sq, tsy = 1 - 0.24 * sq;
   let tst = 0, tsa = body.sa;
   if (grabMag > 1) {
     tsa = Math.atan2(t.gy, t.gx);
-    tst = clamp(grabMag / (S_ * FILL) * (stretchMode ? 1.6 : 0.9), 0, stretchMode ? 0.45 : 0.26);
-    tsx *= 1 - tst * 0.15;
-    tsy *= 1 - tst * 0.15;
+    tst = clamp(grabMag / (S_ * FILL) * (stretchMode ? 2.1 : 1.35), 0, stretchMode ? 0.62 : 0.38);
+    tsx *= 1 - tst * 0.10;
+    tsy *= 1 - tst * 0.10;
   }
-  const ttx = t.gx * 0.22, tty = t.gy * 0.22;
-  const trot = contacts.size ? clamp(t.gx / S_ * 0.15, -0.12, 0.12) : 0;
+  const ttx = t.gx * 0.48 + t.ox * 8 * d, tty = t.gy * 0.48 + t.oy * 8 * d;
+  const trot = contacts.size ? clamp((t.gx / S_) * 0.42 + t.ox * 0.14 * d, -0.34, 0.34) : 0;
 
   // Livelier spring with satisfying boing-boing bounce (damping ~0.28)
   const k = 150, c = 7.0;
@@ -862,9 +867,9 @@ function onMove(e) {
   ct.x = p.x; ct.y = p.y;
   ct.moved += dist;
   ct.lastX = p.x; ct.lastY = p.y; ct.lastT = t;
-  const gm = S_ * FILL * (S.mode === 'stretch' ? 0.45 : 0.25);
-  ct.grabX = clamp(ct.grabX + dx * 0.9, -gm, gm);
-  ct.grabY = clamp(ct.grabY + dy * 0.9, -gm, gm);
+  const gm = S_ * FILL * (S.mode === 'stretch' ? 0.55 : 0.35);
+  ct.grabX = clamp(ct.grabX + dx * 1.05, -gm, gm);
+  ct.grabY = clamp(ct.grabY + dy * 1.05, -gm, gm);
   S.lastTouch = t;
 
   if (S.mode === 'stretch') {
