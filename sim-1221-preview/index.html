@@ -2712,7 +2712,8 @@ body.in-game #page-home{display:none}
     }
 
     function unlockHomeBgm(){
-      if(!userMuted && audio.paused && (!elStage || elStage.hidden || elStage.dataset.bgm === 'assets/bgm_home.m4a')){
+      const st = document.getElementById('simStage');
+      if(!userMuted && audio.paused && (!st || st.hidden || st.dataset.bgm === 'assets/bgm_home.m4a')){
         tryPlay();
       }
     }
