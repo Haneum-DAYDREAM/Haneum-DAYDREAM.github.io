@@ -2060,7 +2060,7 @@ body.in-game #page-home{display:none}
   const btnSound = document.getElementById('btnSound');
 
   let state = {node:'0-1', love:0};
-  let typing = false, typeTimer = null, curNode = null, fast = false;
+  let typing = false, typeTimer = null, curNode = null, curDisplayText = '', fast = false;
   let curScene = null;
 
   /* ---------- audio ---------- */
@@ -2326,6 +2326,7 @@ body.in-game #page-home{display:none}
   }
 
   function typeText(text, instant){
+    curDisplayText = text;
     clearInterval(typeTimer);
     elText.textContent = '';
     const chars = Array.from(text);
@@ -2373,7 +2374,7 @@ body.in-game #page-home{display:none}
     if(elStage.hidden || elEnd.hidden === false) return;
     if(typing){
       clearInterval(typeTimer);
-      elText.textContent = curNode.text;
+      elText.textContent = curDisplayText;
       doneTyping();
       return;
     }
