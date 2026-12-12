@@ -1744,12 +1744,12 @@ body.in-game #page-home{display:none}
     '1-y1':{bg:'itemAme', chap:'SCENE 01', place:'학교 매점', who:'한음 선배', text:'아아, 좋은 선택이야', next:'1-y2'},
     '1-y2':{bg:'vending', chap:'SCENE 01', place:'학교 매점', who:'한음 선배', text:'너도 시럽 안 넣지? 역시 아아는 그냥 마시는 게 맞지', lowText:'아아면 무난하지. 얼른 들어가', highText:'취향까지 똑같네', next:'1-5'},
     '1-5':{bg:'hall', chap:'SCENE 01', place:'복도', who:'', text:'1교시 종이 울리기 직전, 선배가 매점에서 사 온 음료를 내 손에 쥐여 주며 한 마디를 남겼다', next:'1-6', branch:[{min:4, go:'1-6H'}, {min:2, go:'1-6'}, {min:-99, go:'1-6L'}]},
-    '1-6H':{bg:'smile', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'점심 어디서 먹을래? 네가 있는 곳이면 어디든 금방 갈게', next:'2-1'},
+    '1-6H':{bg:'doorHaneum', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'점심 어디서 먹을래? 네가 있는 곳이면 어디든 금방 갈게', next:'2-1'},
     '1-6':{bg:'hall', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'점심 어디서 먹을래? 정해 놓으면 내가 거기로 갈게', next:'2-1'},
-    '1-6L':{bg:'chin', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'점심 시간 맞춰서 볼래? 뭐… 시간 되면', next:'2-1'},
+    '1-6L':{bg:'hall', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'점심 시간 맞춰서 볼래? 뭐… 시간 되면', next:'2-1'},
 
     /* ================= SCENE 02 · 점심 · 장소가 갈린다 ================= */
-    '2-1':{bg:'window', chap:'SCENE 02', place:'점심시간', who:'', text:'점심시간, 어디서 먹을지 나는 이미 정해 두었다', choice:[
+    '2-1':{bg:'hall', chap:'SCENE 02', place:'점심시간', who:'', text:'점심시간, 어디서 먹을지 나는 이미 정해 두었다', choice:[
       {t:'교실 창가. 아무도 없는 그 자리', d:2, go:'2-N1'},
       {t:'옥상. 바람은 차지만 해가 좋은 곳', d:1, go:'2-R1'},
       {t:'음악실. 아까 그 피아노 소리가 나던 곳', d:0, go:'2-M1'}
