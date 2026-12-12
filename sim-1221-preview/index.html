@@ -2278,11 +2278,38 @@ body.in-game #page-home{display:none}
   }
   window.addEventListener('resize', positionItem);
 
+  const _imgCache = new Set();
+  function preloadSrc(src){
+    if(!src || _imgCache.has(src)) return;
+    _imgCache.add(src);
+    const im = new Image();
+    im.decoding = 'async';
+    im.src = src;
+  }
+  function preloadNodeBg(nid, depth){
+    const n = NODES[nid];
+    if(!n) return;
+    if(n.bg && IMG[n.bg]) preloadSrc(IMG[n.bg]);
+    if(depth > 0){
+      if(n.next) preloadNodeBg(n.next, depth - 1);
+      if(n.choice) n.choice.forEach(c => preloadNodeBg(c.go, depth - 1));
+      if(n.branch) n.branch.forEach(b => preloadNodeBg(b.go, depth - 1));
+    }
+  }
+  setTimeout(()=>{
+    ['corridorSpring','sky','window','wave','desk','door','doorHaneum','laugh','vending','itemLatte','itemYuja','itemAme','hall','smile','chin','rest','roof','roofHaneum'].forEach(k => preloadSrc(IMG[k]));
+  }, 300);
+  setTimeout(()=>{
+    Object.values(IMG).forEach(preloadSrc);
+    Object.values(END_BG).forEach(preloadSrc);
+  }, 1500);
+
   let navHist = [];
   function go(id, instant, skipHist){
     if(id === 'END'){ ending(); return; }
     const node = NODES[id];
     if(!node){ return; }
+    preloadNodeBg(id, 2);
     if(!skipHist && state.node && state.node !== id){
       navHist.push({node: state.node, love: state.love});
       if(navHist.length > 200) navHist.shift();
