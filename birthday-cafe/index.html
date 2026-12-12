@@ -1939,7 +1939,7 @@ body.in-game #page-home{display:none}
 
     /* ================= SCENE 05 · 12월 21일 · 생일 ================= */
     '5-1':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'', text:'그리고 12월 21일\n그날은 선배의 생일이었다', next:'5-2'},
-    '5-2':{itemImg:'assets/item_gift.jpg',bg:'itemGift', chap:'SCENE 05', place:'12월 21일', who:'', text:'케이크가 든 상자에 블랙 리본을 묶고 안개꽃다발을 들고 창가 끝자리에 섰다\n오늘은 같이 카페에 가기로 했다', next:'5-CW', branch:[{min:19, go:'5-3H'}, {min:10, go:'5-CW'}, {min:-99, go:'5-3L'}]},
+    '5-2':{itemImg:'assets/item_gift.jpg',bg:'itemGift', chap:'SCENE 05', place:'12월 21일', who:'', text:'케이크가 든 상자에 블랙 리본을 묶고 안개꽃다발을 들고 창가 끝자리에 섰다\n오늘은 같이 카페에 가기로 했다', next:'5-4', branch:[{min:19, go:'5-3H'}, {min:10, go:'5-4'}, {min:-99, go:'5-3L'}]},
     '5-4':{bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'', text:'내가 고른 케이크 상자를 열자 선배가 잠깐 멈췄다', choice:[
       {t:'초코 케이크예요', d:1, go:'5-y1'},
       {t:'민트초코 케이크예요', d:0, go:'5-x1'},
@@ -1950,7 +1950,6 @@ body.in-game #page-home{display:none}
     '5-x1':{bg:'itemMintchoco', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'민트초코…? 호불호 갈릴 걸 알면서도 골랐구나', next:'5-x2'},
     '5-x2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'그래도 네가 골라 온 거니까 한 입은 먹어 볼게', lowText:'음… 한 입만 먹어 볼게', highText:'호불호 갈리긴 해도 네가 직접 골라 온 거잖아\n기분 좋게 잘 먹을게', next:'5-5', branch:[{min:20, go:'5-5H'}, {min:10, go:'5-5'}, {min:-99, go:'5-5L'}]},
     '5-y1':{bg:'itemChoco', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'초코 케이크네! 달달하고 딱 좋아\n고마워, 잘 먹을게', lowText:'초코 케이크네. 잘 먹을게', highText:'내가 제일 좋아하는 초코 케이크네!\n네가 골라 온 거라 더 달달하고 좋다, 고마워', next:'5-5', branch:[{min:20, go:'5-5H'}, {min:10, go:'5-5'}, {min:-99, go:'5-5L'}]},
-    '5-CW':{itemImg:'assets/item_gift.jpg',bg:'itemGift', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'어 포장지 블랙 앤 화이트네! 딱 깔끔하고 예쁘다', lowText:'어, 포장지 깔끔하네', highText:'어 포장지 블랙 앤 화이트네! 내가 좋아하는 색까지 기억한 거야? 진짜 센스 있다', next:'5-4'},
     '5-5H':{bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 안개꽃다발을 들어 얼굴을 묻고 나를 향해 환하게 웃었다\n2년 동안 기다려 온 순간이 바로 눈앞에 있었다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
     '5-5':{bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 안개꽃다발을 들어 얼굴을 묻었다\n2년 동안 기다려 온 순간이 바로 눈앞에 있었다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
     '5-5L':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 잠시 망설이다가 조용히 숨을 골랐다\n솔직하게 말할 수 있을까, 조금 떨렸다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
