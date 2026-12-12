@@ -2232,10 +2232,20 @@ body.in-game #page-home{display:none}
     if(!sessionStorage.getItem('hbday_v_sent')){ sessionStorage.setItem('hbday_v_sent','1'); trackStat('visit', 0); }
   }catch(e){}
   if(location.search.includes('stats=1')){
-    fetch(SB_URL + '/rest/v1/winter_snow_creations?kind=eq.bday_cafe_stat&select=species,owner_id,scarf,created_at&limit=5000', {
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
-    }).then(r=>r.json()).then(rows=>{
-      if(!Array.isArray(rows)) return;
+    (async function(){
+      const rows = [];
+      let offset = 0;
+      while(true){
+        const r = await fetch(SB_URL + '/rest/v1/winter_snow_creations?kind=eq.bday_cafe_stat&select=species,owner_id,scarf,created_at&order=created_at.asc&limit=1000&offset=' + offset, {
+          headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+        });
+        const batch = await r.json();
+        if(!Array.isArray(batch)) break;
+        rows.push(...batch);
+        if(batch.length < 1000) break;
+        offset += 1000;
+      }
+      if(!rows.length) return;
       const uVisit = new Set(), uStart = new Set(), uEnd = new Set(), ends = {};
       let cVisit = 0, cStart = 0, cEnd = 0;
       rows.forEach(r=>{
@@ -2258,7 +2268,7 @@ body.in-game #page-home{display:none}
         <button onclick="this.closest('div').parentNode.remove()" style="width:100%;padding:10px;border:0;border-radius:10px;background:#3b82f6;color:#fff;font-weight:700;font-size:14px;cursor:pointer">닫기</button>
       </div>`;
       document.body.appendChild(box);
-    }).catch(()=>{});
+    })().catch(()=>{});
   }
 
   function startScene(){
