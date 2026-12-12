@@ -1748,8 +1748,8 @@ body.in-game #page-home{display:none}
     '1-y2':{bg:'vending', chap:'SCENE 01', place:'학교 매점', who:'한음 선배', text:'너도 시럽 안 넣지? 역시 아아는 그냥 마시는 게 맞지', lowText:'아아면 무난하지. 얼른 들어가', highText:'취향까지 똑같네', next:'1-5'},
     '1-5':{bg:'hall', chap:'SCENE 01', place:'복도', who:'', text:'1교시 종이 울리기 직전, 선배가 매점에서 사 온 음료를 내 손에 쥐여 주며 한 마디를 남겼다', next:'1-6', branch:[{min:4, go:'1-6H'}, {min:2, go:'1-6'}, {min:-99, go:'1-6L'}]},
     '1-6H':{bg:'doorHaneum', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'점심 어디서 먹을래? 네가 있는 곳이면 어디든 금방 갈게', next:'2-1'},
-    '1-6':{bg:'hall', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'점심 어디서 먹을래? 정해 놓으면 내가 거기로 갈게', next:'2-1'},
-    '1-6L':{bg:'hall', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'점심 시간 맞춰서 볼래? 뭐… 시간 되면', next:'2-1'},
+    '1-6':{bg:'doorHaneum', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'점심 어디서 먹을래? 정해 놓으면 내가 거기로 갈게', next:'2-1'},
+    '1-6L':{bg:'doorHaneum', chap:'SCENE 01', place:'복도', who:'한음 선배', text:'점심 시간 맞춰서 볼래? 뭐… 시간 되면', next:'2-1'},
 
     /* ================= SCENE 02 · 점심 · 장소가 갈린다 ================= */
     '2-1':{bg:'hall', chap:'SCENE 02', place:'점심시간', who:'', text:'점심시간, 어디서 먹을지 나는 이미 정해 두었다', choice:[
@@ -1768,10 +1768,9 @@ body.in-game #page-home{display:none}
     '2-NA1':{itemImg:'assets/item_note.jpg',bg:'noteCover', chap:'SCENE 02', place:'교실', who:'', text:'한참 뒤에야 눈을 떴다\n머리카락이 조금 헝클어져 있었고 팔 아래로 파란 노트가 반쯤 가려져 있었다', next:'2-NA2'},
     '2-NA2':{bg:'chin', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'…봤어?', next:'2-NA3'},
     '2-NA3':{bg:'noteCover', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'어, 노트는 보지 마\n별거 아니야 진짜', next:'2-NA4'},
-    '2-NA4':{bg:'classroom', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'밥은 먹어야지\n네가 고른 자리니까 여기서 먹자', lowText:'어… 밥은 먹어야지. 그럼 이따 봐', highText:'배고프지?\n네가 고른 자리니까 여기서 같이 먹자', next:'2-END'},
+    '2-NA4':{bg:'classroom', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'밥은 먹어야지\n깨워 준 김에 같이 점심 먹으러 가자', lowText:'어… 밥은 먹어야지. 그럼 이따 봐', highText:'배고프지?\n네가 깨워 준 김에 같이 점심 먹으러 가자', next:'2-END'},
     '2-NB1':{bg:'rest', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'조금만 더', next:'2-NB2'},
     '2-NB2':{bg:'desk', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'아, 벌써 점심시간이네. 깨워 줘서 고마워', next:'2-END'},
-    '2-NB3':{bg:'chin', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'뭐 먹고 싶어? 오늘은 내가 살게\n아침에 같이 와 줘서 고마웠어', lowText:'뭐… 대충 챙겨 먹어', highText:'뭐 먹고 싶어? 오늘은 내가 꼭 살게\n아침에 같이 와 줘서 고마웠어', next:'2-END'},
     '2-NC1':{itemImg:'assets/item_note.jpg',bg:'noteOpen', chap:'SCENE 02', place:'교실', who:'', text:'파란 노트에는 악보 같은 낙서가 빼곡했다\n그런데 한 줄이 내 이름으로 시작했다\n“오늘도 별거 아닌 하루다.” …뒤는 읽지 못했다', next:'2-NC2'},
     '2-NC2':{bg:'noteCover', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'봤지\n손 내려', next:'2-NC3'},
     '2-NC3':{bg:'noteCover', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'노트는 보지 마\n별거 아니야 진짜', next:'2-END'},
@@ -1802,7 +1801,6 @@ body.in-game #page-home{display:none}
     ]},
     '2-MA1':{bg:'keys', chap:'SCENE 02', place:'음악실', who:'', text:'마지막 코드를 오래 눌러 두었다\n여운이 방 안에 남았고 창으로 들어온 빛이 건반 위에 누워 있었다', next:'2-MA2'},
     '2-MA2':{bg:'keys', chap:'SCENE 02', place:'음악실', who:'한음 선배', text:'어때, 끝까지 들어준 건 네가 처음이야', next:'2-END'},
-    '2-MA3':{bg:'music', chap:'SCENE 02', place:'음악실', who:'한음 선배', text:'원래 남들 말은 잘 안 믿는데 네가 해주니까 좀 믿기네', lowText:'그냥… 들어 줘서 고마워', highText:'원래 남들 말은 잘 안 믿는데\n네가 좋다고 해 주니까 진짜 좋은 곡 같네', next:'2-END'},
     '2-MB1':{bg:'keys', chap:'SCENE 02', place:'음악실', who:'', text:'건반을 눌렀다\n아무 소리도 안 날 줄 알았는데 낮은 음이 하나 울렸다', next:'2-MB2'},
     '2-MB2':{bg:'music', chap:'SCENE 02', place:'음악실', who:'한음 선배', text:'그거 방금 내가 만든 곡 첫 음인데 찾았네', next:'2-END'},
     '2-MC1':{bg:'music', chap:'SCENE 02', place:'음악실', who:'한음 선배', text:'자신 없으면 느낌만 말해도 돼', next:'2-MC2'},
@@ -1921,7 +1919,6 @@ body.in-game #page-home{display:none}
     '4-B1':{itemImg:'assets/item_earphones.jpg',bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'그가 한숨을 작게 쉬고 내 귀에 직접 이어폰을 끼워 주었다', next:'4-B2'},
     '4-B2':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'이러면 손 안 떨려도 되잖아', lowText:'떨지 마, 별거 아니야', highText:'이러면 손 안 떨려도 되잖아\n내가 계속 이렇게 옆에 있을게', next:'4-4'},
     '4-C1':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'그래, 나만 따로 들을게\n대신 내일 약속은 잊지 마', next:'5-1'},
-    '4-C2':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'한쪽씩 나눠 듣는 건 생각보다 가까운 거리였다\n노래는 반씩만 들렸다', next:'4-4'},
     '4-4':{itemImg:'assets/item_earphones.jpg',bg:'itemEarphones', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'이어폰에서 노래가 흘러나왔다\n…크리스마스 노래였다', next:'4-5'},
     '4-5':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'겨울엔 역시 이 노래지\n너도 이거 좋아해?', choice:[
       {t:'캐롤이 좋아요. 머라이어 캐리요', d:2, go:'4-v1'},
@@ -1945,16 +1942,13 @@ body.in-game #page-home{display:none}
     '5-1':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'', text:'그리고 12월 21일\n그날은 선배의 생일이었다', next:'5-2'},
     '5-2':{itemImg:'assets/item_gift.jpg',bg:'itemGift', chap:'SCENE 05', place:'12월 21일', who:'', text:'케이크가 든 상자에 블랙 리본을 묶고 안개꽃다발을 들고 창가 끝자리에 섰다\n오늘은 같이 카페에 가기로 했다', next:'5-3', branch:[{min:19, go:'5-3H'}, {min:10, go:'5-3'}, {min:-99, go:'5-3L'}]},
     '5-3':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'와 진짜 왔네\n잘 왔어', next:'5-CW'},
-    '5-a1':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'고마워, 그 말 너한테 제일 먼저 듣고 싶었어', lowText:'응, 축하 고마워', highText:'고마워! 오늘 아침부터 네 연락만 기다렸어\n생일 축하 너한테 제일 먼저 듣고 싶었거든', next:'5-CW'},
-    '5-b1':{itemImg:'assets/item_bouquet.jpg',bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'말 안 해도 알겠어\n안개꽃 내가 좋아하는 거 어떻게 알았어? 진짜 감동이야', lowText:'어, 꽃 고마워', highText:'말 안 해도 알겠어\n안개꽃 내가 좋아하는 거 어떻게 알았어? 진짜 너무 감동이야', next:'5-CW'},
-    '5-c1':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'칭찬은 안 해도 기억은 해 둘게\n시간은 딱 맞춰 왔네', lowText:'응, 시간 맞췄네', highText:'안 늦었지! 오히려 내가 더 일찍 와서 기다렸어\n잘했어, 진짜 보고 싶었거든', next:'5-CW'},
     '5-4':{bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'', text:'내가 고른 케이크 상자를 열자 선배가 잠깐 멈췄다', choice:[
       {t:'초코 케이크예요', d:1, go:'5-y1'},
       {t:'민트초코 케이크예요', d:0, go:'5-x1'},
       {t:'유자 케이크예요', d:-1, go:'5-v1'}
     ]},
     '5-v1':{bg:'itemYujaCake', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'어… 유자 케이크야?', next:'5-v2'},
-    '5-v2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'너 유자 좋아하는구나. 사실 난 유자 향 별로 안 좋아하는데… 그래도 네가 챙겨 준 거니까 먹어 볼게', lowText:'너 유자 좋아하는구나. 난 별로긴 한데… 이번엔 그냥 넘길게', highText:'아까도 유자 고르더니 진짜 좋아하나 보네\n사실 난 유자 향 별로 안 좋아하는데 네가 챙겨 준 거니까 먹어 볼게', next:'5-5', branch:[{min:20, go:'5-5H'}, {min:10, go:'5-5'}, {min:-99, go:'5-5L'}]},
+    '5-v2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'너 유자 좋아하는구나. 사실 난 유자 향 별로 안 좋아하는데… 그래도 네가 챙겨 준 거니까 먹어 볼게', lowText:'너 유자 좋아하는구나. 난 별로긴 한데… 이번엔 그냥 넘길게', highText:'유자 향 진짜 좋아하나 보네\n사실 난 유자 향 별로 안 좋아하는데 네가 챙겨 준 거니까 먹어 볼게', next:'5-5', branch:[{min:20, go:'5-5H'}, {min:10, go:'5-5'}, {min:-99, go:'5-5L'}]},
     '5-x1':{bg:'itemMintchoco', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'민트초코…? 호불호 갈릴 걸 알면서도 골랐구나', next:'5-x2'},
     '5-x2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'그래도 네가 골라 온 거니까 한 입은 먹어 볼게', lowText:'음… 한 입만 먹어 볼게', highText:'호불호 갈리긴 해도 네가 직접 골라 온 거잖아\n기분 좋게 잘 먹을게', next:'5-5', branch:[{min:20, go:'5-5H'}, {min:10, go:'5-5'}, {min:-99, go:'5-5L'}]},
     '5-y1':{bg:'itemChoco', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'초코 케이크네! 달달하고 딱 좋아\n고마워, 잘 먹을게', lowText:'초코 케이크네. 잘 먹을게', highText:'내가 제일 좋아하는 초코 케이크네!\n네가 골라 온 거라 더 달달하고 좋다, 고마워', next:'5-5', branch:[{min:20, go:'5-5H'}, {min:10, go:'5-5'}, {min:-99, go:'5-5L'}]},
