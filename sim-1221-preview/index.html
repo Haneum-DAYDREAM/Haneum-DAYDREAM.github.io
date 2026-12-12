@@ -2208,7 +2208,61 @@ body.in-game #page-home{display:none}
     btnContinue.textContent = saved ? '이어서 하기 · ♥' + (saved.love|0) : '이어서 하기';
   }
 
+  const SB_URL = 'https://poqisxptpkuurzfhsalm.supabase.co';
+  const SB_KEY = 'sb_publishable_1gnmXLFyKYTOwN3MdLoNzg_UYQqrilo';
+  function getStatUid(){
+    try{
+      let u = localStorage.getItem('hbday_uid_v1');
+      if(!u){ u = 'bc_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); localStorage.setItem('hbday_uid_v1', u); }
+      return u;
+    }catch(e){ return 'bc_anon'; }
+  }
+  function trackStat(ev, love){
+    try{
+      if(location.search.includes('stats=1')) return;
+      const id = 'bcs_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7);
+      fetch(SB_URL + '/rest/v1/winter_snow_creations', {
+        method: 'POST', keepalive: true,
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, kind: 'bday_cafe_stat', x: 0, z: 0, rot: 0, scarf: (love|0), nickname: '', species: ev, owner_id: getStatUid() })
+      }).catch(()=>{});
+    }catch(e){}
+  }
+  try{
+    if(!sessionStorage.getItem('hbday_v_sent')){ sessionStorage.setItem('hbday_v_sent','1'); trackStat('visit', 0); }
+  }catch(e){}
+  if(location.search.includes('stats=1')){
+    fetch(SB_URL + '/rest/v1/winter_snow_creations?kind=eq.bday_cafe_stat&select=species,owner_id,scarf,created_at&limit=5000', {
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+    }).then(r=>r.json()).then(rows=>{
+      if(!Array.isArray(rows)) return;
+      const uVisit = new Set(), uStart = new Set(), uEnd = new Set(), ends = {};
+      let cVisit = 0, cStart = 0, cEnd = 0;
+      rows.forEach(r=>{
+        if(r.species === 'visit'){ cVisit++; uVisit.add(r.owner_id); }
+        else if(r.species === 'start' || r.species === 'resume'){ cStart++; uStart.add(r.owner_id); }
+        else if(r.species && r.species.startsWith('end:')){ cEnd++; uEnd.add(r.owner_id); const k = r.species.slice(4); ends[k] = (ends[k]||0) + 1; }
+      });
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(12,20,34,.72);display:flex;align-items:center;justify-content:center;padding:20px;font-family:sans-serif';
+      const labels = {day1:'01 오늘부터 1일',almost:'02 말만 안 한 1일',sseom:'03 애매한 사이',comfy:'04 너무 편한 사이',friend:'05 그냥 친구사이',enemy:'06 그냥 웬수'};
+      const endHtml = Object.keys(labels).map(k=>`<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eef2f6"><span>${labels[k]}</span><b>${ends[k]||0}회</b></div>`).join('');
+      box.innerHTML = `<div style="background:#fff;border-radius:18px;padding:20px;max-width:340px;width:100%;color:#1e293b;box-shadow:0 20px 50px rgba(0,0,0,.35)">
+        <div style="font-weight:800;font-size:16px;margin-bottom:12px">📊 생일 카페 비공개 통계</div>
+        <div style="font-size:13px;line-height:1.7;margin-bottom:12px;background:#f8fafc;padding:10px 12px;border-radius:10px">
+          <div>👀 방문: <b>${uVisit.size}명</b> (총 ${cVisit}회)</div>
+          <div>▶ 게임 시작: <b>${uStart.size}명</b> (총 ${cStart}회)</div>
+          <div>🏁 엔딩 도달: <b>${uEnd.size}명</b> (총 ${cEnd}회)</div>
+        </div>
+        <div style="font-size:12.5px;margin-bottom:14px">${endHtml}</div>
+        <button onclick="this.closest('div').parentNode.remove()" style="width:100%;padding:10px;border:0;border-radius:10px;background:#3b82f6;color:#fff;font-weight:700;font-size:14px;cursor:pointer">닫기</button>
+      </div>`;
+      document.body.appendChild(box);
+    }).catch(()=>{});
+  }
+
   function startScene(){
+    trackStat('start', 0);
     elTitle.hidden = true;
     elStage.hidden = false;
     elEnd.hidden = true;
@@ -2221,6 +2275,7 @@ body.in-game #page-home{display:none}
   function resume(){
     const saved = load(KEY_AUTO);
     if(!saved){ toast('저장된 기록이 없어요'); return; }
+    trackStat('resume', saved.love|0);
     state = {node:(NODES[saved.node] ? saved.node : '0-1'), love:Math.max(LOVE_MIN,Math.min(LOVE_MAX, saved.love|0))};
     elTitle.hidden = true; elStage.hidden = false; elEnd.hidden = true;
     renderLove();
@@ -2418,6 +2473,7 @@ body.in-game #page-home{display:none}
     elItem.classList.remove('on');
     elEnd.hidden = false;
     let key = TIER(state.love);
+    trackStat('end:' + key, state.love|0);
     const e = ENDINGS[key];
     elEnd.dataset.tone = e.tone || 'mild';
     elEnd.classList.toggle('tone-warm', e.tone === 'warm');
