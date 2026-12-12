@@ -114,16 +114,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   transition:width .16s steps(6)}
 .fill.hot{background-color:#F4525F}
 
-/* ---------------- face switcher ---------------- */
-.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.face{
-  border:2.5px solid var(--line);background:var(--panel);box-shadow:var(--hard-sm);
-  padding:4px 0 5px;font-family:GalmuriB,Galmuri,monospace;font-size:11px;color:var(--soft);
-  cursor:pointer;line-height:1;transition:transform .08s,background .12s;
-}
-.face:active{transform:translate(1px,1px);box-shadow:none}
-.face.on{background:var(--accent);color:#fff;border-color:var(--line)}
-
 /* ---------------- stage ---------------- */
 .stage{position:relative;flex:1;min-height:0}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -268,13 +258,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
       </div>
     </div>
 
-    <div class="faces" id="faces">
-      <button class="face on" data-face="base">기본</button>
-      <button class="face" data-face="smile">활짝</button>
-      <button class="face" data-face="shock">깜짝</button>
-      <button class="face" data-face="auto">랜덤</button>
-    </div>
-
     <div class="stage" id="stage">
       <div class="tray" id="tray"></div>
       <canvas id="cv"></canvas>
@@ -370,10 +353,8 @@ const bunCv = document.createElement('canvas'), bctx = bunCv.getContext('2d');
 const dentCv = document.createElement('canvas'), dctx = dentCv.getContext('2d');
 const FACE_SRCS = {
   base: 'assets/mallang.png',
-  smile: 'assets/mallang_smile.png',
-  shock: 'assets/mallang_shock.png',
 };
-const FACE_KEYS = ['base', 'smile', 'shock'];
+const FACE_KEYS = ['base'];
 const FACE_IMGS = {};
 let photo = null;
 const FILL = 0.86;                       // the bun fills this share of the sprite square
@@ -381,12 +362,31 @@ const PADX = (1 - FILL) / 2;              // transparent margin around the bun i
 const FACE_ANG = 0;                       // all 3 sprites are already straight front-facing
 const CA = Math.cos(FACE_ANG), SA = Math.sin(FACE_ANG);
 let imgReady = false, spriteReady = false;
-const sprite = document.createElement('canvas');
+const SPRITES = {};
+let sprite = document.createElement('canvas');
 let W = 0, H = 0, DPR = 1, S_ = 320, BX = 0, BY = 0;
+
+function makeSpriteFor(k, size) {
+  const im = FACE_IMGS[k];
+  if (!im || !im.complete || !im.naturalWidth) return null;
+  let cvS = SPRITES[k];
+  if (!cvS) cvS = SPRITES[k] = document.createElement('canvas');
+  if (cvS.width === size) return cvS;
+  cvS.width = cvS.height = size;
+  const c = cvS.getContext('2d');
+  c.imageSmoothingQuality = 'high';
+  c.clearRect(0, 0, size, size);
+  c.drawImage(im, 0, 0, size, size);
+  return cvS;
+}
 
 for (const k of FACE_KEYS) {
   const im = new Image();
   im.onload = () => {
+    if (S_) {
+      const size = Math.min(420, Math.max(2, Math.round(S_ * Math.min(DPR, 1.5))));
+      makeSpriteFor(k, size);
+    }
     if (k === S.curFace) {
       photo = im;
       imgReady = true;
@@ -398,31 +398,6 @@ for (const k of FACE_KEYS) {
 }
 photo = FACE_IMGS.base;
 
-function applyFace(k) {
-  if (!FACE_IMGS[k]) return;
-  S.curFace = k;
-  photo = FACE_IMGS[k];
-  if (photo.complete && photo.naturalWidth) {
-    imgReady = true;
-    buildSprite(true);
-  }
-}
-
-$$('#faces .face').forEach(btn => {
-  btn.addEventListener('click', () => {
-    $$('#faces .face').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
-    const f = btn.dataset.face;
-    S.faceMode = f;
-    if (f === 'auto') {
-      const next = FACE_KEYS[(FACE_KEYS.indexOf(S.curFace) + 1) % FACE_KEYS.length];
-      applyFace(next);
-    } else {
-      applyFace(f);
-    }
-  });
-});
-
 /** rotate a point of the bun around its centre by the same angle as the face */
 function facePt(x, y) {
   const dx = x - 0.5, dy = y - 0.5;
@@ -431,18 +406,13 @@ function facePt(x, y) {
 
 function buildSprite(force) {
   if (!imgReady || !S_) return;
-  const size = Math.max(2, Math.round(S_ * DPR));
-  if (!force && sprite.width === size && spriteReady) return;
-  sprite.width = size; sprite.height = size;
-  const c = sprite.getContext('2d');
-  c.imageSmoothingQuality = 'high';
-  c.clearRect(0, 0, size, size);
-  c.save();
-  c.translate(size / 2, size / 2);
-  c.rotate(FACE_ANG);
-  c.translate(-size / 2, -size / 2);
-  c.drawImage(photo, 0, 0, size, size);
-  c.restore();
+  const size = Math.min(420, Math.max(2, Math.round(S_ * Math.min(DPR, 1.5))));
+  if (!force && SPRITES[S.curFace] && SPRITES[S.curFace].width === size && spriteReady) {
+    sprite = SPRITES[S.curFace];
+    return;
+  }
+  for (const k of FACE_KEYS) makeSpriteFor(k, size);
+  if (SPRITES[S.curFace]) sprite = SPRITES[S.curFace];
   if (bunCv.width !== size) {
     bunCv.width = bunCv.height = size;
     dentCv.width = dentCv.height = size;
@@ -589,9 +559,16 @@ function draw() {
     const gAng = Math.atan2(ct.grabY, ct.grabX);
     const shift = S.mode === 'stretch' ? Math.min(grabPx * 0.9, px * 0.28) : Math.min(grabPx * 0.35, px * 0.12);
 
+    const mr = px * (0.36 + 0.05 * d);
+    const rx0 = Math.max(0, Math.floor(lx - mr - 2)), ry0 = Math.max(0, Math.floor(ly - mr - 2));
+    const rx1 = Math.min(px, Math.ceil(lx + mr + 2)), ry1 = Math.min(px, Math.ceil(ly + mr + 2));
+    const rw = rx1 - rx0, rh = ry1 - ry0;
+    if (rw <= 2 || rh <= 2) continue;
+
     dctx.setTransform(1, 0, 0, 1, 0, 0);
-    dctx.clearRect(0, 0, px, px);
+    dctx.clearRect(rx0, ry0, rw, rh);
     dctx.save();
+    dctx.beginPath(); dctx.rect(rx0, ry0, rw, rh); dctx.clip();
     dctx.translate(lx + Math.cos(gAng) * shift * 0.5, ly + Math.sin(gAng) * shift * 0.5);
     dctx.rotate(gAng);
     dctx.scale(scale * (1 + Math.min(grabPx / px, 0.3)), scale * (1 - Math.min(grabPx / px, 0.3) * 0.3));
@@ -601,7 +578,6 @@ function draw() {
     dctx.restore();
     // soft radial mask
     dctx.globalCompositeOperation = 'destination-in';
-    const mr = px * (0.36 + 0.05 * d);
     const mg = dctx.createRadialGradient(lx, ly, mr * 0.15, lx, ly, mr);
     mg.addColorStop(0, 'rgba(0,0,0,1)');
     mg.addColorStop(0.35, 'rgba(0,0,0,.85)');
@@ -610,20 +586,19 @@ function draw() {
     dctx.fillStyle = mg;
     dctx.beginPath(); dctx.arc(lx, ly, mr, 0, 6.283); dctx.fill();
     dctx.globalCompositeOperation = 'source-over';
-    b.drawImage(dentCv, 0, 0);
+    b.drawImage(dentCv, rx0, ry0, rw, rh, rx0, ry0, rw, rh);
   }
 
   /* ---- blush ---- */
   if (S.blush > 0.01) {
     b.save();
-    b.globalCompositeOperation = 'multiply';
     for (const [ux, uy, rot] of BLUSH) {
       const x = (PADX + ux * FILL) * px, y = (PADX + uy * FILL) * px;
       const r = px * FILL * 0.1;
       b.save(); b.translate(x, y); b.rotate(rot);
       const g = b.createRadialGradient(0, 0, 0, 0, 0, r);
-      g.addColorStop(0, `rgba(255,105,125,${0.5 * S.blush})`);
-      g.addColorStop(0.6, `rgba(255,120,140,${0.22 * S.blush})`);
+      g.addColorStop(0, `rgba(255,105,125,${0.42 * S.blush})`);
+      g.addColorStop(0.6, `rgba(255,120,140,${0.18 * S.blush})`);
       g.addColorStop(1, 'rgba(255,140,150,0)');
       b.fillStyle = g;
       b.beginPath(); b.ellipse(0, 0, r, r * 0.8, 0, 0, 6.283); b.fill();
@@ -640,18 +615,15 @@ function draw() {
     if (d < 0.04) continue;
     const r = px * 0.30;
     b.save();
-    b.globalCompositeOperation = 'multiply';
-    b.beginPath(); b.arc(lx, ly, r, 0, 6.283); b.clip();
     const g = b.createRadialGradient(lx - r * 0.12, ly - r * 0.1, 0, lx, ly, r);
-    g.addColorStop(0, `rgba(120,70,30,${0.42 * d})`);
-    g.addColorStop(0.45, `rgba(140,85,40,${0.18 * d})`);
+    g.addColorStop(0, `rgba(120,70,30,${0.30 * d})`);
+    g.addColorStop(0.45, `rgba(140,85,40,${0.12 * d})`);
     g.addColorStop(1, 'rgba(150,95,45,0)');
     b.fillStyle = g;
     b.beginPath(); b.arc(lx, ly, r, 0, 6.283); b.fill();
     b.restore();
     // soft sheen just under the dent, like light catching the rim
     b.save();
-    b.globalCompositeOperation = 'screen';
     const r2 = px * 0.34;
     const g2 = b.createRadialGradient(lx + r2 * 0.12, ly + r2 * 0.30, 0, lx + r2 * 0.12, ly + r2 * 0.30, r2 * 0.95);
     g2.addColorStop(0, `rgba(255,248,232,${0.16 * d})`);
@@ -896,10 +868,6 @@ function onDown(e) {
   const ct = { id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y, depth: 0, grabX: 0, grabY: 0, moved: 0, speed: 0, lastX: p.x, lastY: p.y, t0: now(), lastT: now() };
   contacts.set(e.pointerId, ct);
   try { cv.setPointerCapture(e.pointerId); } catch (err) {}
-  if (S.faceMode === 'auto') {
-    const others = FACE_KEYS.filter(k => k !== S.curFace);
-    applyFace(others[Math.floor(Math.random() * others.length)]);
-  }
   bump(p.x, p.y);
   const zone = zoneAt(p.x, p.y);
   if (S.mode === 'stretch') Sound.play('stretch', rand(0.94, 1.06), 0.5);
