@@ -765,7 +765,7 @@ const LINES = {
   cheek: ['아 볼 찌그러진다고!', '볼은 자산이야 아껴 써', '볼 안 돌아오면 어쩌려고', '아 좀 살살 만져봐', '오늘 부은 거 아닌데 ㅡㅡ', '이거 모찌 아니야...', '볼살 다 빠지겠다 야'],
   forehead: ['이마에 힘 주지 마', '머리 누르면 키 작아져', '정수리는 왜 누르는데', '앞머리 망가진다고 ㅡㅡ'],
   nose: ['코는 진짜예요', '코 막으면 숨 못 쉬어 ㅋㅋ', '코는 좀 빼줘', '콧대 무너지겠다 야'],
-  mouth: ['이빨은 누르지 마...', '입 눌러도 말 안 나와', '거기 누르면 말 못 해', '이빨 닦았거든?!', '입꼬리 찌그러진다...'],
+  mouth: ['이빨은 건들지 마...', '이빨은 누르지 마...', '입 눌러도 말 안 나와', '거기 누르면 말 못 해', '이빨 닦았거든?!', '입꼬리 찌그러진다...'],
   body: ['말랑이 아니라고...', '야 그만 눌러 ㅋㅋ', '얼굴이야 장난감 아니고', '…재밌냐 이거', '손가락 안 아프냐', '아 간지럽다고 ㅋㅋ', '내가 만만해 보이냐', '진정해 손가락아...'],
   stretch: ['아 늘어난다고!!', '고무줄 아니야 얼굴이야', '야 진짜 늘어나는데?!', '모찌 아니야 놓으라고', '얼굴 넓어지겠다 야'],
   release: ['…이제 만족해?', '원상복구 됐냐?', '이제 좀 살 것 같지', '다시 말랑해졌어 ㅋㅋ'],
@@ -814,19 +814,19 @@ function pos(e) {
   return { x: e.clientX - cvRect.left, y: e.clientY - cvRect.top };
 }
 const BLUSH = (() => {
-  const a = facePt(0.17, 0.63), b2 = facePt(0.62, 0.66);
-  return [[a.x, a.y, -0.22], [b2.x, b2.y, 0.14]];
+  const a = facePt(0.25, 0.67), b2 = facePt(0.75, 0.67);
+  return [[a.x, a.y, -0.14], [b2.x, b2.y, 0.14]];
 })();
 const SWEAT = facePt(0.84, 0.20);
-const L_NOSE = facePt(0.33, 0.64), L_MOUTH = facePt(0.26, 0.72);
-const L_CHEEK1 = facePt(0.17, 0.62), L_CHEEK2 = facePt(0.60, 0.66);
-const L_FOREHEAD = facePt(0.44, 0.26);
+const L_NOSE = facePt(0.50, 0.62), L_MOUTH = facePt(0.50, 0.78);
+const L_CHEEK1 = facePt(0.25, 0.68), L_CHEEK2 = facePt(0.75, 0.68);
+const L_FOREHEAD = facePt(0.50, 0.25);
 function zoneAt(x, y) {
   const nx = ((x - BX) / S_ - PADX) / FILL, ny = ((y - BY) / S_ - PADX) / FILL;
   const d = (p) => Math.hypot(nx - p.x, ny - p.y);
-  if (d(L_NOSE) < 0.11) return 'nose';
-  if (d(L_MOUTH) < 0.11) return 'mouth';
-  if (d(L_CHEEK1) < 0.15 || d(L_CHEEK2) < 0.15) return 'cheek';
+  if (d(L_NOSE) < 0.09) return 'nose';
+  if (d(L_MOUTH) < 0.14) return 'mouth';
+  if (d(L_CHEEK1) < 0.16 || d(L_CHEEK2) < 0.16) return 'cheek';
   if (d(L_FOREHEAD) < 0.22) return 'forehead';
   return 'body';
 }
