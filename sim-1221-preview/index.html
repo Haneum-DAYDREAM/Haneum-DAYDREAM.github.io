@@ -581,8 +581,8 @@ body.in-game #page-home{display:none}
 .sim-end[data-tone="tart"] .end-label{color:#6fa8a2}
 .sim-end[data-tone="tart"] .end-card{background:rgba(250,253,252,.97);box-shadow:0 26px 50px -20px rgba(6,26,26,.72)}
 .sim-end[data-tone="tart"] .end-hearts span.on{color:#7fb8b1}
-.sim-end .close{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top));color:#fff;font-size:12px;
-  background:rgba(0,0,0,.3);border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+.sim-end .close{position:absolute;right:14px;top:calc(16px + env(safe-area-inset-top));z-index:10;color:#fff;font-size:15px;
+  background:rgba(0,0,0,.42);border-radius:50%;width:42px;height:42px;display:grid;place-items:center;cursor:pointer}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
@@ -1550,6 +1550,7 @@ body.in-game #page-home{display:none}
   }
 
   function goHome(scrollTo){
+    const se = document.getElementById('simEnd'); if(se) se.hidden = true;
     document.body.classList.remove('in-game');
     gamePage.classList.remove('on');
     home.classList.add('on');
