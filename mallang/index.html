@@ -538,123 +538,68 @@ function draw() {
     drawParts(c);
     return;
   }
-  const inv = invVals(M);
-
-  /* ---- compose the bun in its own space ---- */
-  const b = bctx;
-  const px = bunCv.width;
-  b.setTransform(1, 0, 0, 1, 0, 0);
-  b.clearRect(0, 0, px, px);
-  b.globalCompositeOperation = 'source-over';
-  b.drawImage(sprite, 0, 0);
-
-  // local dents (masked, seam free)
-  for (const ct of contacts.values()) {
-    const wx = ct.x - inv.e, wy = ct.y - inv.f;
-    const lx = (inv.a * wx + inv.b * wy) / S_ * px, ly = (inv.c * wx + inv.d * wy) / S_ * px;
-    const d = clamp(ct.depth, 0, 1.25);
-    if (d < 0.03) continue;
-    const scale = S.mode === 'stretch' ? 1 + 0.12 * d : 1 - 0.10 * d;
-    const grabPx = Math.hypot(ct.grabX, ct.grabY) / S_ * px;
-    const gAng = Math.atan2(ct.grabY, ct.grabX);
-    const shift = S.mode === 'stretch' ? Math.min(grabPx * 0.9, px * 0.28) : Math.min(grabPx * 0.35, px * 0.12);
-
-    const mr = px * (0.36 + 0.05 * d);
-    const rx0 = Math.max(0, Math.floor(lx - mr - 2)), ry0 = Math.max(0, Math.floor(ly - mr - 2));
-    const rx1 = Math.min(px, Math.ceil(lx + mr + 2)), ry1 = Math.min(px, Math.ceil(ly + mr + 2));
-    const rw = rx1 - rx0, rh = ry1 - ry0;
-    if (rw <= 2 || rh <= 2) continue;
-
-    dctx.setTransform(1, 0, 0, 1, 0, 0);
-    dctx.clearRect(rx0, ry0, rw, rh);
-    dctx.save();
-    dctx.beginPath(); dctx.rect(rx0, ry0, rw, rh); dctx.clip();
-    dctx.translate(lx + Math.cos(gAng) * shift * 0.5, ly + Math.sin(gAng) * shift * 0.5);
-    dctx.rotate(gAng);
-    dctx.scale(scale * (1 + Math.min(grabPx / px, 0.3)), scale * (1 - Math.min(grabPx / px, 0.3) * 0.3));
-    dctx.rotate(-gAng);
-    dctx.translate(-lx, -ly);
-    dctx.drawImage(sprite, 0, 0);
-    dctx.restore();
-    // soft radial mask
-    dctx.globalCompositeOperation = 'destination-in';
-    const mg = dctx.createRadialGradient(lx, ly, mr * 0.15, lx, ly, mr);
-    mg.addColorStop(0, 'rgba(0,0,0,1)');
-    mg.addColorStop(0.35, 'rgba(0,0,0,.85)');
-    mg.addColorStop(0.7, 'rgba(0,0,0,.32)');
-    mg.addColorStop(1, 'rgba(0,0,0,0)');
-    dctx.fillStyle = mg;
-    dctx.beginPath(); dctx.arc(lx, ly, mr, 0, 6.283); dctx.fill();
-    dctx.globalCompositeOperation = 'source-over';
-    b.drawImage(dentCv, rx0, ry0, rw, rh, rx0, ry0, rw, rh);
-  }
+  /* ---- draw directly onto main canvas (0 offscreen copies, 60fps GPU) ---- */
+  c.setTransform(DPR * M.a, DPR * M.b, DPR * M.c, DPR * M.d, DPR * M.e, DPR * M.f);
+  c.drawImage(sprite, 0, 0, S_, S_);
 
   /* ---- blush ---- */
   if (S.blush > 0.01) {
-    b.save();
     for (const [ux, uy, rot] of BLUSH) {
-      const x = (PADX + ux * FILL) * px, y = (PADX + uy * FILL) * px;
-      const r = px * FILL * 0.1;
-      b.save(); b.translate(x, y); b.rotate(rot);
-      const g = b.createRadialGradient(0, 0, 0, 0, 0, r);
+      const x = (PADX + ux * FILL) * S_, y = (PADX + uy * FILL) * S_;
+      const r = S_ * FILL * 0.1;
+      c.save(); c.translate(x, y); c.rotate(rot);
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, r);
       g.addColorStop(0, `rgba(255,105,125,${0.42 * S.blush})`);
       g.addColorStop(0.6, `rgba(255,120,140,${0.18 * S.blush})`);
       g.addColorStop(1, 'rgba(255,140,150,0)');
-      b.fillStyle = g;
-      b.beginPath(); b.ellipse(0, 0, r, r * 0.8, 0, 0, 6.283); b.fill();
-      b.restore();
+      c.fillStyle = g;
+      c.beginPath(); c.ellipse(0, 0, r, r * 0.8, 0, 0, 6.283); c.fill();
+      c.restore();
     }
-    b.restore();
   }
 
   /* ---- dent shading ---- */
-  for (const ct of contacts.values()) {
-    const wx = ct.x - inv.e, wy = ct.y - inv.f;
-    const lx = (inv.a * wx + inv.b * wy) / S_ * px, ly = (inv.c * wx + inv.d * wy) / S_ * px;
-    const d = clamp(ct.depth, 0, 1.3);
-    if (d < 0.04) continue;
-    const r = px * 0.30;
-    b.save();
-    const g = b.createRadialGradient(lx - r * 0.12, ly - r * 0.1, 0, lx, ly, r);
-    g.addColorStop(0, `rgba(120,70,30,${0.30 * d})`);
-    g.addColorStop(0.45, `rgba(140,85,40,${0.12 * d})`);
-    g.addColorStop(1, 'rgba(150,95,45,0)');
-    b.fillStyle = g;
-    b.beginPath(); b.arc(lx, ly, r, 0, 6.283); b.fill();
-    b.restore();
-    // soft sheen just under the dent, like light catching the rim
-    b.save();
-    const r2 = px * 0.34;
-    const g2 = b.createRadialGradient(lx + r2 * 0.12, ly + r2 * 0.30, 0, lx + r2 * 0.12, ly + r2 * 0.30, r2 * 0.95);
-    g2.addColorStop(0, `rgba(255,248,232,${0.16 * d})`);
-    g2.addColorStop(0.6, `rgba(255,244,220,${0.06 * d})`);
-    g2.addColorStop(1, 'rgba(255,255,255,0)');
-    b.fillStyle = g2;
-    b.beginPath(); b.arc(lx + r2 * 0.12, ly + r2 * 0.3, r2 * 0.95, 0, 6.283); b.fill();
-    b.restore();
+  if (contacts.size) {
+    const inv = invVals(M);
+    for (const ct of contacts.values()) {
+      const wx = ct.x - inv.e, wy = ct.y - inv.f;
+      const lx = inv.a * wx + inv.b * wy, ly = inv.c * wx + inv.d * wy;
+      const d = clamp(ct.depth, 0, 1.3);
+      if (d < 0.04) continue;
+      const r = S_ * 0.28;
+      const g = c.createRadialGradient(lx - r * 0.12, ly - r * 0.1, 0, lx, ly, r);
+      g.addColorStop(0, `rgba(120,70,30,${0.32 * d})`);
+      g.addColorStop(0.45, `rgba(140,85,40,${0.13 * d})`);
+      g.addColorStop(1, 'rgba(150,95,45,0)');
+      c.fillStyle = g;
+      c.beginPath(); c.arc(lx, ly, r, 0, 6.283); c.fill();
+      const r2 = S_ * 0.30;
+      const g2 = c.createRadialGradient(lx + r2 * 0.12, ly + r2 * 0.30, 0, lx + r2 * 0.12, ly + r2 * 0.30, r2 * 0.95);
+      g2.addColorStop(0, `rgba(255,248,232,${0.18 * d})`);
+      g2.addColorStop(0.6, `rgba(255,244,220,${0.06 * d})`);
+      g2.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = g2;
+      c.beginPath(); c.arc(lx + r2 * 0.12, ly + r2 * 0.3, r2 * 0.95, 0, 6.283); c.fill();
+    }
   }
 
   /* ---- sweat + dizzy stars ---- */
   if (S.sweat > 0.02) {
     const a = S.sweat * (0.8 + 0.2 * Math.sin(now() / 250));
-    pxDrop(b, (PADX + SWEAT.x * FILL) * px, (PADX + SWEAT.y * FILL) * px, px * 0.026, a);
+    pxDrop(c, (PADX + SWEAT.x * FILL) * S_, (PADX + SWEAT.y * FILL) * S_, S_ * 0.026, a);
   }
   if (S.stars > 0.02) {
     const t = now() / 1000;
-    b.save();
-    b.globalAlpha = clamp(S.stars, 0, 1);
+    c.save();
+    c.globalAlpha = clamp(S.stars, 0, 1);
     for (let i = 0; i < 3; i++) {
       const a = t * 2.2 + i * 2.09;
-      pixStar(b, px * 0.5 + Math.cos(a) * px * 0.13, (PADX + 0.1 * FILL) * px + Math.sin(a) * px * 0.03, px * 0.016, '#FFD166');
+      pixStar(c, S_ * 0.5 + Math.cos(a) * S_ * 0.13, (PADX + 0.1 * FILL) * S_ + Math.sin(a) * S_ * 0.03, S_ * 0.016, '#FFD166');
     }
-    b.restore();
+    c.restore();
   }
 
-  /* ---- draw the bun with the jelly transform ---- */
-  c.setTransform(DPR * M.a, DPR * M.b, DPR * M.c, DPR * M.d, DPR * M.e, DPR * M.f);
-  c.drawImage(bunCv, 0, 0, S_, S_);
   c.setTransform(DPR, 0, 0, DPR, 0, 0);
-
   drawParts(c);
 }
 
@@ -807,28 +752,15 @@ function say(text, hold = 2300) {
   const el = $('#bubble');
   if (!text) return;
   el.textContent = text;
+  const len = text.length;
+  el.style.fontSize = (len > 20 ? 11 : len > 16 ? 12.5 : len > 13 ? 13.5 : 15) + 'px';
   el.classList.add('on');
-  el.classList.remove('pop');
-  fitBubble();
-  void el.offsetWidth;
-  el.classList.add('pop');
   bubbleHold = hold;
   lastBubbleAt = now();
 }
 function sayKey(k, hold) { say(fromBag(k, LINES[k]), hold); }
 
-function fitBubble() {
-  const el = $('#bubble');
-  // one line, always: step the pixel font down until it fits
-  let fs = 15;
-  el.style.fontSize = fs + 'px';
-  const max = stage.getBoundingClientRect().width - 14;
-  let guard = 0;
-  while (el.scrollWidth > max && fs > 10.5 && guard++ < 12) {
-    fs -= 0.5;
-    el.style.fontSize = fs + 'px';
-  }
-}
+function fitBubble() {}
 function placeBubble() {
   const el = $('#bubble');
   const h = el.offsetHeight || 34;
