@@ -1664,7 +1664,8 @@ body.in-game #page-home{display:none}
     bungeoTruck:'assets/cut_bungeo_truck.jpg',
     bungeoGive:'assets/cut_bungeo_give.jpg',
     duskSmile:'assets/cut_dusk_smile.jpg',
-    duskCool:'assets/cut_dusk_cool.jpg'
+    duskCool:'assets/cut_dusk_cool.jpg',
+    duskSky:'assets/cut_dusk_sky.jpg'
   };
   const END_BG = {
     day1:'assets/end_day1.jpg?v=6',     /* 손 내미는 벚꽃 복도 한음 선배 */
@@ -1947,7 +1948,7 @@ body.in-game #page-home{display:none}
     '4-w3':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'칼같이 선을 긋고 마지막에 살짝 문을 열어 두는 사람\n그런 사람이었다', next:'4-6'},
     '4-x1':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'지겹다니\n일 년에 딱 한 달 듣는 건데', next:'4-x2'},
     '4-x2':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'매년 같은 노래라도 누구랑 듣느냐에 따라 느낌이 다른 거지', lowText:'그렇구나… 그럼 그냥 끄자', highText:'지겹긴 해도 너랑 같이 들으면 얘기가 다르지\n내년 겨울에도 같이 듣자', next:'4-6'},
-    '4-6':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'한 곡이 끝날 때까지 우리는 아무 말도 하지 않았다\n가로수 나뭇잎이 바람에 한 번 크게 흔들렸다', next:'4-7', branch:[{min:16, go:'4-7H'}, {min:8, go:'4-7'}, {min:-99, go:'4-7L'}]},
+    '4-6':{bg:'duskSky', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'한 곡이 끝날 때까지 우리는 아무 말도 하지 않았다\n가로수 나뭇잎이 바람에 한 번 크게 흔들렸다', next:'4-7', branch:[{min:16, go:'4-7H'}, {min:8, go:'4-7'}, {min:-99, go:'4-7L'}]},
     '4-7H':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'내일 12월 21일이지? 나 계속 너 기다리고 있을게, 꼭 와', next:'5-1'},
     '4-7':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'내일 12월 21일이지\n늦지 마, 진짜로', next:'5-1'},
     '4-7L':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'한음 선배', text:'내일 12월 21일이네\n시간 나면 잠깐 얼굴이나 봐', next:'5-1'},
