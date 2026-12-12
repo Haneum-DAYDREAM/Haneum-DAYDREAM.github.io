@@ -1881,7 +1881,7 @@ body.in-game #page-home{display:none}
     '3-3':{bg:'classroom', chap:'SCENE 03', place:'교실', who:'', text:'어떻게 할까', choice:[
       {t:'무슨 볼일이에요? 저도 같이 갈게요', d:2, go:'3-L1'},
       {t:'잠깐만요, 저 짐 챙겨서 같이 내려가요', d:1, go:'3-S1'},
-      {t:'바빠서 먼저 갈게요', d:-2, go:'3-Q1'}
+      {t:'바빠서 먼저 갈게요', d:-5, go:'3-Q1'}
     ]},
 
     /* --- 3L · 사물함 · 몰래 넣어 둔 초코우유 --- */
@@ -1903,7 +1903,8 @@ body.in-game #page-home{display:none}
     /* --- 3Q · 먼저 가는 길 --- */
     '3-Q1':{bg:'hall', chap:'SCENE 03', place:'복도', who:'', text:'먼저 나가려는데 뒤에서 책상이 크게 끌리는 소리가 났다\n돌아보니 선배가 나를 보고 있었다\n표정이 조금 굳어 있었다', next:'3-Q2'},
     '3-Q2':{bg:'hall', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'그렇게 급해?', next:'3-Q3'},
-    '3-Q3':{bg:'hall', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'알겠어, 가\n대신 내일 늦지 마\n꼭이야', next:'4-1', branch:[{min:14, go:'4-H1'}, {min:7, go:'4-1'}, {min:-99, go:'4-L1'}]},
+    '3-Q3':{bg:'hall', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'알겠어, 가\n대신 내일 늦지 마\n꼭이야', next:'3-Q4'},
+    '3-Q4':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'혼자 먼저 교문을 나서는데 뒤에서 급한 발소리가 들려왔다\n돌아보니 나를 따라 뛰어온 선배가 서 있었다', next:'4-1', branch:[{min:14, go:'4-H1'}, {min:7, go:'4-1'}, {min:-99, go:'4-L1'}]},
 
     '3-END':{bg:'dusk', chap:'SCENE 03', place:'해 질 무렵', who:'', text:'해가 지기 전, 둘이 함께 교문 쪽으로 걸어 나왔다\n노을 아래 나란히 걷다 선배가 한쪽에 멈춰 섰다', next:'3-BP0'},
     '3-BP0':{bg:'bungeoTruck', chap:'SCENE 03', place:'교문 앞 붕어빵 트럭', who:'', text:'교문 앞 트럭에서 방금 구워 낸 듯 따뜻한 김이 모락모락 올라왔다', next:'3-BP1'},
