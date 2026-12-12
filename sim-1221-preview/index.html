@@ -1413,6 +1413,8 @@ body.in-game #page-home{display:none}
           <button data-tool="home">Home</button>
           <button data-tool="save">Save</button>
           <button data-tool="load">Load</button>
+          <button data-tool="prev" class="admin-only right" hidden>◀ 뒤로</button>
+          <button data-tool="next" class="admin-only" hidden>앞으로 ▶</button>
         </div>
       </div>
     </div>
@@ -2494,13 +2496,14 @@ body.in-game #page-home{display:none}
 
   (function initAdminNav(){
     const KEY_ADM = 'hbday_sim_admin_v1';
+    try{ localStorage.removeItem(KEY_ADM); }catch(e){}
     function syncAdmin(){
       let on = false;
       try{
         const q = new URLSearchParams(location.search);
-        if(q.get('admin') === '1'){ localStorage.setItem(KEY_ADM, '1'); on = true; }
-        else if(q.get('admin') === '0'){ localStorage.removeItem(KEY_ADM); on = false; }
-        else { on = localStorage.getItem(KEY_ADM) === '1'; }
+        if(q.get('admin') === '1'){ sessionStorage.setItem(KEY_ADM, '1'); on = true; }
+        else if(q.get('admin') === '0'){ sessionStorage.removeItem(KEY_ADM); on = false; }
+        else { on = sessionStorage.getItem(KEY_ADM) === '1'; }
       }catch(e){}
       document.querySelectorAll('.admin-only').forEach(el => { el.hidden = !on; });
       return on;
@@ -2517,7 +2520,7 @@ body.in-game #page-home{display:none}
         if(taps >= 5){
           taps = 0;
           const next = !syncAdmin();
-          try{ if(next) localStorage.setItem(KEY_ADM, '1'); else localStorage.removeItem(KEY_ADM); }catch(err){}
+          try{ if(next) sessionStorage.setItem(KEY_ADM, '1'); else sessionStorage.removeItem(KEY_ADM); }catch(err){}
           syncAdmin();
           toast(next ? '관리자 이동 버튼 ON' : '관리자 이동 버튼 OFF');
         }
