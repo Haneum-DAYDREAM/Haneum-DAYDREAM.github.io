@@ -1414,6 +1414,8 @@ body.in-game #page-home{display:none}
           <button data-tool="home">Home</button>
           <button data-tool="save">Save</button>
           <button data-tool="load">Load</button>
+          <button data-tool="prev" class="admin-only right" hidden>◀ 뒤로</button>
+          <button data-tool="next" class="admin-only" hidden>앞으로 ▶</button>
         </div>
       </div>
     </div>
@@ -2231,9 +2233,10 @@ body.in-game #page-home{display:none}
     elTitle.hidden = true;
     elStage.hidden = false;
     elEnd.hidden = true;
+    navHist = [];
     state = {node:'0-1', love:0};
     renderLove();
-    go(state.node);
+    go(state.node, false, true);
   }
 
   function resume(){
@@ -2286,10 +2289,15 @@ body.in-game #page-home{display:none}
   }
   window.addEventListener('resize', positionItem);
 
-  function go(id, instant){
+  let navHist = [];
+  function go(id, instant, skipHist){
     if(id === 'END'){ ending(); return; }
     const node = NODES[id];
     if(!node){ return; }
+    if(!skipHist && state.node && state.node !== id){
+      navHist.push({node: state.node, love: state.love});
+      if(navHist.length > 200) navHist.shift();
+    }
     /* 에필로그는 하트 구간에 따라 선배의 일기 문장이 달라짐 */
     if(id === 'EPI'){ node.text = EPI_TEXT[TIER(state.love)]; }
     curNode = node;
@@ -2431,8 +2439,74 @@ body.in-game #page-home{display:none}
         go(state.node, true);
         toast('불러왔어요');
       }
+      if(t === 'prev'){
+        clearInterval(typeTimer); typing = false;
+        if(navHist.length){
+          const prev = navHist.pop();
+          state = {node: prev.node, love: prev.love};
+          renderLove();
+          go(state.node, true, true);
+        } else {
+          const keys = Object.keys(NODES);
+          const idx = keys.indexOf(state.node);
+          if(idx > 0){ go(keys[idx - 1], true, true); }
+          else { toast('첫 장면이에요'); }
+        }
+      }
+      if(t === 'next'){
+        clearInterval(typeTimer); typing = false;
+        if(curNode){
+          if(curNode.branch){
+            const hit = curNode.branch.find(br => state.love >= br.min);
+            go(hit ? hit.go : curNode.next, true);
+          } else if(curNode.next){
+            go(curNode.next, true);
+          } else if(curNode.choice && curNode.choice.length){
+            const c = curNode.choice[0];
+            if(c.d){ state.love = Math.max(LOVE_MIN, Math.min(LOVE_MAX, state.love + (c.d|0))); renderLove(); }
+            go(c.go, true);
+          } else {
+            const keys = Object.keys(NODES);
+            const idx = keys.indexOf(state.node);
+            if(idx >= 0 && idx + 1 < keys.length){ go(keys[idx + 1], true); }
+          }
+        }
+      }
     });
   });
+
+  (function initAdminNav(){
+    const KEY_ADM = 'hbday_sim_admin_v1';
+    function syncAdmin(){
+      let on = false;
+      try{
+        const q = new URLSearchParams(location.search);
+        if(q.get('admin') === '1'){ localStorage.setItem(KEY_ADM, '1'); on = true; }
+        else if(q.get('admin') === '0'){ localStorage.removeItem(KEY_ADM); on = false; }
+        else { on = localStorage.getItem(KEY_ADM) === '1'; }
+      }catch(e){}
+      document.querySelectorAll('.admin-only').forEach(el => { el.hidden = !on; });
+      return on;
+    }
+    syncAdmin();
+    const loveBadge = elStage.querySelector('.love');
+    if(loveBadge){
+      let taps = 0, tapTimer = null;
+      loveBadge.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        taps++;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(()=>{ taps = 0; }, 1200);
+        if(taps >= 5){
+          taps = 0;
+          const next = !syncAdmin();
+          try{ if(next) localStorage.setItem(KEY_ADM, '1'); else localStorage.removeItem(KEY_ADM); }catch(err){}
+          syncAdmin();
+          toast(next ? '관리자 이동 버튼 ON' : '관리자 이동 버튼 OFF');
+        }
+      });
+    }
+  })();
 
   document.addEventListener('keydown', (e)=>{
     if(e.key === 'Enter' || e.key === ' '){
