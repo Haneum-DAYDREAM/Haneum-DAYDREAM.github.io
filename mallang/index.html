@@ -207,13 +207,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   .colR{width:300px;flex:0 0 auto;display:flex;flex-direction:column;gap:10px;justify-content:center}
   .modes{flex-direction:column}
   .mode{justify-content:flex-start;padding:10px 12px;font-size:13px}
+  .recs{display:none}
   .side{background:var(--panel);border:3px solid var(--line);box-shadow:var(--hard-sm);padding:12px 13px}
   .side h3{margin:0 0 6px;font-family:GalmuriB,Galmuri,monospace;font-size:12px}
   .side ul{margin:0;padding-left:14px;font-size:10.5px;line-height:1.9;color:var(--ink2)}
   .side li::marker{color:var(--accent)}
   .titles h1{font-size:23px}
 }
-@media (max-width:819px){ .colR{display:none} }
+@media (max-width:819px){ .colR{display:contents} .side{display:none} }
 </style>
 </head>
 <body>
@@ -268,20 +269,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 
     <div class="hint" id="hint">손가락으로 꾹— 눌러보세요. 끌면 늘어나요</div>
 
-    <div class="modes" id="modes">
-      <button class="mode on" data-mode="squish">
-        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="3" fill="currentColor"/><rect x="2" y="3" width="4" height="4" fill="currentColor"/><rect x="1" y="4" width="1" height="3" fill="currentColor"/><rect x="6" y="4" width="1" height="3" fill="currentColor"/></svg>
-        꾹꾹이
-      </button>
-      <button class="mode" data-mode="stretch">
-        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="0" y="3" width="3" height="2" fill="currentColor"/><rect x="5" y="3" width="3" height="2" fill="currentColor"/><rect x="3" y="2" width="1" height="4" fill="currentColor"/><rect x="4" y="2" width="1" height="4" fill="currentColor"/></svg>
-        볼 늘리기
-      </button>
-      <button class="mode" data-mode="rush">
-        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="4" y="0" width="3" height="1" fill="currentColor"/><rect x="3" y="1" width="2" height="1" fill="currentColor"/><rect x="2" y="2" width="2" height="1" fill="currentColor"/><rect x="1" y="3" width="5" height="1" fill="currentColor"/><rect x="2" y="4" width="2" height="1" fill="currentColor"/><rect x="1" y="5" width="2" height="1" fill="currentColor"/><rect x="1" y="6" width="1" height="2" fill="currentColor"/></svg>
-        연타 챌린지
-      </button>
-    </div>
   </div>
 
   <div class="colR">
@@ -301,6 +288,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
         <li>볼 최대 <b data-rec="stretch">-</b></li>
         <li>누적 꾹꾹 <b data-rec="total">0</b>회</li>
       </ul>
+    </div>
+
+    <div class="modes" id="modes">
+      <button class="mode on" data-mode="squish">
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="3" fill="currentColor"/><rect x="2" y="3" width="4" height="4" fill="currentColor"/><rect x="1" y="4" width="1" height="3" fill="currentColor"/><rect x="6" y="4" width="1" height="3" fill="currentColor"/></svg>
+        꾹꾹이
+      </button>
+      <button class="mode" data-mode="stretch">
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="0" y="3" width="3" height="2" fill="currentColor"/><rect x="5" y="3" width="3" height="2" fill="currentColor"/><rect x="3" y="2" width="1" height="4" fill="currentColor"/><rect x="4" y="2" width="1" height="4" fill="currentColor"/></svg>
+        볼 늘리기
+      </button>
+      <button class="mode" data-mode="rush">
+        <svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="4" y="0" width="3" height="1" fill="currentColor"/><rect x="3" y="1" width="2" height="1" fill="currentColor"/><rect x="2" y="2" width="2" height="1" fill="currentColor"/><rect x="1" y="3" width="5" height="1" fill="currentColor"/><rect x="2" y="4" width="2" height="1" fill="currentColor"/><rect x="1" y="5" width="2" height="1" fill="currentColor"/><rect x="1" y="6" width="1" height="2" fill="currentColor"/></svg>
+        연타 챌린지
+      </button>
     </div>
   </div>
 </div>
@@ -373,7 +375,7 @@ function layout() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   cv.style.width = W + 'px'; cv.style.height = H + 'px';
-  S_ = Math.min(W * 1.04, H * 0.92);
+  S_ = Math.min(W * 1.05, H * 0.94);
   BX = (W - S_) / 2; BY = (H - S_) / 2 + H * 0.02;
   buildSprite();
   drawStaticCache();
