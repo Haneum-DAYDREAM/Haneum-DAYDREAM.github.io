@@ -114,6 +114,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   transition:width .16s steps(6)}
 .fill.hot{background-color:#F4525F}
 
+/* ---------------- face switcher ---------------- */
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.face{
+  border:2.5px solid var(--line);background:var(--panel);box-shadow:var(--hard-sm);
+  padding:4px 0 5px;font-family:GalmuriB,Galmuri,monospace;font-size:11px;color:var(--soft);
+  cursor:pointer;line-height:1;transition:transform .08s,background .12s;
+}
+.face:active{transform:translate(1px,1px);box-shadow:none}
+.face.on{background:var(--accent);color:#fff;border-color:var(--line)}
+
 /* ---------------- stage ---------------- */
 .stage{position:relative;flex:1;min-height:0}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -258,6 +268,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
       </div>
     </div>
 
+    <div class="faces" id="faces">
+      <button class="face on" data-face="base">기본</button>
+      <button class="face" data-face="smile">활짝</button>
+      <button class="face" data-face="shock">깜짝</button>
+      <button class="face" data-face="auto">랜덤</button>
+    </div>
+
     <div class="stage" id="stage">
       <div class="tray" id="tray"></div>
       <canvas id="cv"></canvas>
@@ -330,6 +347,8 @@ const store = {
 /* ============================================================ state */
 const S = {
   mode: 'squish',
+  faceMode: 'base',
+  curFace: 'base',
   sound: store.get('mallang.sound', '1') === '1',
   count: 0,
   total: +(store.get('mallang.total', '0') || 0),
@@ -349,17 +368,60 @@ const stage = $('#stage');
 const trayEl = $('#tray');
 const bunCv = document.createElement('canvas'), bctx = bunCv.getContext('2d');
 const dentCv = document.createElement('canvas'), dctx = dentCv.getContext('2d');
-const photo = new Image();
+const FACE_SRCS = {
+  base: 'assets/mallang.png',
+  smile: 'assets/mallang_smile.png',
+  shock: 'assets/mallang_shock.png',
+};
+const FACE_KEYS = ['base', 'smile', 'shock'];
+const FACE_IMGS = {};
+let photo = null;
 const FILL = 0.86;                       // the bun fills this share of the sprite square
 const PADX = (1 - FILL) / 2;              // transparent margin around the bun in the sprite
-const FACE_ANG = -24 * Math.PI / 180;    // baked in so the face looks straight ahead
+const FACE_ANG = 0;                       // all 3 sprites are already straight front-facing
 const CA = Math.cos(FACE_ANG), SA = Math.sin(FACE_ANG);
 let imgReady = false, spriteReady = false;
 const sprite = document.createElement('canvas');
 let W = 0, H = 0, DPR = 1, S_ = 320, BX = 0, BY = 0;
 
-photo.onload = () => { imgReady = true; buildSprite(true); };
-photo.src = 'assets/mallang.png';
+for (const k of FACE_KEYS) {
+  const im = new Image();
+  im.onload = () => {
+    if (k === S.curFace) {
+      photo = im;
+      imgReady = true;
+      buildSprite(true);
+    }
+  };
+  im.src = FACE_SRCS[k];
+  FACE_IMGS[k] = im;
+}
+photo = FACE_IMGS.base;
+
+function applyFace(k) {
+  if (!FACE_IMGS[k]) return;
+  S.curFace = k;
+  photo = FACE_IMGS[k];
+  if (photo.complete && photo.naturalWidth) {
+    imgReady = true;
+    buildSprite(true);
+  }
+}
+
+$$('#faces .face').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('#faces .face').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    const f = btn.dataset.face;
+    S.faceMode = f;
+    if (f === 'auto') {
+      const next = FACE_KEYS[(FACE_KEYS.indexOf(S.curFace) + 1) % FACE_KEYS.length];
+      applyFace(next);
+    } else {
+      applyFace(f);
+    }
+  });
+});
 
 /** rotate a point of the bun around its centre by the same angle as the face */
 function facePt(x, y) {
@@ -834,6 +896,10 @@ function onDown(e) {
   const ct = { id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y, depth: 0, grabX: 0, grabY: 0, moved: 0, speed: 0, lastX: p.x, lastY: p.y, t0: now(), lastT: now() };
   contacts.set(e.pointerId, ct);
   try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  if (S.faceMode === 'auto') {
+    const others = FACE_KEYS.filter(k => k !== S.curFace);
+    applyFace(others[Math.floor(Math.random() * others.length)]);
+  }
   bump(p.x, p.y);
   const zone = zoneAt(p.x, p.y);
   if (S.mode === 'stretch') Sound.play('stretch', rand(0.94, 1.06), 0.5);
