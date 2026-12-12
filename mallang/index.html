@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#FFEFD8">
 <meta name="color-scheme" content="light dark">
-<title>하늘미 말랑이 꾹꾹이</title>
+<title>장한음 말랑이 꾹꾹이</title>
 <style>
 @font-face{font-family:'Galmuri';src:url('fonts/Galmuri11.woff') format('woff');font-display:swap}
 @font-face{font-family:'GalmuriB';src:url('fonts/Galmuri11B.woff') format('woff');font-display:swap}
@@ -117,6 +117,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 /* ---------------- stage ---------------- */
 .stage{position:relative;flex:1;min-height:0}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.tray{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;
+  background:
+    radial-gradient(46% 15% at 50% 62%, rgba(120,70,30,.30), rgba(120,70,30,.10) 55%, rgba(120,70,30,0) 72%),
+    radial-gradient(50% 18% at 50% 62%, rgba(255,214,160,.85), rgba(246,196,138,.55) 62%, rgba(228,170,110,0) 78%);
+}
 
 .bubble{
   position:absolute;left:50%;top:4px;transform:translate(-50%,0) scale(.9);
@@ -237,8 +242,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
         </svg>
       </div>
       <div class="titles">
-        <h1>하늘미 <em>말랑이</em></h1>
-        <p>SQUISHY ASMR · 꾹꾹이</p>
+        <h1>장한음 <em>말랑이</em></h1>
+        <p>JANG HANEUM · SQUISHY ASMR</p>
       </div>
       <button class="sq" id="soundBtn" aria-label="소리 켜기/끄기">
         <svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" id="soundIcon"></svg>
@@ -254,6 +259,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     </div>
 
     <div class="stage" id="stage">
+      <div class="tray" id="tray"></div>
       <canvas id="cv"></canvas>
       <div class="bubble" id="bubble" aria-live="polite"></div>
       <div class="timer" id="timer"><span>⏱</span><b id="timerVal">15</b><span>초</span></div>
@@ -338,80 +344,69 @@ const S = {
 };
 
 /* ============================================================ canvas */
-const cv = $('#cv'), ctx = cv.getContext('2d');
+const cv = $('#cv'), ctx = cv.getContext('2d', { alpha: true, desynchronized: true });
 const stage = $('#stage');
+const trayEl = $('#tray');
 const bunCv = document.createElement('canvas'), bctx = bunCv.getContext('2d');
 const dentCv = document.createElement('canvas'), dctx = dentCv.getContext('2d');
-const maskCv = document.createElement('canvas'), mctx = maskCv.getContext('2d');
 const photo = new Image();
 const FILL = 0.86;                       // the bun fills this share of the sprite square
+const PADX = (1 - FILL) / 2;              // transparent margin around the bun in the sprite
+const FACE_ANG = -24 * Math.PI / 180;    // baked in so the face looks straight ahead
+const CA = Math.cos(FACE_ANG), SA = Math.sin(FACE_ANG);
 let imgReady = false, spriteReady = false;
-let sprite = document.createElement('canvas');
+const sprite = document.createElement('canvas');
 let W = 0, H = 0, DPR = 1, S_ = 320, BX = 0, BY = 0;
 
-photo.onload = () => { imgReady = true; buildSprite(); };
+photo.onload = () => { imgReady = true; buildSprite(true); };
 photo.src = 'assets/mallang.png';
 
-let staticCv = document.createElement('canvas');
+/** rotate a point of the bun around its centre by the same angle as the face */
+function facePt(x, y) {
+  const dx = x - 0.5, dy = y - 0.5;
+  return { x: 0.5 + dx * CA - dy * SA, y: 0.5 + dx * SA + dy * CA };
+}
 
-function buildSprite() {
+function buildSprite(force) {
   if (!imgReady || !S_) return;
   const size = Math.max(2, Math.round(S_ * DPR));
+  if (!force && sprite.width === size && spriteReady) return;
   sprite.width = size; sprite.height = size;
   const c = sprite.getContext('2d');
   c.imageSmoothingQuality = 'high';
   c.clearRect(0, 0, size, size);
+  c.save();
+  c.translate(size / 2, size / 2);
+  c.rotate(FACE_ANG);
+  c.translate(-size / 2, -size / 2);
   c.drawImage(photo, 0, 0, size, size);
-  bunCv.width = bunCv.height = size;
-  dentCv.width = dentCv.height = size;
-  maskCv.width = maskCv.height = size;
+  c.restore();
+  if (bunCv.width !== size) {
+    bunCv.width = bunCv.height = size;
+    dentCv.width = dentCv.height = size;
+  }
   spriteReady = true;
-  drawStaticCache();
 }
 
+let lastW = 0, lastH = 0;
 function layout() {
   const r = stage.getBoundingClientRect();
-  W = Math.max(1, r.width); H = Math.max(1, r.height);
+  W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+  if (W === lastW && H === lastH && spriteReady) { resizeSpriteIfNeeded(); return; }
+  lastW = W; lastH = H;
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   cv.style.width = W + 'px'; cv.style.height = H + 'px';
   S_ = Math.min(W * 1.05, H * 0.94);
   BX = (W - S_) / 2; BY = (H - S_) / 2 + H * 0.02;
-  buildSprite();
-  drawStaticCache();
+  // the tray is plain CSS, sized here once per layout
+  trayEl.style.width = (S_ * FILL * 1.24) + 'px';
+  trayEl.style.height = (S_ * FILL * 0.9) + 'px';
+  trayEl.style.marginTop = (BY + S_ / 2 - H / 2 + S_ * FILL * 0.3) + 'px';
+  buildSprite(true);
   placeBubble();
 }
-
-/* plate + contact shadow (static, re-rendered on layout) */
-function drawStaticCache() {
-  if (!S_) return;
-  const size = Math.max(2, Math.round(S_ * 1.5 * DPR));
-  staticCv.width = size; staticCv.height = size;
-  const c = staticCv.getContext('2d');
-  c.setTransform(DPR, 0, 0, DPR, 0, 0);
-  const cx = size / DPR / 2, cy = size / DPR / 2;
-  const R = S_ * FILL * 0.5;
-  // tray plate
-  c.save();
-  c.translate(cx, cy + R * 0.34); c.scale(1, 0.32);
-  const g = c.createRadialGradient(0, 0, R * 0.1, 0, 0, R * 1.05);
-  g.addColorStop(0, 'rgba(255,214,160,.9)');
-  g.addColorStop(0.66, 'rgba(246,196,138,.62)');
-  g.addColorStop(1, 'rgba(228,170,110,0)');
-  c.fillStyle = g;
-  c.beginPath(); c.arc(0, 0, R * 1.05, 0, 6.283); c.fill();
-  c.restore();
-  // contact shadow
-  c.save();
-  c.translate(cx, cy + R * 0.86); c.scale(1, 0.17);
-  const sh = c.createRadialGradient(0, 0, R * 0.05, 0, 0, R * 0.9);
-  sh.addColorStop(0, 'rgba(120,70,30,.38)');
-  sh.addColorStop(0.5, 'rgba(120,70,30,.16)');
-  sh.addColorStop(1, 'rgba(120,70,30,0)');
-  c.fillStyle = sh;
-  c.beginPath(); c.arc(0, 0, R * 0.9, 0, 6.283); c.fill();
-  c.restore();
-}
+function resizeSpriteIfNeeded() { buildSprite(false); }
 
 /* ============================================================ jelly body */
 const body = {
@@ -465,17 +460,30 @@ function stepBody(dt) {
   body.sa = lerp(body.sa, tsa, 0.25);
 }
 
-function bodyMatrix() {
+const MV = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+function bodyVals() {
   const cx = BX + S_ / 2 + body.tx, cy = BY + S_ / 2 + body.ty;
-  const m = new DOMMatrix();
-  m.translateSelf(cx, cy);
-  m.rotateSelf(body.rot * 57.2958);
-  m.rotateSelf(body.sa * 57.2958);
-  m.scaleSelf(1 + body.st, 1 - body.st * 0.35);
-  m.rotateSelf(-body.sa * 57.2958);
-  m.scaleSelf(body.sx, body.sy);
-  m.translateSelf(-S_ / 2, -S_ / 2);
-  return m;
+  const ang = (body.rot + body.sa);
+  const ca = Math.cos(ang), sa = Math.sin(ang);
+  const c2 = Math.cos(-body.sa), s2 = Math.sin(-body.sa);
+  const kx = 1 + body.st, ky = 1 - body.st * 0.35;
+  // R(ang) * S(kx,ky) * R(-sa) * S(sx,sy)
+  const a1 = ca * kx, b1 = -sa * ky, c1 = sa * kx, d1 = ca * ky;
+  const a = a1 * c2 + b1 * s2, b = -a1 * s2 + b1 * c2;
+  const c = c1 * c2 + d1 * s2, d = -c1 * s2 + d1 * c2;
+  const A = a * body.sx, B = b * body.sy, C = c * body.sx, D = d * body.sy;
+  MV.a = A; MV.b = B; MV.c = C; MV.d = D;
+  MV.e = cx - A * (S_ / 2) - B * (S_ / 2);
+  MV.f = cy - C * (S_ / 2) - D * (S_ / 2);
+  return MV;
+}
+const IV = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+function invVals(M) {
+  const det = M.a * M.d - M.b * M.c || 1e-6;
+  IV.a = M.d / det; IV.b = -M.b / det; IV.c = -M.c / det; IV.d = M.a / det;
+  IV.e = (M.c * M.f - M.d * M.e) / det;
+  IV.f = (M.b * M.e - M.a * M.f) / det;
+  return IV;
 }
 
 /* ============================================================ draw */
@@ -486,12 +494,19 @@ function draw() {
   if (!S_) return;
   c.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-  const sc = staticCv.width / DPR;
-  c.drawImage(staticCv, BX + S_ / 2 - sc / 2, BY + S_ / 2 - sc / 2, sc, sc);
-
   if (!spriteReady) return;
-  const M = bodyMatrix();
-  const Minv = M.inverse();
+  const M = bodyVals();
+  const still = contacts.size === 0 && S.blush < 0.01 && S.sweat < 0.02 && S.stars < 0.02 &&
+                Math.abs(M.a - 1) < 1e-3 && Math.abs(M.d - 1) < 1e-3 &&
+                Math.abs(M.b) < 1e-4 && Math.abs(M.c) < 1e-4 &&
+                Math.abs(M.e - BX) < 0.05 && Math.abs(M.f - BY) < 0.05;
+  // nothing is deforming or blushing: one plain blit, no offscreen work
+  if (still) {
+    c.drawImage(sprite, BX, BY, S_, S_);
+    drawParts(c);
+    return;
+  }
+  const inv = invVals(M);
 
   /* ---- compose the bun in its own space ---- */
   const b = bctx;
@@ -503,8 +518,8 @@ function draw() {
 
   // local dents (masked, seam free)
   for (const ct of contacts.values()) {
-    const p = Minv.transformPoint(new DOMPoint(ct.x, ct.y));
-    const lx = p.x / S_ * px, ly = p.y / S_ * px;
+    const wx = ct.x - inv.e, wy = ct.y - inv.f;
+    const lx = (inv.a * wx + inv.b * wy) / S_ * px, ly = (inv.c * wx + inv.d * wy) / S_ * px;
     const d = clamp(ct.depth, 0, 1.25);
     if (d < 0.03) continue;
     const scale = S.mode === 'stretch' ? 1 + 0.12 * d : 1 - 0.10 * d;
@@ -540,8 +555,7 @@ function draw() {
   if (S.blush > 0.01) {
     b.save();
     b.globalCompositeOperation = 'multiply';
-    const spots = [[0.175, 0.625, -0.22], [0.62, 0.67, 0.14]];
-    for (const [ux, uy, rot] of spots) {
+    for (const [ux, uy, rot] of BLUSH) {
       const x = (PADX + ux * FILL) * px, y = (PADX + uy * FILL) * px;
       const r = px * FILL * 0.1;
       b.save(); b.translate(x, y); b.rotate(rot);
@@ -558,8 +572,8 @@ function draw() {
 
   /* ---- dent shading ---- */
   for (const ct of contacts.values()) {
-    const p = Minv.transformPoint(new DOMPoint(ct.x, ct.y));
-    const lx = p.x / S_ * px, ly = p.y / S_ * px;
+    const wx = ct.x - inv.e, wy = ct.y - inv.f;
+    const lx = (inv.a * wx + inv.b * wy) / S_ * px, ly = (inv.c * wx + inv.d * wy) / S_ * px;
     const d = clamp(ct.depth, 0, 1.3);
     if (d < 0.04) continue;
     const r = px * 0.30;
@@ -589,7 +603,7 @@ function draw() {
   /* ---- sweat + dizzy stars ---- */
   if (S.sweat > 0.02) {
     const a = S.sweat * (0.8 + 0.2 * Math.sin(now() / 250));
-    pxDrop(b, (PADX + 0.80 * FILL) * px, (PADX + 0.20 * FILL) * px, px * 0.026, a);
+    pxDrop(b, (PADX + SWEAT.x * FILL) * px, (PADX + SWEAT.y * FILL) * px, px * 0.026, a);
   }
   if (S.stars > 0.02) {
     const t = now() / 1000;
@@ -603,15 +617,12 @@ function draw() {
   }
 
   /* ---- draw the bun with the jelly transform ---- */
-  c.save();
-  c.transform(M.a, M.b, M.c, M.d, M.e, M.f);
+  c.setTransform(DPR * M.a, DPR * M.b, DPR * M.c, DPR * M.d, DPR * M.e, DPR * M.f);
   c.drawImage(bunCv, 0, 0, S_, S_);
-  c.restore();
+  c.setTransform(DPR, 0, 0, DPR, 0, 0);
 
   drawParts(c);
 }
-
-const PADX = (1 - FILL) / 2;
 
 function pxDrop(c, x, y, s, a) {
   c.save();
@@ -640,6 +651,7 @@ function spawnHeart(x, y, n = 1) {
   for (let i = 0; i < n; i++) parts.push({ t: 'h', x, y, vx: rand(-34, 34), vy: rand(-110, -55), life: 0, max: rand(700, 1100), s: rand(7, 12) });
 }
 function spawnSpark(x, y, n = 1) {
+  if (parts.length > 56) return;
   for (let i = 0; i < n; i++) parts.push({ t: 's', x, y, vx: rand(-80, 80), vy: rand(-120, -20), life: 0, max: rand(400, 700), s: rand(2, 4.5) });
 }
 function updateParts(dt) {
@@ -795,13 +807,21 @@ function pos(e) {
   const r = cv.getBoundingClientRect();
   return { x: e.clientX - r.left, y: e.clientY - r.top };
 }
+const BLUSH = (() => {
+  const a = facePt(0.17, 0.63), b2 = facePt(0.62, 0.66);
+  return [[a.x, a.y, -0.22], [b2.x, b2.y, 0.14]];
+})();
+const SWEAT = facePt(0.84, 0.20);
+const L_NOSE = facePt(0.33, 0.64), L_MOUTH = facePt(0.26, 0.72);
+const L_CHEEK1 = facePt(0.17, 0.62), L_CHEEK2 = facePt(0.60, 0.66);
+const L_FOREHEAD = facePt(0.44, 0.26);
 function zoneAt(x, y) {
   const nx = ((x - BX) / S_ - PADX) / FILL, ny = ((y - BY) / S_ - PADX) / FILL;
-  const d = (ax, ay) => Math.hypot(nx - ax, ny - ay);
-  if (d(0.33, 0.64) < 0.11) return 'nose';
-  if (d(0.26, 0.72) < 0.11) return 'mouth';
-  if (d(0.17, 0.62) < 0.15 || d(0.60, 0.66) < 0.15) return 'cheek';
-  if (ny < 0.34) return 'forehead';
+  const d = (p) => Math.hypot(nx - p.x, ny - p.y);
+  if (d(L_NOSE) < 0.11) return 'nose';
+  if (d(L_MOUTH) < 0.11) return 'mouth';
+  if (d(L_CHEEK1) < 0.15 || d(L_CHEEK2) < 0.15) return 'cheek';
+  if (d(L_FOREHEAD) < 0.22) return 'forehead';
   return 'body';
 }
 
@@ -1010,7 +1030,14 @@ $('#soundBtn').addEventListener('click', () => {
 let lastT = now(), acc = 0;
 const HSTEP = 1 / 120;
 
+let paused = false;
+document.addEventListener('visibilitychange', () => {
+  paused = document.hidden;
+  if (!paused) { lastT = now(); acc = 0; }
+});
+
 function loop() {
+  if (paused) { requestAnimationFrame(loop); return; }
   const t = now();
   let dt = clamp((t - lastT) / 1000, 0.001, 0.05);
   lastT = t;
