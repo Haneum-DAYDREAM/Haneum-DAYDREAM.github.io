@@ -1653,7 +1653,7 @@ body.in-game #page-home{display:none}
     noteOpen:'assets/cut_note_open.jpg',
     noteCover:'assets/cut_note_cover.jpg',
     chocoMilk:'assets/cut_chocomilk.jpg',
-    bouquet:'assets/cut_bouquet.jpg',
+    bouquet:'assets/cut_bouquet.jpg?v=2',
     almost:'assets/end_almost.jpg',
     lockerSide:'assets/cut_locker_side.jpg',
     lockerPov:'assets/cut_locker_pov.jpg',
@@ -1959,7 +1959,7 @@ body.in-game #page-home{display:none}
     '5-a1':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'고마워, 그 말 너한테 제일 먼저 듣고 싶었어', lowText:'응, 축하 고마워', highText:'고마워! 오늘 아침부터 네 연락만 기다렸어\n생일 축하 너한테 제일 먼저 듣고 싶었거든', next:'5-CW'},
     '5-b1':{itemImg:'assets/item_bouquet.jpg',bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'말 안 해도 알겠어\n안개꽃 내가 좋아하는 거 어떻게 알았어? 진짜 감동이야', lowText:'어, 꽃 고마워', highText:'말 안 해도 알겠어\n안개꽃 내가 좋아하는 거 어떻게 알았어? 진짜 너무 감동이야', next:'5-CW'},
     '5-c1':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'칭찬은 안 해도 기억은 해 둘게\n시간은 딱 맞춰 왔네', lowText:'응, 시간 맞췄네', highText:'안 늦었지! 오히려 내가 더 일찍 와서 기다렸어\n잘했어, 진짜 보고 싶었거든', next:'5-CW'},
-    '5-4':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'', text:'내가 고른 케이크 상자를 열자 선배가 잠깐 멈췄다', choice:[
+    '5-4':{bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'', text:'내가 고른 케이크 상자를 열자 선배가 잠깐 멈췄다', choice:[
       {t:'초코 케이크예요', d:1, go:'5-y1'},
       {t:'민트초코 케이크예요', d:0, go:'5-x1'},
       {t:'유자 케이크예요', d:-1, go:'5-v1'}
@@ -1974,7 +1974,7 @@ body.in-game #page-home{display:none}
     '5-5':{bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 안개꽃다발을 들어 얼굴을 묻었다\n2년 동안 기다려 온 순간이 바로 눈앞에 있었다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
     '5-5L':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 잠시 망설이다가 조용히 숨을 골랐다\n솔직하게 말할 수 있을까, 조금 떨렸다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
 
-    '5-6H':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'나 졸업하기 전에… 너한테 꼭 듣고 싶은 말 있는데\n오늘 말해 줄 수 있어?', choice:[
+    '5-6H':{bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'나 졸업하기 전에… 너한테 꼭 듣고 싶은 말 있는데\n오늘 말해 줄 수 있어?', choice:[
       {t:'선배, 저 2년 동안 좋아했어요', d:2, go:'5-fH1'},
       {t:'올해가 가기 전에 꼭 말하고 싶었어요. 좋아해요', d:2, go:'5-fH2'},
       {t:'…아무 말 없이 선배 손을 잡는다', d:2, go:'5-f2'}
@@ -2377,7 +2377,12 @@ body.in-game #page-home{display:none}
     typing = false;
     if(curNode && curNode.choice){
       elNext.classList.remove('on');
-      curNode.choice.forEach((c, idx)=>{
+      const shuffled = curNode.choice.slice();
+      for(let i = shuffled.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      shuffled.forEach((c, idx)=>{
         const b = document.createElement('button');
         b.innerHTML = '<span class="ar">→</span><span>' + c.t + '</span>';
         b.addEventListener('click', (ev)=>{
