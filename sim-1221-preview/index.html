@@ -442,7 +442,7 @@ body.in-game #page-home{display:none}
 .sim-stage{z-index:1;background:#0d1a26}
 .sc-bg{position:absolute;inset:0;background-size:cover;background-position:50% 50%;
   transition:opacity .6s ease;transform:scale(1.02)}
-    .sc-bg.item-mode{background-size:contain !important;background-repeat:no-repeat !important;background-position:center 38% !important;background-color:#f4f7fb !important;opacity:1 !important;}
+    .sc-bg.item-mode{background-size:contain !important;background-repeat:no-repeat !important;background-position:center 35% !important;background-color:#ffffff !important;opacity:1 !important;}
 .sc-bg.fade{opacity:0}
 .sc-grad{position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(12,26,38,.42) 0%,rgba(12,26,38,0) 22%,rgba(12,26,38,0) 46%,rgba(12,26,38,.62) 78%,rgba(12,26,38,.82) 100%)}
@@ -1653,6 +1653,7 @@ body.in-game #page-home{display:none}
     noteCover:'assets/cut_note_cover.jpg',
     chocoMilk:'assets/cut_chocomilk.jpg',
     bouquet:'assets/cut_bouquet.jpg',
+    almost:'assets/end_almost.jpg',
     lockerSide:'assets/cut_locker_side.jpg',
     lockerPov:'assets/cut_locker_pov.jpg',
     curtain:'assets/cut_curtain.jpg',
@@ -1665,7 +1666,7 @@ body.in-game #page-home{display:none}
     duskCool:'assets/cut_dusk_cool.jpg'
   };
   const END_BG = {
-    day1:'assets/end_v.jpg',        /* 환하게 웃으며 브이 */
+    day1:'assets/end_almost.jpg',   /* 안개꽃다발 들고 선배 */
     almost:'assets/end_almost.jpg', /* 꽃다발 들고 창가에 기댄 한음 */
     sseom:'assets/end_lieclose.jpg',/* 가까운 거리, 올려다보는 눈 */
     comfy:'assets/end_arm.jpg',     /* 팔을 베고 편하게 */
@@ -1956,11 +1957,7 @@ body.in-game #page-home{display:none}
     /* ================= SCENE 05 · 12월 21일 · 생일 ================= */
     '5-1':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'', text:'그리고 12월 21일\n그날은 선배의 생일이었다', next:'5-2'},
     '5-2':{itemImg:'assets/item_gift.jpg',bg:'itemGift', chap:'SCENE 05', place:'12월 21일', who:'', text:'케이크가 든 상자에 블랙 리본을 묶고 안개꽃다발을 들고 창가 끝자리에 섰다\n오늘은 같이 카페에 가기로 했다', next:'5-3', branch:[{min:19, go:'5-3H'}, {min:10, go:'5-3'}, {min:-99, go:'5-3L'}]},
-    '5-3':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'와 진짜 왔네\n잘 왔어', choice:[
-      {t:'생일 축하해요, 선배', d:2, go:'5-a1'},
-      {t:'…말 없이 안개꽃다발을 건넨다', d:2, go:'5-b1'},
-      {t:'저 안 늦었죠? 잘했다고 해줘요', d:1, go:'5-c1'}
-    ]},
+    '5-3':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'와 진짜 왔네\n잘 왔어', next:'5-CW'},
     '5-a1':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'고마워, 그 말 너한테 제일 먼저 듣고 싶었어', lowText:'응, 축하 고마워', highText:'고마워! 오늘 아침부터 네 연락만 기다렸어\n생일 축하 너한테 제일 먼저 듣고 싶었거든', next:'5-CW'},
     '5-b1':{itemImg:'assets/item_bouquet.jpg',bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'말 안 해도 알겠어\n안개꽃 내가 좋아하는 거 어떻게 알았어? 진짜 감동이야', lowText:'어, 꽃 고마워', highText:'말 안 해도 알겠어\n안개꽃 내가 좋아하는 거 어떻게 알았어? 진짜 너무 감동이야', next:'5-CW'},
     '5-c1':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'칭찬은 안 해도 기억은 해 둘게\n시간은 딱 맞춰 왔네', lowText:'응, 시간 맞췄네', highText:'안 늦었지! 오히려 내가 더 일찍 와서 기다렸어\n잘했어, 진짜 보고 싶었거든', next:'5-CW'},
@@ -1975,8 +1972,8 @@ body.in-game #page-home{display:none}
     '5-x2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'그래도 네가 골라 온 거니까 한 입은 먹어 볼게', lowText:'음… 한 입만 먹어 볼게', highText:'호불호 갈리긴 해도 네가 직접 골라 온 거잖아\n기분 좋게 잘 먹을게', next:'5-5', branch:[{min:20, go:'5-5H'}, {min:10, go:'5-5'}, {min:-99, go:'5-5L'}]},
     '5-y1':{bg:'itemChoco', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'초코 케이크네! 달달하고 딱 좋아\n고마워, 잘 먹을게', lowText:'초코 케이크네. 잘 먹을게', highText:'내가 제일 좋아하는 초코 케이크네!\n네가 골라 온 거라 더 달달하고 좋다, 고마워', next:'5-5', branch:[{min:20, go:'5-5H'}, {min:10, go:'5-5'}, {min:-99, go:'5-5L'}]},
     '5-CW':{itemImg:'assets/item_gift.jpg',bg:'itemGift', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'어 포장지 블랙 앤 화이트네! 딱 깔끔하고 예쁘다', lowText:'어, 포장지 깔끔하네', highText:'어 포장지 블랙 앤 화이트네! 내가 좋아하는 색까지 기억한 거야? 진짜 센스 있다', next:'5-4'},
-    '5-5H':{bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 안개꽃다발을 들어 얼굴을 묻고 나를 향해 환하게 웃었다\n2년 동안 기다려 온 순간이 바로 눈앞에 있었다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
-    '5-5':{bg:'bouquet', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 안개꽃다발을 들어 얼굴을 묻었다\n2년 동안 기다려 온 순간이 바로 눈앞에 있었다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
+    '5-5H':{bg:'almost', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 안개꽃다발을 들어 얼굴을 묻고 나를 향해 환하게 웃었다\n2년 동안 기다려 온 순간이 바로 눈앞에 있었다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
+    '5-5':{bg:'almost', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 안개꽃다발을 들어 얼굴을 묻었다\n2년 동안 기다려 온 순간이 바로 눈앞에 있었다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
     '5-5L':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'', text:'촛불을 끄기 전 그가 잠시 망설이다가 조용히 숨을 골랐다\n솔직하게 말할 수 있을까, 조금 떨렸다', next:'5-6', branch:[{min:22, go:'5-6H'}, {min:11, go:'5-6'}, {min:-99, go:'5-6L'}]},
 
     '5-6H':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'나 졸업하기 전에… 너한테 꼭 듣고 싶은 말 있는데\n오늘 말해 줄 수 있어?', choice:[
@@ -2403,7 +2400,7 @@ body.in-game #page-home{display:none}
     const e = ENDINGS[key];
     elEnd.dataset.tone = e.tone || 'mild';
     elEnd.classList.toggle('tone-warm', e.tone === 'warm');
-    if(elEndBg){ elEndBg.src = END_BG[key]; elEndBg.alt = ''; }
+    if(elEndBg){ elEndBg.src = END_BG[e.bg || key]; elEndBg.alt = ''; }
     document.getElementById('endLabel').textContent = e.label;
     document.getElementById('endTitle').textContent = e.title;
     document.getElementById('endText').textContent = e.text;
