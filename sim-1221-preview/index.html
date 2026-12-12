@@ -1618,6 +1618,7 @@ body.in-game #page-home{display:none}
     window:'assets/cut_window.jpg',     /* 창가에 앉아 하늘을 봄 (풀샷) */
     hall:'assets/bg_corridor.jpg',      /* 복도 (일러스트) */
     door:'assets/bg_door.jpg',          /* 교실 앞 복도 문 (일러스트) */
+    doorHaneum:'assets/cut_door_haneum.jpg', /* 교실 문 앞 한음 선배 (일러스트) */
     classroom:'assets/bg_classroom.jpg',/* 빈 교실 (일러스트) */
     music:'assets/bg_music.jpg',        /* 음악실 피아노 (일러스트) */
     vending:'assets/bg_vending.jpg',    /* 복도 자판기 (일러스트) */
@@ -1821,20 +1822,20 @@ body.in-game #page-home{display:none}
     '2-FD1B':{bg:'itemHuoguo', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'훠궈 백탕 완전 좋지! 나 매운 걸 못 먹어서 홍탕은 너 먹고 난 백탕 먹을래', lowText:'백탕? 그래, 알았어', highText:'훠궈 백탕 완전 좋지! 나 매운 걸 못 먹어서\n홍탕은 너 먹고 난 백탕 먹으면서 마주 앉자', next:'2-FD2'},
     '2-FD1C':{bg:'itemMalatang', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'마라탕 3단계…? 나 매운 거 못 먹는데 진심이야?', lowText:'마라탕 3단계…? 난 못 먹어. 그냥 너 혼자 먹든가', highText:'마라탕 3단계…? 나 매운 거 진짜 못 먹는데\n그래도 네가 먹고 싶으면 물 마시면서라도 같이 가 줄게', next:'2-FD1C2'},
     '2-FD1C2':{bg:'gaze', chap:'SCENE 02', place:'오후', who:'한음 선배', text:'알았어\n그럼 그날은 내가 물만 마시고 앉아 있을게\n대신 다음엔 내가 고를게', next:'2-FD2'},
-    '2-FD2':{bg:'write', chap:'SCENE 02', place:'오후', who:'', text:'대답 대신 선배가 턱을 괸 채 노트에 메뉴를 꾹꾹 적어 내려갔다\n“그날은 꼭 같이 가자.” …그날 점심이 조금 기다려졌다', lowText:'선배가 노트에 메뉴만 짧게 적어 내 쪽으로 밀었다\n“시간 되면 봐.” …괜히 나 혼자 어색해졌다', next:'3-1', branch:[{min:7, go:'2-FD2H'}, {min:3, go:'3-1'}, {min:-99, go:'3-L0_1'}]},
+    '2-FD2':{bg:'write', chap:'SCENE 02', place:'오후', who:'', text:'선배는 턱을 괸 채 노트에 메뉴를 꾹꾹 적어 내려갔다\n“그날은 꼭 같이 가자.” …그날 점심이 조금 기다려졌다', lowText:'선배가 노트에 메뉴만 짧게 적어 내 쪽으로 밀었다\n“시간 되면 봐.” …괜히 나 혼자 어색해졌다', next:'3-1', branch:[{min:7, go:'2-FD2H'}, {min:3, go:'3-1'}, {min:-99, go:'3-L0_1'}]},
     '2-FD2H':{bg:'writeHeart', chap:'SCENE 02', place:'오후', who:'', text:'선배가 메뉴를 적어 둔 노트 끝에 작은 하트 하나를 슬쩍 그려 넣었다\n“그날은 무조건 나랑 같이 가야 해.” …벌써 그날 점심이 기다려졌다', next:'3-H1'},
 
     /* ================= SCENE 03 · 방과 후 · 교실 ================= */
     /* --- 3H · 고호감도 전용 도입 --- */
-    '3-H1':{bg:'smile', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'방과 후 교실 문 앞에서 선배가 먼저 기다리고 있었다\n나를 보자마자 환하게 웃으며 손을 흔들었다', next:'3-H2'},
-    '3-H2':{bg:'gaze', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'겨울이라 해가 벌써 지네\n졸업하면 이렇게 방과 후에 너 기다릴 일도 없겠다, 그치?', choice:[
+    '3-H1':{bg:'doorHaneum', chap:'SCENE 03', place:'문 앞', who:'한음 선배', text:'방과 후 교실 문 앞에서 선배가 먼저 기다리고 있었다\n나를 보자마자 환하게 웃으며 손을 흔들었다', next:'3-H2'},
+    '3-H2':{bg:'door', chap:'SCENE 03', place:'문 앞', who:'한음 선배', text:'겨울이라 해가 벌써 지네\n졸업하면 이렇게 방과 후에 너 기다릴 일도 없겠다, 그치?', choice:[
       {t:'졸업해도 계속 볼 수 있잖아요', d:2, go:'3-HA1'},
       {t:'그럼 남은 며칠이라도 매일 봐요', d:2, go:'3-HB1'},
       {t:'선배 졸업하면 저 심심할 듯요', d:1, go:'3-HC1'}
     ]},
-    '3-HA1':{bg:'smile', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'오, 그 말 약속한 거다?\n나중에 바쁘다고 모른 척하면 진짜 서운해할 거야', next:'3-H_find'},
-    '3-HB1':{bg:'chin', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'매일 보자고 하면 진짜 매일 올 건데\n너 감당할 수 있겠어?', next:'3-H_find'},
-    '3-HC1':{bg:'laugh', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'심심하면 언제든 불러\n졸업해도 멀리 가는 거 아니니까', next:'3-H_find'},
+    '3-HA1':{bg:'doorHaneum', chap:'SCENE 03', place:'문 앞', who:'한음 선배', text:'오, 그 말 약속한 거다?\n나중에 바쁘다고 모른 척하면 진짜 서운해할 거야', next:'3-H_find'},
+    '3-HB1':{bg:'door', chap:'SCENE 03', place:'문 앞', who:'한음 선배', text:'매일 보자고 하면 진짜 매일 올 건데\n너 감당할 수 있겠어?', next:'3-H_find'},
+    '3-HC1':{bg:'laugh', chap:'SCENE 03', place:'문 앞', who:'한음 선배', text:'심심하면 언제든 불러\n졸업해도 멀리 가는 거 아니니까', next:'3-H_find'},
     '3-H_find':{bg:'desk', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'아 맞다, 교실에 두고 온 거 있어서 잠깐만 들어갔다 가자', next:'3-2'},
 
     /* --- 3L0 · 저호감도 전용 도입 --- */
