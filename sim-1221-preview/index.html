@@ -1617,7 +1617,7 @@ body.in-game #page-home{display:none}
     laugh:'assets/cut_laugh.jpg',       /* 이어폰 끼고 환하게 웃음 (IMG_4681) */
     sky:'assets/cut_sky.jpg',           /* 창밖 하늘을 올려다봄 */
     window:'assets/cut_window.jpg',     /* 창가에 앉아 하늘을 봄 (풀샷) */
-    hall:'assets/bg_corridor.jpg',      /* 복도 (일러스트) */
+    hall:'assets/bg_corridor.jpg', hallDusk:'assets/bg_corridor_dusk.jpg', /* 복도 (일러스트) */
     corridorSpring:'assets/cut_corridor_spring.jpg', /* 2년 전 봄 복도 (일러스트) */
     epiNote:'assets/cut_epi_note.jpg', /* 그날 밤 책상 위 접힌 쪽지 */
     door:'assets/bg_door.jpg', doorDusk:'assets/bg_door_dusk.jpg',          /* 교실 앞 복도 문 (일러스트) */
@@ -1784,9 +1784,9 @@ body.in-game #page-home{display:none}
       {t:'번지점프가 더 짜릿하잖아요', d:-1, go:'2-RQ3B'},
       {t:'둘 다 싫어요. 여기 앉아 있는 게 낫죠', d:1, go:'2-RQ3C'}
     ]},
-    '2-RQ3A':{bg:'roofChin', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'역시 우리 둘이 통하는 데가 있네\n귀신의 집 갈 때 무서우면 내 팔 꼭 잡고 있어', lowText:'뭐, 그렇긴 하지', highText:'역시 우리 둘이 통하는 데가 있네\n귀신의 집 갈 때 무서우면 내 팔 꼭 잡고 있어', next:'2-R3'},
-    '2-RQ3B':{bg:'roofChin', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'번지점프 좋아하는구나? 취향은 존중할게\n대신 뛰게 되면 줄은 내가 꼭 잡고 있을게', lowText:'취향 참 독특하네… 조심해', highText:'번지점프? 넌 겁도 없네\n대신 뛰게 되면 줄은 내가 꼭 잡고 있을게', next:'2-R3'},
-    '2-RQ3C':{bg:'roofChin', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'…그건 나도', next:'2-R3'},
+    '2-RQ3A':{bg:'roofChin', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'역시 우리 둘이 통하는 데가 있네\n귀신의 집 갈 때 무서우면 내 팔 꼭 잡고 있어', lowText:'뭐, 그렇긴 하지', highText:'역시 우리 둘이 통하는 데가 있네\n귀신의 집 갈 때 무서우면 내 팔 꼭 잡고 있어', next:'2-RA2'},
+    '2-RQ3B':{bg:'roofChin', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'번지점프 좋아하는구나? 취향은 존중할게\n대신 뛰게 되면 줄은 내가 꼭 잡고 있을게', lowText:'취향 참 독특하네… 조심해', highText:'번지점프? 넌 겁도 없네\n대신 뛰게 되면 줄은 내가 꼭 잡고 있을게', next:'2-RA2'},
+    '2-RQ3C':{bg:'roofChin', chap:'SCENE 02', place:'옥상', who:'한음 선배', text:'…그건 나도', next:'2-RA2'},
     '2-R3':{bg:'roof', chap:'SCENE 02', place:'옥상', who:'', text:'패딩 위 선배 옆\n앉을 자리는 한 사람 반쯤이었다', choice:[
       {t:'옆에 딱 붙어 앉는다', d:2, go:'2-RA1'},
       {t:'반 발짝 떨어져 앉는다', d:0, go:'2-RB1'},
@@ -1874,9 +1874,9 @@ body.in-game #page-home{display:none}
 
     /* --- SCENE 05 호감도별 진입 (모두 5-3 선택지로 이어지게 연결) --- */
     '5-3H':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'', text:'카페 문 앞에 서성이다가 나를 보자마자 선배가 반갑게 다가왔다', next:'5-3H2'},
-    '5-3H2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'아까부터 계속 기다렸어\n오늘 진짜 보고 싶었거든. …내가 먼저 말했나?', next:'5-3'},
+    '5-3H2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'아까부터 계속 기다렸어\n오늘 진짜 보고 싶었거든. …내가 먼저 말했나?', next:'5-CW'},
     '5-3L':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'', text:'창가 쪽에 앉아 있던 선배가 나를 보고 조금 조심스럽게 자리에서 일어났다', next:'5-3L2'},
-    '5-3L2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'바쁠 텐데 와 줘서 고마워\n우리 이렇게 마주 앉는 건 오랜만이다, 그치?', next:'5-3'},
+    '5-3L2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'바쁠 텐데 와 줘서 고마워\n우리 이렇게 마주 앉는 건 오랜만이다, 그치?', next:'5-CW'},
 
     '3-1':{bg:'classroomDusk', chap:'SCENE 03', place:'교실', who:'', text:'방과 후 교실\n선배가 가방을 챙기며 교실 뒤쪽을 자꾸 힐끔거리고 있었다', next:'3-2'},
     '3-2':{bg:'classroomDusk', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'잠깐만… 너 먼저 내려가 있을래? 나 뒤에 잠깐 두고 갈 게 있어서', next:'3-3'},
@@ -1893,19 +1893,19 @@ body.in-game #page-home{display:none}
     '3-LA1':{bg:'lockerPov', chap:'SCENE 03', place:'사물함 앞', who:'한음 선배', text:'들키기 전에 딱 넣고 빠지려 했는데 바로 들켰네', lowText:'어… 그냥 마셔', highText:'들키기 전에 딱 넣고 네 반응 보려고 했는데 바로 들켰네\n당 떨어질 때 꼭 마셔', next:'3-END'},
 
     /* --- 3S · 몰래 챙겨 둔 초코우유 · 하교 준비 --- */
-    '3-S1':{bg:'hall', chap:'SCENE 03', place:'복도', who:'', text:'하교 종이 울린 뒤 복도 끝까지 걸어가는 동안 선배는 주머니에 손을 넣은 채 내 속도에 맞춰 걸었다', next:'3-S2'},
-    '3-S2':{bg:'hall', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'아 맞다. 아까 네 사물함에 몰래 넣어 두려고 했는데 못 넣었네', next:'3-S3'},
-    '3-S3':{bg:'hall', chap:'SCENE 03', place:'복도', who:'', text:'선배가 주머니에서 차가운 초코우유를 꺼내 내밀었다\n몰래 챙겨 두려고 했던 걸까?', next:'3-SA1'},
-    '3-SA1':{bg:'hall', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'들켰네. 그냥 자리 비웠을 때 슬쩍 놓고 가려 했는데', next:'3-SA2'},
-    '3-SA2':{bg:'hall', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'내 거랑 네 거 하나씩 샀어\n집 가면서 마셔', lowText:'하나 샀으니까 그냥 가져가', highText:'네 거 일부러 챙겼어\n집 가는 길에 내 생각하면서 마셔', next:'3-END'},
+    '3-S1':{bg:'hallDusk', chap:'SCENE 03', place:'복도', who:'', text:'하교 종이 울린 뒤 복도 끝까지 걸어가는 동안 선배는 주머니에 손을 넣은 채 내 속도에 맞춰 걸었다', next:'3-S2'},
+    '3-S2':{bg:'hallDusk', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'아 맞다. 아까 네 사물함에 몰래 넣어 두려고 했는데 못 넣었네', next:'3-S3'},
+    '3-S3':{bg:'hallDusk', chap:'SCENE 03', place:'복도', who:'', text:'선배가 주머니에서 차가운 초코우유를 꺼내 내밀었다\n몰래 챙겨 두려고 했던 걸까?', next:'3-SA1'},
+    '3-SA1':{bg:'hallDusk', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'들켰네. 그냥 자리 비웠을 때 슬쩍 놓고 가려 했는데', next:'3-SA2'},
+    '3-SA2':{bg:'hallDusk', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'내 거랑 네 거 하나씩 샀어\n집 가면서 마셔', lowText:'하나 샀으니까 그냥 가져가', highText:'네 거 일부러 챙겼어\n집 가는 길에 내 생각하면서 마셔', next:'3-END'},
     '3-SB1':{bg:'smile', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'다행이네. 헛걸음 안 해서\n단 거 먹고 기운 내', lowText:'그래, 얼른 들어가', highText:'다행이네, 네가 좋아하니까 괜히 나까지 기분 좋다\n조심히 들어가', next:'3-END'},
     '3-SC1':{bg:'gaze', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'그래서 더 사 온 거지\n초코우유가 훨씬 낫잖아', next:'3-SC2'},
     '3-SC2':{bg:'chin', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'입가심으로라도 마셔. 알았지?', next:'3-END'},
 
     /* --- 3Q · 먼저 가는 길 --- */
-    '3-Q1':{bg:'hall', chap:'SCENE 03', place:'복도', who:'', text:'먼저 나가려는데 뒤에서 책상이 크게 끌리는 소리가 났다\n돌아보니 선배가 나를 보고 있었다\n표정이 조금 굳어 있었다', next:'3-Q2'},
-    '3-Q2':{bg:'hall', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'그렇게 급해?', next:'3-Q3'},
-    '3-Q3':{bg:'hall', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'알겠어, 가\n대신 내일 늦지 마\n꼭이야', next:'3-Q4'},
+    '3-Q1':{bg:'hallDusk', chap:'SCENE 03', place:'복도', who:'', text:'먼저 나가려는데 뒤에서 책상이 크게 끌리는 소리가 났다\n돌아보니 선배가 나를 보고 있었다\n표정이 조금 굳어 있었다', next:'3-Q2'},
+    '3-Q2':{bg:'hallDusk', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'그렇게 급해?', next:'3-Q3'},
+    '3-Q3':{bg:'hallDusk', chap:'SCENE 03', place:'복도', who:'한음 선배', text:'알겠어, 가\n대신 내일 늦지 마\n꼭이야', next:'3-Q4'},
     '3-Q4':{bg:'dusk', chap:'SCENE 04', place:'해 질 무렵', who:'', text:'혼자 먼저 교문을 나서는데 뒤에서 급한 발소리가 들려왔다\n돌아보니 나를 따라 뛰어온 선배가 서 있었다', next:'4-1', branch:[{min:14, go:'4-H1'}, {min:7, go:'4-1'}, {min:-99, go:'4-L1'}]},
 
     '3-END':{bg:'dusk', chap:'SCENE 03', place:'해 질 무렵', who:'', text:'해가 지기 전, 둘이 함께 교문 쪽으로 걸어 나왔다\n노을 아래 나란히 걷다 선배가 한쪽에 멈춰 섰다', next:'3-BP0'},
