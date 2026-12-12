@@ -521,7 +521,7 @@ body.in-game #page-home{display:none}
 .dlg-tools .right{margin-left:auto}
 
 /* endings */
-.sim-end{z-index:8;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:#0c1a28}
+.sim-end{z-index:8;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(44px + env(safe-area-inset-bottom));background:#0c1a28}
 .end-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;z-index:0}
 .end-veil{position:absolute;inset:0;z-index:1;background:
   linear-gradient(180deg,rgba(10,22,34,.45) 0%,rgba(10,22,34,.20) 38%,rgba(10,22,34,.66) 100%)}
@@ -1413,8 +1413,6 @@ body.in-game #page-home{display:none}
           <button data-tool="home">Home</button>
           <button data-tool="save">Save</button>
           <button data-tool="load">Load</button>
-          <button data-tool="prev" class="admin-only right" hidden>◀ 뒤로</button>
-          <button data-tool="next" class="admin-only" hidden>앞으로 ▶</button>
         </div>
       </div>
     </div>
@@ -1617,8 +1615,8 @@ body.in-game #page-home{display:none}
     laughDusk:'assets/cut_laugh_dusk.jpg',
     sky:'assets/cut_sky.jpg',           /* 창밖 하늘을 올려다봄 */
     window:'assets/cut_window.jpg',     /* 창가에 앉아 하늘을 봄 (풀샷) */
-    hall:'assets/bg_corridor.jpg?v=2', hallDusk:'assets/bg_corridor_dusk.jpg?v=2', /* 복도 (일러스트) */
-    corridorSpring:'assets/cut_corridor_spring.jpg?v=2', /* 2년 전 봄 복도 (일러스트) */
+    hall:'assets/bg_corridor.jpg?v=2', hallDusk:'assets/bg_corridor_dusk.jpg?v=4',      /* 복도 (일러스트) */
+    corridorSpring:'assets/cut_corridor_spring.jpg', /* 2년 전 봄 복도 (일러스트) */
     epiNote:'assets/cut_epi_note.jpg', /* 그날 밤 책상 위 접힌 쪽지 */
     door:'assets/bg_door.jpg', doorDusk:'assets/bg_door_dusk.jpg',          /* 교실 앞 복도 문 (일러스트) */
     doorHaneum:'assets/cut_door_haneum.jpg', /* 교실 문 앞 한음 선배 (일러스트) */
@@ -1670,12 +1668,12 @@ body.in-game #page-home{display:none}
     duskEarphone:'assets/cut_dusk_earphone.jpg'
   };
   const END_BG = {
-    day1:'assets/end_day1.jpg?v=6',     /* 손 내미는 벚꽃 복도 한음 선배 */
-    almost:'assets/end_almost.jpg?v=3', /* 봄 복도 벚꽃 한음 선배 */
-    sseom:'assets/end_roof.jpg?v=2',    /* 옥상 이어폰 돌아보는 선배 */
-    comfy:'assets/end_arm.jpg?v=3',     /* 팔을 베고 편하게 */
-    friend:'assets/end_lie.jpg?v=2',    /* 엎드려 담담하게 */
-    enemy:'assets/end_sky.jpg?v=3'      /* 옥상 뒷모습 */
+    day1:'assets/end_day1.jpg',     /* 봄 복도 벚꽃 한음 선배 */
+    almost:'assets/end_almost.jpg', /* 꽃다발 들고 창가에 기댄 한음 */
+    sseom:'assets/end_roof.jpg',    /* 옥상 이어폰 돌아보는 선배 */
+    comfy:'assets/end_arm.jpg',     /* 팔을 베고 편하게 */
+    friend:'assets/end_lie.jpg',    /* 엎드려 담담하게 */
+    enemy:'assets/end_sky.jpg'      /* 창밖만 올려다보는 옆얼굴 */
   };
 
   /* ---------- 장면별 BGM (로컬 파일) ---------- */
@@ -1765,13 +1763,13 @@ body.in-game #page-home{display:none}
       {t:'깨워서 밥 먹으라고 한다', d:2, go:'2-NB1'},
       {t:'몰래 파란 노트를 펼쳐 본다', d:-2, go:'2-NC1'}
     ]},
-    '2-NA1':{itemImg:'assets/item_note.jpg',bg:'noteCover', chap:'SCENE 02', place:'교실', who:'', text:'한참 뒤에야 눈을 떴다\n머리카락이 조금 헝클어져 있었고 팔 아래로 파란 노트가 반쯤 가려져 있었다', next:'2-NA2'},
+    '2-NA1':{bg:'noteCover', chap:'SCENE 02', place:'교실', who:'', text:'한참 뒤에야 눈을 떴다\n머리카락이 조금 헝클어져 있었고 팔 아래로 파란 노트가 반쯤 가려져 있었다', next:'2-NA2'},
     '2-NA2':{bg:'chin', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'…봤어?', next:'2-NA3'},
     '2-NA3':{bg:'noteCover', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'어, 노트는 보지 마\n별거 아니야 진짜', next:'2-NA4'},
     '2-NA4':{bg:'classroom', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'밥은 먹어야지\n깨워 준 김에 같이 점심 먹으러 가자', lowText:'어… 밥은 먹어야지. 그럼 이따 봐', highText:'배고프지?\n네가 깨워 준 김에 같이 점심 먹으러 가자', next:'2-END'},
     '2-NB1':{bg:'rest', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'조금만 더', next:'2-NB2'},
     '2-NB2':{bg:'desk', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'아, 벌써 점심시간이네. 깨워 줘서 고마워', next:'2-END'},
-    '2-NC1':{itemImg:'assets/item_note.jpg',bg:'noteOpen', chap:'SCENE 02', place:'교실', who:'', text:'파란 노트에는 악보 같은 낙서가 빼곡했다\n그런데 한 줄이 내 이름으로 시작했다\n“오늘도 별거 아닌 하루다.” …뒤는 읽지 못했다', next:'2-NC2'},
+    '2-NC1':{bg:'noteOpen', chap:'SCENE 02', place:'교실', who:'', text:'파란 노트에는 악보 같은 낙서가 빼곡했다\n그런데 한 줄이 내 이름으로 시작했다\n“오늘도 별거 아닌 하루다.” …뒤는 읽지 못했다', next:'2-NC2'},
     '2-NC2':{bg:'noteCover', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'봤지\n손 내려', next:'2-NC3'},
     '2-NC3':{bg:'noteCover', chap:'SCENE 02', place:'교실', who:'한음 선배', text:'노트는 보지 마\n별거 아니야 진짜', next:'2-END'},
 
@@ -1863,9 +1861,9 @@ body.in-game #page-home{display:none}
 
     /* --- SCENE 05 호감도별 진입 (모두 5-3 선택지로 이어지게 연결) --- */
     '5-3H':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'', text:'카페 문 앞에 서성이다가 나를 보자마자 선배가 반갑게 다가왔다', next:'5-3H2'},
-    '5-3H2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'아까부터 계속 기다렸어\n오늘 진짜 보고 싶었거든. …내가 먼저 말했나?', next:'5-CW'},
+    '5-3H2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'아까부터 계속 기다렸어\n오늘 진짜 보고 싶었거든. …내가 먼저 말했나?', next:'5-4'},
     '5-3L':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'', text:'창가 쪽에 앉아 있던 선배가 나를 보고 조금 조심스럽게 자리에서 일어났다', next:'5-3L2'},
-    '5-3L2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'바쁠 텐데 와 줘서 고마워\n우리 이렇게 마주 앉는 건 오랜만이다, 그치?', next:'5-CW'},
+    '5-3L2':{bg:'cafe', chap:'SCENE 05', place:'12월 21일', who:'한음 선배', text:'바쁠 텐데 와 줘서 고마워\n우리 이렇게 마주 앉는 건 오랜만이다, 그치?', next:'5-4'},
 
     '3-1':{bg:'classroomDusk', chap:'SCENE 03', place:'교실', who:'', text:'방과 후 교실\n선배가 가방을 챙기며 교실 뒤쪽을 자꾸 힐끔거리고 있었다', next:'3-2'},
     '3-2':{bg:'classroomDusk', chap:'SCENE 03', place:'교실', who:'한음 선배', text:'잠깐만… 너 먼저 내려가 있을래? 나 뒤에 잠깐 두고 갈 게 있어서', next:'3-3'},
@@ -2136,22 +2134,32 @@ body.in-game #page-home{display:none}
   }
   function choiceSfx(d){
     if(muted) return;
-    const up = (d | 0) >= 0;
+    const val = d | 0;
+    if(val === 0){
+      sfx('tap');
+      return;
+    }
+    const up = val > 0;
     const c = audioCtx();
     if(c){
       try{
         if(c.state === 'suspended'){ const p = c.resume(); if(p && p.catch) p.catch(()=>{}); }
         if(c.state === 'running'){
           const t = c.currentTime + 0.002;
-          chime(up ? 1046.50 : 987.77, t, 0.085, 0.30, 'triangle');
-          chime(up ? 1567.98 : 1318.51, t + 0.062, 0.22, 0.24, 'sine');
-          chime(up ? 3135.96 : 2637.02, t + 0.062, 0.13, 0.055, 'sine');
+          if(up){
+            chime(1046.50, t, 0.08, 0.28, 'sine');
+            chime(1318.51, t + 0.055, 0.08, 0.28, 'sine');
+            chime(1567.98, t + 0.11, 0.22, 0.26, 'sine');
+          } else {
+            chime(659.25, t, 0.09, 0.24, 'triangle');
+            chime(523.25, t + 0.075, 0.18, 0.20, 'sine');
+          }
           return;
         }
       }catch(e){}
     }
-    /* AudioContext가 없는 화면(아이폰 앱)에서는 같은 소리를 파일로 재생 */
-    sfx(up ? 'choice' : 'choice_low');
+    /* AudioContext가 없는 화면(아이폰 앱)에서는 파일로 재생 */
+    sfx(up ? 'up' : 'down');
   }
   btnSound.addEventListener('click', (e)=>{
     e.stopPropagation();
