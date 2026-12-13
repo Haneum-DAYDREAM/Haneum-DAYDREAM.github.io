@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>💕 장한음 사랑해</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100dvh;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #fff0f5 0%, #ffe0eb 55%, #ffd3e2 100%);
+    color: #3d2430;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    width: 100%; max-width: 360px;
+    background: #fffdfb;
+    border: 2px solid #f4cad8;
+    border-radius: 24px;
+    padding: 30px 24px 26px;
+    box-shadow: 0 18px 44px rgba(175, 92, 120, 0.16);
+    text-align: center;
+    animation: popIn .28s ease-out;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(10px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-7px); }
+    40%, 80% { transform: translateX(7px); }
+  }
+  .card.shake { animation: shake .34s ease; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fcebf1;
+    border: 1px solid #f2c8d6;
+    color: #8c4a60;
+    font-size: 11.5px; font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+  .badge .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #d95d74;
+  }
+  .emoji { font-size: 38px; line-height: 1; margin-bottom: 10px; }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 21px; font-weight: 800; color: #1f2c48;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    margin: 0 0 22px;
+    font-size: 13.5px; color: #6e778c; line-height: 1.45;
+    word-break: keep-all;
+  }
+  input {
+    width: 100%;
+    height: 54px;
+    border-radius: 14px;
+    border: 2px solid #f2c8d6;
+    background: #fff9fb;
+    font-size: 19px; font-weight: 700;
+    letter-spacing: 0.02em;
+    text-align: center;
+    color: #3d2430;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus {
+    border-color: #e07a9b;
+    box-shadow: 0 0 0 4px rgba(224, 122, 155, 0.16);
+  }
+  button {
+    margin-top: 14px;
+    width: 100%; height: 50px;
+    border: 0; border-radius: 14px;
+    background: #e06c8e; color: #fff;
+    font-size: 15.5px; font-weight: 700;
+    cursor: pointer;
+    transition: transform .1s, background .15s;
+  }
+  button:active { transform: scale(.98); }
+  .msg {
+    min-height: 20px;
+    margin-top: 12px;
+    font-size: 13px; font-weight: 600;
+    color: #c84b59;
+  }
+  .msg.ok { color: #2d7a53; }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="badge"><span class="dot"></span>SPIN-SPIN →</div>
+    <div class="emoji">💕</div>
+    <h1>"장한음 사랑해"</h1>
+    <p class="sub">위 문장을 그대로 따라 입력하면 이동해요</p>
+    <form id="form" autocomplete="off">
+      <input id="ans" type="text" maxlength="20" placeholder="장한음 사랑해" autofocus />
+      <button type="submit">입장하기</button>
+    </form>
+    <div class="msg" id="msg"></div>
+  </div>
+<script>
+  const TARGET = 'https://spin-spin.com/1002millonstars';
+  const form = document.getElementById('form');
+  const ans = document.getElementById('ans');
+  const msg = document.getElementById('msg');
+  const card = document.getElementById('card');
+
+  ans.addEventListener('input', () => {
+    if (msg.textContent) msg.textContent = '';
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = ans.value.trim();
+    if (v.replace(/\s+/g, '') === '장한음사랑해') {
+      msg.className = 'msg ok';
+      msg.textContent = '이동 중이에요 💕';
+      setTimeout(() => { window.location.replace(TARGET); }, 250);
+    } else {
+      msg.className = 'msg';
+      msg.textContent = '"장한음 사랑해"를 그대로 입력해 주세요 💕';
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      ans.select();
+    }
+  });
+</script>
+</body>
+</html>
