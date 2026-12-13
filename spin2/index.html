@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-<title>😜 장한음 바보</title>
+<title>🐷 장한음 돼지</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -99,11 +99,11 @@
 <body>
   <div class="card" id="card">
     <div class="badge"><span class="dot"></span>SPIN-SPIN →</div>
-    <div class="emoji">😜</div>
-    <h1>"장한음 바보"</h1>
+    <div class="emoji">🐷</div>
+    <h1>"장한음 돼지"</h1>
     <p class="sub">위 문장을 그대로 따라 입력하면 이동해요</p>
     <form id="form" autocomplete="off">
-      <input id="ans" type="text" maxlength="20" placeholder="장한음 바보" autofocus />
+      <input id="ans" type="text" maxlength="20" placeholder="장한음 돼지" autofocus />
       <button type="submit">입장하기</button>
     </form>
     <div class="msg" id="msg"></div>
@@ -122,13 +122,13 @@
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = ans.value.trim();
-    if (v.replace(/\s+/g, '') === '장한음바보') {
+    if (v.replace(/\s+/g, '') === '장한음돼지') {
       msg.className = 'msg ok';
-      msg.textContent = '이동 중이에요 😜';
+      msg.textContent = '이동 중이에요 🐷';
       setTimeout(() => { window.location.replace(TARGET); }, 250);
     } else {
       msg.className = 'msg';
-      msg.textContent = '"장한음 바보"를 그대로 입력해 주세요 😜';
+      msg.textContent = '"장한음 돼지"를 그대로 입력해 주세요 🐷';
       card.classList.remove('shake');
       void card.offsetWidth;
       card.classList.add('shake');
