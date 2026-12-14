@@ -204,6 +204,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 }
 .card .row button.primary{background:var(--accent);color:#fff;border-color:var(--accent-d);box-shadow:3px 3px 0 var(--accent-d)}
 .card .row button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(67,48,31,.2)}
+.card .nick-box{margin-top:10px;display:flex;gap:6px;align-items:center}
+.card .nick-box input{
+  flex:1;min-width:0;padding:8px 9px;font-family:inherit;font-size:12px;color:var(--ink);
+  background:var(--panel2);border:3px solid var(--line);outline:none;
+}
+.card .nick-box input:focus{border-color:var(--accent-d)}
+.card .nick-box button{
+  flex:0 0 auto;padding:8px 10px;font-size:11.5px;
+  background:var(--accent2);color:var(--ink);border:3px solid var(--line);box-shadow:var(--hard-sm);
+}
+.card .nick-box button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(67,48,31,.2)}
+.card .rank-msg{margin-top:6px;font-size:10.5px;color:var(--accent-d);min-height:14px}
+.rank-list{
+  margin-top:10px;max-height:220px;overflow-y:auto;text-align:left;
+  border:2px solid var(--line);background:var(--panel2);padding:4px;
+}
+.rank-row{
+  display:flex;align-items:center;gap:7px;padding:5px 7px;font-size:11.5px;
+  border-bottom:1px dashed rgba(67,48,31,.18);
+}
+.rank-row:last-child{border-bottom:none}
+.rank-row.me{background:rgba(255,158,90,.26);font-family:GalmuriB,Galmuri,monospace}
+.rank-pos{width:24px;text-align:center;font-family:GalmuriB,Galmuri,monospace;color:var(--accent-d);flex:0 0 auto}
+.rank-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-score{font-family:GalmuriB,Galmuri,monospace;color:var(--ink);flex:0 0 auto}
+.rank-empty{padding:18px 8px;text-align:center;font-size:11px;color:var(--soft)}
+.top-acts{display:flex;gap:6px;flex:0 0 auto}
 
 /* ---------------- wide ---------------- */
 @media (min-width:820px){
@@ -245,9 +272,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
         <h1>장한음 <em>말랑이</em></h1>
         <p>JANG HANEUM · SQUISHY ASMR</p>
       </div>
-      <button class="sq" id="soundBtn" aria-label="소리 켜기/끄기">
-        <svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" id="soundIcon"></svg>
-      </button>
+      <div class="top-acts">
+        <button class="sq" id="rankBtn" aria-label="연타 랭킹" title="연타 랭킹">🏆</button>
+        <button class="sq" id="soundBtn" aria-label="소리 켜기/끄기">
+          <svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" id="soundIcon"></svg>
+        </button>
+      </div>
     </div>
 
     <div class="meters">
@@ -979,11 +1009,13 @@ function startRush() {
     <p>15초 동안 몇 번이나<br>꾹꾹 누를 수 있을까?</p>
     <div class="row">
       <button id="rushNo">그만두기</button>
+      <button id="rushRankStart">🏆 랭킹</button>
       <button class="primary" id="rushGo">시작!</button>
     </div>`;
   ov.classList.add('on');
   contacts.clear();
   $('#rushNo').onclick = () => { ov.classList.remove('on'); $('#timer').classList.remove('on'); S.rush = { on: false, live: false, left: 15, score: 0 }; setMode('squish'); };
+  $('#rushRankStart').onclick = () => { ov.classList.remove('on'); $('#timer').classList.remove('on'); S.rush = { on: false, live: false, left: 15, score: 0 }; openRankingModal(); };
   $('#rushGo').onclick = () => {
     ov.classList.remove('on');
     S.rush.live = true;
@@ -1037,6 +1069,107 @@ function getRushComment(score) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
+const SB_URL = 'https://poqisxptpkuurzfhsalm.supabase.co';
+const SB_KEY = 'sb_publishable_1gnmXLFyKYTOwN3MdLoNzg_UYQqrilo';
+const SB_HDR = () => ({ apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY });
+
+function getOwnerId() {
+  let id = store.get('mallang.ownerId', '');
+  if (!id) {
+    id = 'ml_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    store.set('mallang.ownerId', id);
+  }
+  return id;
+}
+
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+async function fetchRushRanking(limit = 30) {
+  const res = await fetch(`${SB_URL}/rest/v1/winter_snow_creations?kind=eq.mallang_rush&select=id,nickname,scarf,owner_id,created_at&order=scarf.desc,created_at.asc&limit=${limit}`, { headers: SB_HDR() });
+  if (!res.ok) throw new Error('rank fetch failed');
+  return await res.json();
+}
+
+async function registerRushScore(nick, score) {
+  const cleanNick = nick.trim().slice(0, 12);
+  if (!cleanNick) throw new Error('닉네임을 입력해 주세요!');
+  const ownerId = getOwnerId();
+  store.set('mallang.nick', cleanNick);
+
+  // 기존 내 기록 확인
+  const checkRes = await fetch(`${SB_URL}/rest/v1/winter_snow_creations?kind=eq.mallang_rush&owner_id=eq.${encodeURIComponent(ownerId)}&select=id,scarf,nickname&order=scarf.desc&limit=5`, { headers: SB_HDR() });
+  const existing = checkRes.ok ? await checkRes.json() : [];
+  const prevBest = existing.length ? Math.max(...existing.map(r => Number(r.scarf) || 0)) : 0;
+
+  if (existing.length && prevBest > score) {
+    return { updated: false, keptBest: prevBest };
+  }
+
+  if (existing.length) {
+    await fetch(`${SB_URL}/rest/v1/winter_snow_creations?kind=eq.mallang_rush&owner_id=eq.${encodeURIComponent(ownerId)}`, {
+      method: 'DELETE',
+      headers: SB_HDR(),
+    }).catch(() => {});
+  }
+
+  const res = await fetch(`${SB_URL}/rest/v1/winter_snow_creations`, {
+    method: 'POST',
+    headers: { ...SB_HDR(), 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({
+      id: `mallang_rush_${ownerId}_${Date.now()}`,
+      kind: 'mallang_rush',
+      x: 0, z: 0, rot: 0,
+      scarf: Math.round(score),
+      nickname: cleanNick,
+      species: 'mallang',
+      owner_id: ownerId,
+    }),
+  });
+  if (!res.ok) throw new Error('등록에 실패했어요. 잠시 후 다시 해봐요!');
+  return { updated: true, score };
+}
+
+async function openRankingModal() {
+  const ov = $('#overlay'), card = $('#card');
+  const myOwner = getOwnerId();
+  card.innerHTML = `
+    <h2>🏆 연타 랭킹 TOP 30</h2>
+    <p>15초 동안 가장 많이 누른 순위!</p>
+    <div class="rank-list" id="rankList"><div class="rank-empty">불러오는 중…</div></div>
+    <div class="row">
+      <button id="rankClose">닫기</button>
+      <button class="primary" id="rankChallenge">⚡ 도전하기</button>
+    </div>`;
+  ov.classList.add('on');
+  contacts.clear();
+  $('#rankClose').onclick = () => { ov.classList.remove('on'); };
+  $('#rankChallenge').onclick = () => { ov.classList.remove('on'); setMode('rush'); };
+  try {
+    const rows = await fetchRushRanking(30);
+    const listEl = $('#rankList');
+    if (!listEl) return;
+    if (!rows.length) {
+      listEl.innerHTML = '<div class="rank-empty">아직 등록된 기록이 없어요!<br>첫 번째 1등에 도전해 보세요 👆</div>';
+      return;
+    }
+    listEl.innerHTML = rows.map((r, i) => {
+      const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}`;
+      const isMe = r.owner_id === myOwner ? ' me' : '';
+      return `<div class="rank-row${isMe}"><span class="rank-pos">${medal}</span><span class="rank-name">${escHtml(r.nickname || '익명')}</span><span class="rank-score">${Number(r.scarf) || 0}회</span></div>`;
+    }).join('');
+  } catch (e) {
+    const listEl = $('#rankList');
+    if (listEl) listEl.innerHTML = '<div class="rank-empty">랭킹을 불러오지 못했어요 🥲</div>';
+  }
+}
+
+$('#rankBtn').addEventListener('click', () => {
+  if (S.rush.on) return;
+  openRankingModal();
+});
+
 function endRush() {
   const ov = $('#overlay'), card = $('#card');
   S.rush.on = false; S.rush.live = false;
@@ -1048,12 +1181,19 @@ function endRush() {
   Sound.play('burst', 1, 0.75);
   spawnHeart(BX + S_ / 2, BY + S_ * 0.4, 12);
   const comment = getRushComment(score);
+  const savedNick = store.get('mallang.nick', '');
   card.innerHTML = `
     <h2>${best ? '🏆 신기록!' : '⏱ 끝!'}</h2>
     <div class="big">${score}<i>회</i></div>
-    <p>${comment}<br>최고 기록 ${S.bestRush}회</p>
+    <p>${comment}<br>내 최고 기록 ${S.bestRush}회</p>
+    <div class="nick-box">
+      <input id="rushNick" type="text" maxlength="12" placeholder="닉네임 (최대 12자)" value="${escHtml(savedNick)}">
+      <button id="rushSave">랭킹 등록</button>
+    </div>
+    <div class="rank-msg" id="rushMsg"></div>
     <div class="row">
       <button id="rushClose">닫기</button>
+      <button id="rushBoard">🏆 순위</button>
       <button class="primary" id="rushAgain">한 번 더</button>
     </div>`;
   ov.classList.add('on');
@@ -1062,6 +1202,26 @@ function endRush() {
     : score >= 35 ? fromBag('rushGood', LINES.rushGood)
     : fromBag('rushLow', LINES.rushLow);
   say(rushBubble, 2600);
+  $('#rushSave').onclick = async () => {
+    const btn = $('#rushSave'), msg = $('#rushMsg'), inp = $('#rushNick');
+    const nick = inp ? inp.value.trim() : '';
+    if (!nick) { msg.textContent = '닉네임을 입력해 주세요!'; inp && inp.focus(); return; }
+    btn.disabled = true; btn.textContent = '등록 중…';
+    try {
+      const r = await registerRushScore(nick, score);
+      if (r.updated) {
+        msg.textContent = `✅ ${nick} (${score}회) 랭킹 등록 완료!`;
+        btn.textContent = '등록됨';
+      } else {
+        msg.textContent = `내 최고 기록(${r.keptBest}회)이 이미 등록되어 있어요!`;
+        btn.textContent = '완료';
+      }
+    } catch (err) {
+      msg.textContent = err.message || '등록 실패';
+      btn.disabled = false; btn.textContent = '랭킹 등록';
+    }
+  };
+  $('#rushBoard').onclick = () => { openRankingModal(); };
   $('#rushClose').onclick = () => { ov.classList.remove('on'); setMode('squish'); };
   $('#rushAgain').onclick = () => { ov.classList.remove('on'); startRush(); };
 }
