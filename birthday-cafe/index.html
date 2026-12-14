@@ -2735,17 +2735,58 @@ body.in-game #page-home{display:none}
       /* 작성자가 정한 비밀번호로만 삭제 (관리자 마스터 비밀번호 없음) */
       if(!n.pw){ delMsg.textContent = '지울 수 없는 쪽지예요'; return; }
       if(hash(v) !== n.pw){ delMsg.textContent = '비밀번호가 달라요'; delPw.value = ''; delPw.focus(); return; }
+      const delTargetId = n.id;
       state.notes.splice(idx, 1);
       write();
       closeDelete();
       render(false);
       toast('쪽지를 지웠어요');
+      if(String(delTargetId).startsWith('bcn_')){
+        fetch(SB_URL + '/rest/v1/winter_snow_creations?id=eq.' + encodeURIComponent(delTargetId), {
+          method: 'DELETE',
+          headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+        }).catch(()=>{});
+      }
+    }
+
+    async function syncNotesRemote(pop){
+      try{
+        ensure();
+        const r = await fetch(SB_URL + '/rest/v1/winter_snow_creations?kind=eq.bday_cafe_note&select=id,nickname,species,owner_id,created_at&order=created_at.asc&limit=500', {
+          headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }, cache: 'no-store'
+        });
+        const rows = await r.json();
+        if(!Array.isArray(rows)) return;
+        const remoteNotes = rows.filter(x => x && x.species).map(x => ({
+          id: x.id,
+          name: (x.nickname || '후배').slice(0,10),
+          text: String(x.species).slice(0, MAX),
+          at: x.created_at ? Date.parse(x.created_at) : Date.now(),
+          pw: x.owner_id || ''
+        }));
+        const remoteIds = new Set(remoteNotes.map(n => n.id));
+        const localOnly = (state.notes || []).filter(n => !String(n.id).startsWith('bcn_') && !remoteIds.has(n.id));
+        for(const ln of localOnly){
+          const nid = 'bcn_' + (ln.at || Date.now()).toString(36) + '_' + Math.random().toString(36).slice(2,7);
+          ln.id = nid;
+          remoteNotes.push(ln);
+          fetch(SB_URL + '/rest/v1/winter_snow_creations', {
+            method: 'POST',
+            headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: nid, kind: 'bday_cafe_note', x: 0, z: 0, rot: 0, scarf: 0, nickname: ln.name || '후배', species: ln.text, owner_id: ln.pw || '' })
+          }).catch(()=>{});
+        }
+        state.notes = remoteNotes;
+        write();
+        render(!!pop);
+      }catch(e){}
     }
 
     function open(){
       ensure();
       nameEl.value = state.name;
       render(false);
+      syncNotesRemote(false);
       updLen();
       lastFocus = document.activeElement;
       wrap.hidden = false;
@@ -2783,7 +2824,9 @@ body.in-game #page-home{display:none}
       if(!text){ toast('선배에게 남길 한마디를 적어 주세요'); textEl.focus(); return; }
       if(!isPw(pw)){ toast('숫자 4자리만 넣어 주세요'); pwEl.focus(); return; }
       state.name = name;
-      state.notes.push({id:'n' + Date.now(), name, text: text.slice(0, MAX), at: Date.now(), pw: hash(pw)});
+      const nid = 'bcn_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7);
+      const item = {id: nid, name, text: text.slice(0, MAX), at: Date.now(), pw: hash(pw)};
+      state.notes.push(item);
       write();
       textEl.value = '';
       pwEl.value = '';
@@ -2791,6 +2834,11 @@ body.in-game #page-home{display:none}
       sendBtn.blur();
       render(true);
       toast('쪽지를 붙였어요');
+      fetch(SB_URL + '/rest/v1/winter_snow_creations', {
+        method: 'POST',
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: nid, kind: 'bday_cafe_note', x: 0, z: 0, rot: 0, scarf: 0, nickname: name, species: item.text, owner_id: item.pw })
+      }).catch(()=>{});
       const last = notesEl.lastElementChild;
       if(last) setTimeout(() => last.scrollIntoView({block:'nearest', behavior:'smooth'}), 80);
     });
@@ -2801,13 +2849,14 @@ body.in-game #page-home{display:none}
       close();
     });
 
-    /* 카드에 쪽지 수 표시 (처음엔 0장) */
+    /* 카드에 쪽지 수 표시 + 서버 동기화 */
     try{
       const saved = read();
       const n = saved ? saved.notes.length : 0;
       if(teaser) teaser.textContent = '쪽지 ' + n + '장';
       if(cntEl) cntEl.textContent = '쪽지 ' + n + '장';
     }catch(e){}
+    syncNotesRemote(false);
   })();
 
   /* init */
