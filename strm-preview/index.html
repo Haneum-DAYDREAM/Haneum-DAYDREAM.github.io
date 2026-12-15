@@ -446,6 +446,15 @@
       return Math.floor(s / 86400) + '일 전';
     }
 
+    function formatKST(iso) {
+      const d = new Date(new Date(iso).getTime() + 9 * 3600000);
+      const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const dd = String(d.getUTCDate()).padStart(2, '0');
+      const hh = String(d.getUTCHours()).padStart(2, '0');
+      const mi = String(d.getUTCMinutes()).padStart(2, '0');
+      return `최근 업데이트 : ${mm}/${dd} ${hh}:${mi}`;
+    }
+
     async function loadStandings() {
       try {
         const res = await fetch(`${SB_URL}/rest/v1/winter_snow_creations?kind=eq.${STATUS_KIND}&order=created_at.desc&limit=1&select=nickname,species,created_at`, {
@@ -459,7 +468,7 @@
         if (data.votes) $('#st-votes').textContent = data.votes;
         if (data.gap) $('#st-gap').textContent = data.gap;
         if (data.note) $('#st-note').textContent = data.note;
-        $('#st-updated').textContent = relTime(rows[0].created_at) + ' 갱신';
+        $('#st-updated').textContent = `(${formatKST(rows[0].created_at)})`;
         $('#standings-badge').textContent = '실시간 집계중';
         $('#standings-badge').classList.add('solid');
       } catch (e) {}
