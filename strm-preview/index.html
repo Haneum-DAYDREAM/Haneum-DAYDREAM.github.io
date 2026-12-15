@@ -142,7 +142,7 @@
     }
 
     /* Live Standings */
-    .live-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .live-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
     .live-cell {
       background: #ffffff; border: 1.5px solid var(--black);
       border-radius: 8px; padding: 13px 8px; text-align: center;
@@ -316,22 +316,17 @@
           <div class="live-lbl">득표수 / 득표율</div>
           <div class="live-val" id="st-votes">-</div>
         </div>
-        <div class="live-cell">
-          <div class="live-lbl">앞순위 표차</div>
-          <div class="live-val" id="st-gap">-</div>
-        </div>
       </div>
       <div class="live-note">
-        <span id="st-note">12/18(금) 투표 시작 시 Mnet Plus 실시간 순위와 표차가 반영됩니다.</span>
+        <span id="st-note">12/18(금) 투표 시작 시 Mnet Plus 실시간 순위가 반영됩니다.</span>
         <span class="live-updated" id="st-updated">(최근 업데이트 : 오픈 대기)</span>
       </div>
 
       <div id="admin-box" class="admin-box">
         <div style="font-size:12px; font-weight:700; margin-bottom:8px;">관리자 실시간 현황 업데이트</div>
-        <div class="admin-grid">
+        <div class="admin-grid" style="grid-template-columns: 1fr 1fr;">
           <input id="adm-rank" class="inp" placeholder="순위 (예: 3위)" />
           <input id="adm-votes" class="inp" placeholder="득표 (예: 12,450표)" />
-          <input id="adm-gap" class="inp" placeholder="표차 (예: -320표)" />
         </div>
         <div class="input-row">
           <input id="adm-note" class="inp" placeholder="독려 한줄 공지" />
@@ -374,7 +369,6 @@
     <div class="card">
       <div class="card-head">
         <div class="card-title">𝕏 투표 인증 바로가기</div>
-        <span class="badge">음총 인용</span>
       </div>
       <div style="font-size:13px; color:var(--sub); margin-bottom:12px;">
         Mnet Plus 투표 완료 화면을 캡처한 뒤, 아래 버튼을 눌러 음원총공팀 트윗을 인용해 인증해 주세요!
@@ -388,7 +382,6 @@
     <div class="card">
       <div class="card-head">
         <div class="card-title">밤비즈 응원 한마디</div>
-        <span class="badge">LIVE</span>
       </div>
       <div class="input-row">
         <input id="inp-nick" class="inp" type="text" maxlength="16" placeholder="닉네임" style="max-width:115px;" />
@@ -493,7 +486,6 @@
         const data = JSON.parse(rows[0].species || '{}');
         if (data.rank) $('#st-rank').textContent = data.rank;
         if (data.votes) $('#st-votes').textContent = data.votes;
-        if (data.gap) $('#st-gap').textContent = data.gap;
         if (data.note) $('#st-note').textContent = data.note;
         $('#st-updated').textContent = `(${formatKST(rows[0].created_at)})`;
         $('#standings-badge').textContent = '실시간 집계중';
@@ -529,7 +521,6 @@
         const payload = {
           rank: ($('#adm-rank').value || '').trim() || '-',
           votes: ($('#adm-votes').value || '').trim() || '-',
-          gap: ($('#adm-gap').value || '').trim() || '-',
           note: ($('#adm-note').value || '').trim() || '실시간 투표 진행 중입니다!'
         };
         try {
