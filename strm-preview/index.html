@@ -195,11 +195,19 @@
     .att-day {
       border: 1px solid var(--card-border); border-radius: 12px;
       background: rgba(11, 15, 25, 0.6); padding: 10px 4px; text-align: center;
-      cursor: pointer; font-family: inherit; color: var(--text-sub);
+      font-family: inherit; color: var(--text-muted);
+      cursor: not-allowed; opacity: 0.55;
       transition: all 0.15s ease;
     }
-    .att-day:active { transform: scale(0.95); }
+    .att-day.today {
+      opacity: 1; cursor: pointer;
+      border-color: var(--sky);
+      background: rgba(14, 165, 233, 0.12);
+      color: #fff;
+    }
+    .att-day.today:active { transform: scale(0.96); }
     .att-day.checked {
+      opacity: 1; cursor: pointer;
       background: var(--grad-hero);
       border-color: rgba(56, 189, 248, 0.8);
       color: #ffffff;
@@ -506,26 +514,46 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Attendance Grid (12/18 ~ 12/30)
+    // Attendance Grid (12/18 ~ 12/30: 당일만 클릭 가능)
     const attDays = Array.from({length: 13}, (_, i) => `12/${18 + i}`);
-    const ATT_KEY = 'haneum_hma_att_v2';
+    const ATT_KEY = 'haneum_hma_att_v3';
     let attSet = new Set(JSON.parse(localStorage.getItem(ATT_KEY) || '[]'));
+
+    function getTodayLabelKST() {
+      const now = new Date(Date.now() + 9 * 3600000);
+      const m = now.getUTCMonth() + 1;
+      const d = now.getUTCDate();
+      return `${m}/${d}`;
+    }
 
     function renderAtt() {
       const grid = $('#att-grid');
+      const todayLabel = getTodayLabelKST();
       grid.innerHTML = attDays.map(d => {
         const on = attSet.has(d);
-        return `<button type="button" class="att-day ${on ? 'checked' : ''}" data-day="${d}">
-          <div class="att-d">${d}</div>
-          <div class="att-mark">${on ? '✓' : '·'}</div>
+        const isToday = (d === todayLabel);
+        const cls = on ? 'checked' : (isToday ? 'today' : '');
+        return `<button type="button" class="att-day ${cls}" data-day="${d}">
+          <div class="att-d">${d}${isToday ? ' (오늘)' : ''}</div>
+          <div class="att-mark">${on ? '✓' : (isToday ? '클릭' : '·')}</div>
         </button>`;
       }).join('');
       $('#att-count').textContent = `${attSet.size} / ${attDays.length}일 달성`;
       grid.querySelectorAll('.att-day').forEach(btn => {
         btn.addEventListener('click', () => {
           const d = btn.dataset.day;
-          if (attSet.has(d)) attSet.delete(d);
-          else { attSet.add(d); showToast(`${d} 투표 출석 완료! 🩵`); }
+          const isToday = (d === todayLabel);
+          if (!isToday && !attSet.has(d)) {
+            showToast('출석체크는 당일에만 누를 수 있어요!');
+            return;
+          }
+          if (attSet.has(d)) {
+            attSet.delete(d);
+            showToast(`${d} 출석이 취소되었어요`);
+          } else {
+            attSet.add(d);
+            showToast(`🎉 ${d} 오늘 투표 출석 완료!`);
+          }
           localStorage.setItem(ATT_KEY, JSON.stringify([...attSet]));
           renderAtt();
         });
