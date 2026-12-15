@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>장한음 음원총공팀 · HMA 2026</title>
+  <meta name="description" content="장한음(@haneum_strm) HMA 2026 투표 현황 · 출석체크 · 투표 인증" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f8;
+      --border: #e4e4e7;
+      --border-strong: #111111;
+      --black: #111111;
+      --text: #111111;
+      --sub: #3f3f46;
+      --muted: #71717a;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: #fafafa;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(0, 0, 0, 0.035) 0%, transparent 55%),
+        radial-gradient(rgba(0, 0, 0, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 20px 20px;
+      color: var(--text);
+      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 500px; margin: 0 auto; padding: 20px 16px 72px; }
+
+    /* Header */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 16px; border-bottom: 2px solid var(--black);
+      margin-bottom: 18px;
+    }
+    .brand-title { font-size: 19px; font-weight: 900; color: var(--black); }
+    .brand-sub { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .top-links { display: flex; gap: 6px; }
+    .pill-btn {
+      font-size: 12.5px; font-weight: 700;
+      padding: 7px 12px; border-radius: 6px;
+      background: var(--bg); border: 1px solid var(--border-strong);
+      color: var(--black);
+    }
+
+    /* Main Tabs */
+    .main-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-bottom: 16px;
+    }
+    .main-tab {
+      border-radius: 8px; padding: 12px 10px;
+      font-family: inherit; font-size: 14.5px; font-weight: 900;
+      text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .main-tab.active {
+      background: var(--black); color: #fff;
+      border: 1.5px solid var(--black);
+      cursor: default;
+    }
+    .main-tab.disabled {
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border);
+      opacity: 0.65; cursor: not-allowed;
+      pointer-events: none;
+    }
+    .tab-sub {
+      font-size: 10.5px; font-weight: 700;
+      padding: 2px 6px; border-radius: 4px;
+      background: #e4e4e7; color: #52525b;
+    }
+
+    /* Card */
+    .card {
+      background: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .card.dark-border { border: 1.5px solid var(--black); }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; gap: 8px;
+    }
+    .card-title { font-size: 16px; font-weight: 900; color: var(--black); }
+    .badge {
+      font-size: 11.5px; font-weight: 700;
+      padding: 4px 9px; border-radius: 4px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); white-space: nowrap;
+    }
+    .badge.solid { background: var(--black); color: #fff; border-color: var(--black); }
+
+    /* Hero */
+    .hero-poster-wrap {
+      width: 100%; border-radius: 8px; overflow: hidden;
+      margin-bottom: 14px; border: 1px solid var(--border);
+    }
+    .hero-poster { width: 100%; height: auto; display: block; }
+    .award-name { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+    .award-cat { font-size: 22px; font-weight: 900; margin: 4px 0; color: var(--black); }
+    .award-desc { font-size: 13.5px; color: var(--sub); font-weight: 500; }
+
+    .countdown-box {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin: 14px 0;
+    }
+    .cd-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 11px 4px; text-align: center;
+    }
+    .cd-num {
+      font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums;
+      line-height: 1.1; color: var(--black);
+    }
+    .cd-lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-top: 3px; }
+
+    .cta-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .btn-black {
+      border: 1px solid var(--black); border-radius: 8px; padding: 13px 16px;
+      background: var(--black); color: #fff;
+      font-family: inherit; font-size: 14.5px; font-weight: 700;
+      text-align: center; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-outline {
+      border: 1px solid var(--border-strong); border-radius: 8px; padding: 13px 14px;
+      background: #fff; color: var(--text);
+      font-family: inherit; font-size: 13.5px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+
+    /* Live Standings */
+    .live-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+    .live-cell {
+      background: #ffffff; border: 1.5px solid var(--black);
+      border-radius: 8px; padding: 13px 8px; text-align: center;
+    }
+    .live-cell.primary { background: var(--black); color: #ffffff; }
+    .live-cell.primary .live-lbl { color: #d4d4d8; }
+    .live-cell.primary .live-val { color: #ffffff; }
+    .live-lbl { font-size: 11.5px; color: var(--sub); font-weight: 700; }
+    .live-val { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; margin-top: 4px; color: var(--black); }
+    .live-note {
+      background: var(--surface); border-left: 3px solid var(--black);
+      padding: 11px 12px; font-size: 13px; color: var(--sub); font-weight: 500;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .live-updated { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    /* Attendance */
+    .att-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+      margin-bottom: 10px;
+    }
+    .att-day {
+      border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface); padding: 9px 4px; text-align: center;
+      font-family: inherit; color: var(--muted);
+      cursor: not-allowed; opacity: 0.6;
+    }
+    .att-day.today {
+      opacity: 1; cursor: pointer;
+      background: #fff; border: 1.5px solid var(--black); color: var(--black);
+    }
+    .att-day.checked {
+      opacity: 1; cursor: pointer;
+      background: var(--black); color: #fff; border-color: var(--black);
+    }
+    .att-d { font-size: 12px; font-weight: 700; }
+    .att-mark { font-size: 14px; font-weight: 900; margin-top: 2px; }
+
+    .input-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .inp {
+      width: 100%; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); font-family: inherit; font-size: 13.5px;
+      padding: 11px 12px; outline: none;
+    }
+    .inp:focus { border-color: var(--black); background: #fff; }
+
+    .timeline {
+      position: relative;
+      display: flex; flex-direction: column; gap: 10px;
+      padding-left: 22px;
+    }
+    .timeline::before {
+      content: ''; position: absolute;
+      left: 6px; top: 20px; bottom: 20px;
+      width: 2px; background: var(--border);
+    }
+    .tl-row {
+      position: relative;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 13px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .tl-row::before {
+      content: ''; position: absolute;
+      left: -21px; top: 50%; transform: translateY(-50%);
+      width: 12px; height: 12px; border-radius: 50%;
+      box-sizing: border-box;
+      background: #fff; border: 2px solid var(--muted);
+      z-index: 1;
+    }
+    .tl-row.highlight { background: var(--black); border: 1.5px solid var(--black); color: #fff; }
+    .tl-row.highlight::before {
+      background: var(--black); border: 2px solid var(--black);
+      box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.15);
+    }
+    .tl-row.highlight .tl-title { color: #fff; }
+    .tl-row.highlight .tl-date { color: #d4d4d8; }
+    .tl-row.highlight .badge.solid { background: #fff; color: var(--black); border-color: #fff; }
+    .tl-title { font-size: 14px; font-weight: 700; color: var(--black); }
+    .tl-date { font-size: 12.5px; color: var(--sub); margin-top: 2px; }
+
+    .feed-list { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; }
+    .feed-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 13.5px;
+    }
+    .feed-nick { font-weight: 700; font-size: 12.5px; color: var(--black); }
+    .feed-msg { color: var(--sub); font-size: 13px; margin-top: 2px; word-break: break-word; }
+    .feed-time { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+    .admin-box {
+      display: none; margin-top: 12px; padding: 12px;
+      border: 1px dashed var(--black); border-radius: 8px; background: var(--surface);
+    }
+    .admin-box.show { display: block; }
+    .admin-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--black); color: #fff; font-weight: 700; font-size: 13px;
+      padding: 10px 18px; border-radius: 6px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+    .footer {
+      text-align: center; font-size: 10.5px; color: var(--muted);
+      margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--border);
+    }
+    .footer a { display: inline-block; padding: 4px 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="brand-title">장한음 음원총공팀</div>
+        <div class="brand-sub">@haneum_strm</div>
+      </div>
+      <div class="top-links">
+        <a class="pill-btn" href="https://x.com/haneum_strm" target="_blank" rel="noopener" aria-label="X 계정">𝕏</a>
+      </div>
+    </header>
+
+    <nav class="main-tabs" aria-label="메인 메뉴">
+      <div class="main-tab active">투표</div>
+      <div class="main-tab disabled" aria-disabled="true">음원 <span class="tab-sub">준비중</span></div>
+    </nav>
+
+    <!-- Hero Vote -->
+    <div class="card dark-border">
+      <div class="hero-poster-wrap">
+        <img class="hero-poster" src="./hma2026_post_generation.jpg" alt="HMA 2026 포스트 제너레이션 장한음 후보 공지" />
+      </div>
+      <div class="card-head">
+        <div class="award-name">HANTEO MUSIC AWARDS 2026</div>
+        <div id="hma-status-chip" class="badge solid">오픈 대기</div>
+      </div>
+      <h1 class="award-cat">포스트 제너레이션 부문</h1>
+      <div class="award-desc" id="hma-phase-desc">
+        Round 1 오픈까지 남은 시간 (12/18 00:00 ~ 12/30 KST)
+      </div>
+      <div class="countdown-box">
+        <div class="cd-cell"><div class="cd-num" id="cd-d">00</div><div class="cd-lbl">DAYS</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cd-h">00</div><div class="cd-lbl">HOURS</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cd-m">00</div><div class="cd-lbl">MIN</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">SEC</div></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn-black" href="https://mnetplus.onelink.me/TRa8/34phe41z" target="_blank" rel="noopener">
+          Mnet Plus 투표하러 가기
+        </a>
+        <a class="btn-outline" href="https://x.com/hanteo_hmas/status/2132377293712658437" target="_blank" rel="noopener">
+          공지 원문
+        </a>
+      </div>
+    </div>
+
+    <!-- Live Standings -->
+    <div class="card dark-border">
+      <div class="card-head">
+        <div class="card-title">투표 현황</div>
+        <span class="badge solid" id="standings-badge">12/18 오픈 후 집계</span>
+      </div>
+      <div class="live-grid">
+        <div class="live-cell primary">
+          <div class="live-lbl">현재 순위</div>
+          <div class="live-val" id="st-rank">-</div>
+        </div>
+        <div class="live-cell">
+          <div class="live-lbl">득표수 / 득표율</div>
+          <div class="live-val" id="st-votes">-</div>
+        </div>
+      </div>
+      <div class="live-note">
+        <span id="st-note">12/18(금) 투표 시작 시 Mnet Plus 실시간 순위가 반영됩니다.</span>
+        <span class="live-updated" id="st-updated">(최근 업데이트 : 오픈 대기)</span>
+      </div>
+
+      <div id="admin-box" class="admin-box">
+        <div style="font-size:12px; font-weight:700; margin-bottom:8px;">관리자 실시간 현황 업데이트</div>
+        <div class="admin-grid" style="grid-template-columns: 1fr 1fr;">
+          <input id="adm-rank" class="inp" placeholder="순위 (예: 3위)" />
+          <input id="adm-votes" class="inp" placeholder="득표 (예: 12,450표)" />
+        </div>
+        <div class="input-row">
+          <input id="adm-note" class="inp" placeholder="독려 한줄 공지" />
+        </div>
+        <button id="btn-adm-save" class="btn-black" style="width:100%; padding:10px;">현황 반영</button>
+      </div>
+    </div>
+
+    <!-- Schedule -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">투표 전체 일정</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-row highlight">
+          <div>
+            <div class="tl-title">Round 1 (1차 예선 투표)</div>
+            <div class="tl-date">2026.12.18(금) ~ 12.30(수) KST</div>
+          </div>
+          <div class="badge solid">D-3</div>
+        </div>
+        <div class="tl-row">
+          <div>
+            <div class="tl-title">FINAL (결선 투표)</div>
+            <div class="tl-date">2026.12.31(목) ~ 2027.01.14(목) KST</div>
+          </div>
+          <div class="badge">예정</div>
+        </div>
+        <div class="tl-row">
+          <div>
+            <div class="tl-title">한터뮤직어워즈 2026 본식</div>
+            <div class="tl-date">2027.01.29(금) · KINTEX 제1전시장 1홀</div>
+          </div>
+          <div class="badge">시상식</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- X Quote Verification -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">𝕏 투표 인증 바로가기</div>
+      </div>
+      <div style="font-size:13px; color:var(--sub); margin-bottom:12px;">
+        Mnet Plus 투표 완료 화면을 캡처한 뒤, 아래 버튼을 눌러 음원총공팀 트윗을 인용해 인증해 주세요!
+      </div>
+      <button id="btn-quote-tweet" class="btn-black" style="width:100%;">
+        𝕏 음총 트윗 인용하러 가기
+      </button>
+    </div>
+
+    <!-- Simple Encouragement Board -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">밤비즈 응원 한마디</div>
+      </div>
+      <div class="input-row">
+        <input id="inp-nick" class="inp" type="text" maxlength="16" placeholder="닉네임" style="max-width:115px;" />
+        <input id="inp-msg" class="inp" type="text" maxlength="60" placeholder="투표 완료 / 응원 한마디" />
+      </div>
+      <button id="btn-submit-vote" class="btn-black" style="width:100%; margin-bottom:12px;">
+        응원 남기기
+      </button>
+      <div id="feed-list" class="feed-list">
+        <div style="font-size:12.5px; color:var(--muted); text-align:center; padding:14px 0;">불러오는 중...</div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <a href="https://x.com/haneum_strm" target="_blank" rel="noopener">장한음 음원총공팀 · 𝕏 (@haneum_strm)</a>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const SB_URL = 'https://poqisxptpkuurzfhsalm.supabase.co';
+    const SB_KEY = 'sb_publishable_1gnmXLFyKYTOwN3MdLoNzg_UYQqrilo';
+    const FEED_KIND = 'strm_vote';
+    const STATUS_KIND = 'strm_status';
+    const $ = (s) => document.querySelector(s);
+    const isAdmin = new URLSearchParams(location.search).get('admin') === '1';
+    if (isAdmin) $('#admin-box').classList.add('show');
+
+    function showToast(msg) {
+      const t = $('#toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const r1Start = new Date('2026-12-18T00:00:00+09:00').getTime();
+      const r1End   = new Date('2026-12-30T23:59:59+09:00').getTime();
+      const finEnd  = new Date('2027-01-14T23:59:59+09:00').getTime();
+
+      let target = r1Start;
+      if (now < r1Start) {
+        $('#hma-status-chip').textContent = '오픈 대기';
+        $('#hma-phase-desc').textContent = 'Round 1 오픈까지 남은 시간 (12/18 00:00 ~ 12/30 KST)';
+      } else if (now <= r1End) {
+        target = r1End;
+        $('#hma-status-chip').textContent = 'Round 1 진행중';
+        $('#hma-phase-desc').textContent = 'Round 1 마감까지 남은 시간 (~ 12/30 23:59 KST)';
+      } else if (now <= finEnd) {
+        target = finEnd;
+        $('#hma-status-chip').textContent = 'FINAL 진행중';
+        $('#hma-phase-desc').textContent = 'FINAL 결선 마감까지 남은 시간 (~ 1/14 23:59 KST)';
+      } else {
+        $('#hma-status-chip').textContent = '투표 마감';
+        ['d','h','m','s'].forEach(k => $('#cd-' + k).textContent = '00');
+        return;
+      }
+      const diff = Math.max(0, target - now);
+      $('#cd-d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      $('#cd-h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      $('#cd-m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      $('#cd-s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    $('#btn-quote-tweet').addEventListener('click', () => {
+      const url = `https://twitter.com/intent/tweet?url=${encodeURIComponent('https://x.com/haneum_strm/status/2122260890057916749')}`;
+      window.open(url, '_blank');
+    });
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    function relTime(iso) {
+      const s = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+      if (s < 60) return '방금 전';
+      if (s < 3600) return Math.floor(s / 60) + '분 전';
+      if (s < 86400) return Math.floor(s / 3600) + '시간 전';
+      return Math.floor(s / 86400) + '일 전';
+    }
+
+    function formatKST(iso) {
+      const d = new Date(new Date(iso).getTime() + 9 * 3600000);
+      const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const dd = String(d.getUTCDate()).padStart(2, '0');
+      const hh = String(d.getUTCHours()).padStart(2, '0');
+      const mi = String(d.getUTCMinutes()).padStart(2, '0');
+      return `최근 업데이트 : ${mm}/${dd} ${hh}:${mi}`;
+    }
+
+    async function loadStandings() {
+      try {
+        const res = await fetch(`${SB_URL}/rest/v1/winter_snow_creations?kind=eq.${STATUS_KIND}&order=created_at.desc&limit=1&select=nickname,species,created_at`, {
+          headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (!rows.length) return;
+        const data = JSON.parse(rows[0].species || '{}');
+        if (data.rank) $('#st-rank').textContent = data.rank;
+        if (data.votes) $('#st-votes').textContent = data.votes;
+        if (data.note) $('#st-note').textContent = data.note;
+        $('#st-updated').textContent = `(${formatKST(rows[0].created_at)})`;
+        $('#standings-badge').textContent = '실시간 집계중';
+        $('#standings-badge').classList.add('solid');
+      } catch (e) {}
+    }
+
+    async function loadFeed() {
+      try {
+        const res = await fetch(`${SB_URL}/rest/v1/winter_snow_creations?kind=eq.${FEED_KIND}&order=created_at.desc&limit=30&select=id,nickname,species,created_at`, {
+          headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        const feed = $('#feed-list');
+        if (!rows.length) {
+          feed.innerHTML = '<div style="font-size:12.5px; color:var(--muted); text-align:center; padding:14px 0;">첫 응원 한마디를 남겨주세요!</div>';
+          return;
+        }
+        feed.innerHTML = rows.map(r => `
+          <div class="feed-item">
+            <div>
+              <div class="feed-nick">${esc(r.nickname || '밤비즈')}</div>
+              <div class="feed-msg">${esc(r.species || '한음이 응원해요!')}</div>
+            </div>
+            <div class="feed-time">${relTime(r.created_at)}</div>
+          </div>`).join('');
+      } catch (e) {}
+    }
+
+    if (isAdmin) {
+      $('#btn-adm-save').addEventListener('click', async () => {
+        const payload = {
+          rank: ($('#adm-rank').value || '').trim() || '-',
+          votes: ($('#adm-votes').value || '').trim() || '-',
+          note: ($('#adm-note').value || '').trim() || '실시간 투표 진행 중입니다!'
+        };
+        try {
+          const res = await fetch(`${SB_URL}/rest/v1/winter_snow_creations`, {
+            method: 'POST',
+            headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+            body: JSON.stringify({ id: 'strmst_' + Date.now().toString(36), kind: STATUS_KIND, nickname: 'admin', species: JSON.stringify(payload), x: 0, z: 0, rot: 0, scarf: 0, owner_id: 'strm_admin' })
+          });
+          if (!res.ok) throw new Error(res.status);
+          showToast('실시간 현황 반영 완료!');
+          await loadStandings();
+        } catch (e) { showToast('반영 실패'); }
+      });
+    }
+
+    $('#btn-submit-vote').addEventListener('click', async () => {
+      const btn = $('#btn-submit-vote');
+      const nick = ($('#inp-nick').value || '').trim() || '밤비즈';
+      const msg = ($('#inp-msg').value || '').trim() || '한음이 투표 완료!';
+      btn.disabled = true;
+      try {
+        const res = await fetch(`${SB_URL}/rest/v1/winter_snow_creations`, {
+          method: 'POST',
+          headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ id: 'strm_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind: FEED_KIND, nickname: nick, species: msg, x: 0, z: 0, rot: 0, scarf: 0, owner_id: 'strm_web' })
+        });
+        if (!res.ok) throw new Error(res.status);
+        $('#inp-msg').value = '';
+        showToast('응원 등록 완료!');
+        await loadFeed();
+      } catch (e) { showToast('잠시 후 다시 시도해 주세요'); }
+      finally { btn.disabled = false; }
+    });
+
+    loadStandings();
+    loadFeed();
+    setInterval(() => { loadStandings(); loadFeed(); }, 10000);
+  </script>
+</body>
+</html>
