@@ -265,7 +265,7 @@
         <div class="cd-cell"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">SEC</div></div>
       </div>
       <div class="cta-row">
-        <a class="btn-black" href="https://mnetplus.onelink.me/TRa8/34phe41z" target="_blank" rel="noopener">
+        <a class="btn-black" href="https://mnetplus.onelink.me/TRa8/t9zck1c1?custom_link_value=vote%2Fv2%2F6a60039ca64780025357ebb0%3Furl_fallback_type%3Dupdate" target="_blank" rel="noopener">
           Mnet Plus 투표하러 가기
         </a>
         <a class="btn-outline" href="https://x.com/hanteo_hmas/status/2132377293712658437" target="_blank" rel="noopener">
@@ -500,7 +500,7 @@
           const res = await fetch(`${SB_URL}/rest/v1/winter_snow_creations`, {
             method: 'POST',
             headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-            body: JSON.stringify({ kind: STATUS_KIND, nickname: 'admin', species: JSON.stringify(payload), x: 0, y: 0, z: 0, owner_id: 'strm_admin' })
+            body: JSON.stringify({ id: 'strmst_' + Date.now().toString(36), kind: STATUS_KIND, nickname: 'admin', species: JSON.stringify(payload), x: 0, z: 0, rot: 0, scarf: 0, owner_id: 'strm_admin' })
           });
           if (!res.ok) throw new Error(res.status);
           showToast('실시간 현황 반영 완료!');
@@ -518,7 +518,7 @@
         const res = await fetch(`${SB_URL}/rest/v1/winter_snow_creations`, {
           method: 'POST',
           headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify({ kind: FEED_KIND, nickname: nick, species: msg, x: 1, y: 0, z: 0, owner_id: 'strm_web' })
+          body: JSON.stringify({ id: 'strm_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind: FEED_KIND, nickname: nick, species: msg, x: 0, z: 0, rot: 0, scarf: 0, owner_id: 'strm_web' })
         });
         if (!res.ok) throw new Error(res.status);
         $('#inp-msg').value = '';
