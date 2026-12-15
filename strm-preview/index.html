@@ -390,19 +390,11 @@
       </div>
       <div class="tweet-box">
         <div class="tweet-guide">
-          Mnet Plus 투표 완료 화면을 캡처한 뒤, 아래 버튼을 눌러 음총글 인용 트윗으로 화력을 보태주세요!
+          Mnet Plus 투표 완료 화면을 캡처한 뒤, 아래 버튼을 눌러 음원총공팀 트윗을 인용해 인증해 주세요!
         </div>
-        <div class="tweet-tag-preview" id="tweet-tags">
-          @haneum_strm #장한음 #JANGHANEUM #HMA2026 #한터뮤직어워즈 #포스트제너레이션
-        </div>
-        <div class="tweet-btn-grid">
-          <button id="btn-quote-tweet" class="btn-main">
-            𝕏 인용 트윗 작성
-          </button>
-          <button id="btn-copy-tags" class="btn-sub">
-            해시태그 복사
-          </button>
-        </div>
+        <button id="btn-quote-tweet" class="btn-main" style="width:100%;">
+          𝕏 음총 트윗 인용하러 가기
+        </button>
       </div>
     </div>
 
@@ -542,15 +534,9 @@
     }
     renderAtt();
 
-    // Tweet Quote Actions
-    const TAGS = '@haneum_strm #장한음 #JANGHANEUM #HMA2026 #한터뮤직어워즈 #포스트제너레이션';
-    $('#btn-copy-tags').addEventListener('click', async () => {
-      await navigator.clipboard.writeText(TAGS).catch(() => {});
-      showToast('해시태그 복사 완료!');
-    });
+    // Tweet Quote Action (해시태그 없이 음총 원문 인용 URL)
     $('#btn-quote-tweet').addEventListener('click', () => {
-      const text = `HMA 2026 포스트 제너레이션 투표 완료! 🗳️\n${TAGS}\nhttps://x.com/haneum_strm`;
-      const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+      const url = `https://twitter.com/intent/tweet?url=${encodeURIComponent('https://x.com/haneum_strm')}`;
       window.open(url, '_blank');
     });
 
