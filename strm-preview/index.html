@@ -144,17 +144,20 @@
     /* Live Standings */
     .live-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .live-cell {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 8px; padding: 12px 8px; text-align: center;
+      background: #ffffff; border: 1.5px solid var(--black);
+      border-radius: 8px; padding: 13px 8px; text-align: center;
     }
-    .live-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; }
-    .live-val { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; margin-top: 4px; color: var(--black); }
+    .live-cell.primary { background: var(--black); color: #ffffff; }
+    .live-cell.primary .live-lbl { color: #d4d4d8; }
+    .live-cell.primary .live-val { color: #ffffff; }
+    .live-lbl { font-size: 11.5px; color: var(--sub); font-weight: 700; }
+    .live-val { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; margin-top: 4px; color: var(--black); }
     .live-note {
       background: var(--surface); border-left: 3px solid var(--black);
       padding: 11px 12px; font-size: 13px; color: var(--sub); font-weight: 500;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      display: flex; flex-direction: column; gap: 4px;
     }
-    .live-updated { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+    .live-updated { font-size: 11.5px; color: var(--muted); font-weight: 600; }
 
     /* Attendance */
     .att-grid {
@@ -275,13 +278,13 @@
     </div>
 
     <!-- Live Standings -->
-    <div class="card">
+    <div class="card dark-border">
       <div class="card-head">
         <div class="card-title">실시간 투표 현황</div>
-        <span class="badge" id="standings-badge">12/18 오픈 후 집계</span>
+        <span class="badge solid" id="standings-badge">12/18 오픈 후 집계</span>
       </div>
       <div class="live-grid">
-        <div class="live-cell">
+        <div class="live-cell primary">
           <div class="live-lbl">현재 순위</div>
           <div class="live-val" id="st-rank">-</div>
         </div>
