@@ -190,13 +190,34 @@
     }
     .inp:focus { border-color: var(--black); background: #fff; }
 
-    .timeline { display: flex; flex-direction: column; gap: 8px; }
+    .timeline {
+      position: relative;
+      display: flex; flex-direction: column; gap: 10px;
+      padding-left: 20px;
+    }
+    .timeline::before {
+      content: ''; position: absolute;
+      left: 5px; top: 18px; bottom: 18px;
+      width: 2px; background: var(--border);
+    }
     .tl-row {
+      position: relative;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 12px; border-radius: 8px;
+      padding: 12px 13px; border-radius: 8px;
       background: var(--surface); border: 1px solid var(--border);
     }
+    .tl-row::before {
+      content: ''; position: absolute;
+      left: -19px; top: 50%; transform: translateY(-50%);
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #fff; border: 2px solid var(--muted);
+      z-index: 1;
+    }
     .tl-row.highlight { background: var(--black); border: 1.5px solid var(--black); color: #fff; }
+    .tl-row.highlight::before {
+      background: var(--black); border: 2px solid var(--black);
+      box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.15);
+    }
     .tl-row.highlight .tl-title { color: #fff; }
     .tl-row.highlight .tl-date { color: #d4d4d8; }
     .tl-row.highlight .badge.solid { background: #fff; color: var(--black); border-color: #fff; }
