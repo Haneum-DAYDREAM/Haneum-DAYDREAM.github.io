@@ -242,126 +242,6 @@ img{display:block;max-width:100%}
 .soon.wide i{margin-left:auto}
 .hint{margin:12px 2px 0;font-size:11.5px;color:#8b9dab}
 
-/* event */
-.event-list{display:flex;flex-direction:column;gap:10px}
-.event{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);
-  border-radius:18px;padding:14px}
-.ev-ic{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#f2f8fd;display:grid;place-items:center;font-size:19px}
-.event b{display:block;font-size:13.5px;color:#41576b}
-.event p{margin:1px 0 0;font-size:11.5px;color:#8b9dab}
-.event i{font-style:normal;font-family:var(--f-mono);font-size:8px;letter-spacing:.12em;color:#fff;
-  background:#c9dcea;border-radius:20px;padding:4px 8px;white-space:nowrap}
-.event.open{width:100%;text-align:left;border-color:#d5e6f3;transition:transform .15s,box-shadow .2s,border-color .2s}
-.event.open:hover{border-color:#bfd9ec}
-.event.open:active{transform:scale(.985)}
-.event.open > div{flex:1;min-width:0}
-.event.open .ev-go{margin-left:auto;flex:0 0 auto}
-.event.open .ev-go{font-style:normal;font-family:var(--f-mono);font-size:8px;letter-spacing:.1em;color:#fff;
-  background:var(--blue);border-radius:20px;padding:5px 9px;white-space:nowrap;
-  display:inline-flex;align-items:center;gap:2px;box-shadow:0 6px 12px -8px rgba(42,81,130,.9)}
-.event.open .ev-go u{text-decoration:none;font-size:9px;margin-left:1px}
-.event.open .ev-cnt{margin-top:3px;font-family:var(--f-mono);font-size:8px;letter-spacing:.06em;color:#a9bccb}
-
-/* ============ BIRTHDAY MESSAGE BOARD ============ */
-.bdw{position:absolute;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}
-.bdw[hidden]{display:none}
-.bdw-veil{position:absolute;inset:0;background:rgba(16,32,44,.52);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
-  opacity:0;transition:opacity .24s}
-.bdw.on .bdw-veil{opacity:1}
-.bdw-sheet{position:relative;width:100%;max-width:440px;max-height:93%;display:flex;flex-direction:column;
-  padding:10px 10px calc(10px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg,#bb8d5e 0%,#a2764a 55%,#8d6440 100%);
-  border-radius:26px 26px 0 0;transform:translateY(26px);opacity:.6;
-  transition:transform .3s cubic-bezier(.2,.85,.25,1),opacity .24s;
-  box-shadow:0 -20px 50px -16px rgba(10,26,38,.7)}
-.bdw.on .bdw-sheet{transform:none;opacity:1}
-.bdw-chalk{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;border-radius:16px 16px 8px 8px;
-  overflow:hidden;
-  background:
-    radial-gradient(130% 90% at 12% 0%,rgba(255,255,255,.10),rgba(255,255,255,0) 58%),
-    radial-gradient(110% 80% at 96% 100%,rgba(190,235,255,.07),rgba(255,255,255,0) 62%),
-    linear-gradient(180deg,#33534c 0%,#27403a 62%,#203530 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 12px 30px rgba(0,0,0,.34),inset 0 -8px 22px rgba(0,0,0,.3)}
-.bdw-chalk::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background:repeating-linear-gradient(103deg,rgba(255,255,255,.028) 0 2px,rgba(255,255,255,0) 2px 7px)}
-.bdh{position:relative;display:flex;align-items:flex-start;gap:10px;padding:16px 16px 11px;
-  border-bottom:1px dashed rgba(214,238,246,.2)}
-.bdh-txt{flex:1;min-width:0}
-.bdh .lb{display:block;font-family:var(--f-mono);font-size:7px;letter-spacing:.24em;color:rgba(190,222,235,.66)}
-.bdh h2{margin:7px 0 0;font-family:var(--f-hand);font-weight:400;font-size:25px;line-height:1.1;color:#f6fcff;
-  text-shadow:0 1px 0 rgba(255,255,255,.22),0 0 20px rgba(170,220,255,.22)}
-.bdh h2 em{font-style:normal;display:block;font-size:17.5px;color:#f0dca7;margin-top:1px;
-  text-shadow:0 1px 0 rgba(255,255,255,.14)}
-.bdh .cnt{margin:6px 0 0;font-family:var(--f-mono);font-size:7.5px;letter-spacing:.12em;color:rgba(198,224,236,.62)}
-.bdx{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:rgba(255,255,255,.13);color:#eef9ff;
-  font-size:12px;display:grid;place-items:center;transition:background .2s}
-.bdx:active{background:rgba(255,255,255,.24)}
-.bdsc{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  padding:16px 16px 20px}
-.bdn{display:flex;flex-direction:column;gap:13px}
-.bdn-item{position:relative;width:100%;border-radius:3px;padding:12px 13px 10px;
-  box-shadow:0 12px 18px -14px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.5) inset;
-  transform:rotate(-.6deg)}
-.bdn-item:nth-child(3n+2){transform:rotate(.7deg)}
-.bdn-item:nth-child(3n+3){transform:rotate(-1.1deg)}
-.bdn-item::before{content:"";position:absolute;left:50%;top:-6px;width:36px;height:12px;
-  transform:translateX(-50%) rotate(-2.5deg);background:rgba(255,255,255,.5);
-  box-shadow:0 1px 2px rgba(0,0,0,.16)}
-.bdn-item p{margin:0;font-family:var(--f-pen),var(--f-body);font-size:15px;line-height:1.5;color:#4a4335;
-  word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap}
-.bdn-item .who{display:block;margin-top:9px;font-family:var(--f-mono);font-size:8px;letter-spacing:.1em;color:#8c8168}
-.bdn-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
-.bdn-del{flex:0 0 auto;font-family:var(--f-mono);font-size:8px;letter-spacing:.08em;color:#8c8168;
-  border:1px solid rgba(120,105,80,.28);border-radius:20px;padding:3px 8px;margin-bottom:6px;opacity:.62}
-.bdn-del:active{background:rgba(120,105,80,.12)}
-.bdn-pw{display:flex;align-items:center;gap:5px}
-.bdn-pw span{font-family:var(--f-mono);font-size:7px;letter-spacing:.16em;color:var(--blue-soft)}
-.bdn-pw input{width:58px;border:0;border-bottom:1px dashed #cbdfee;background:transparent;
-  font-family:var(--f-mono);font-size:11px;color:var(--blue-deep);padding:2px 2px;letter-spacing:.2em;text-align:center}
-.bdn-pw input:focus{outline:none;border-bottom-color:var(--blue)}
-/* 삭제 비밀번호 시트 */
-.bdm{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:22px}
-.bdm[hidden]{display:none}
-.bdm-veil{position:absolute;inset:0;background:rgba(8,18,26,.58)}
-.bdm-box{position:relative;width:100%;max-width:286px;background:var(--paper);border-radius:18px;padding:20px 18px 16px;
-  text-align:center;box-shadow:0 24px 44px -18px rgba(0,0,0,.75)}
-.bdm-box b{display:block;font-family:var(--f-title);font-size:17px;color:var(--blue-deep);font-weight:400}
-.bdm-box p{margin:7px 0 12px;font-size:11.5px;line-height:1.6;color:#7d8b99}
-.bdm-box input{width:130px;border:1px solid #dfeaf3;border-radius:12px;background:#fff;padding:10px;
-  font-family:var(--f-mono);font-size:16px;letter-spacing:.4em;text-align:center;color:var(--blue-deep)}
-.bdm-box input:focus{outline:none;border-color:var(--blue-soft);box-shadow:0 0 0 3px rgba(126,168,207,.18)}
-.bdm-btns{display:flex;gap:8px;margin-top:14px}
-.bdm-btns button{flex:1;height:40px;border-radius:12px;font-size:12.5px;font-weight:700}
-#bdmCancel{background:#eef4f9;color:#5b768d}
-#bdmOk{background:var(--blue);color:#fff;box-shadow:0 8px 16px -10px rgba(42,81,130,.9)}
-.bdn-item.new{animation:noteIn .42s cubic-bezier(.2,.85,.3,1) both}
-@keyframes noteIn{from{opacity:0;transform:translateY(10px) rotate(-3.2deg) scale(.96)}
-  to{opacity:1;transform:translateY(0) rotate(-1.1deg) scale(1)}}
-.bdn-none{margin:6px 0 0;padding:18px 14px;border:1px dashed rgba(214,238,246,.3);border-radius:10px;
-  text-align:center;font-family:var(--f-pen),var(--f-body);font-size:14px;color:rgba(220,240,248,.75)}
-.bdw-form{flex:0 0 auto;margin-top:10px;padding:12px 13px;border-radius:14px;background:var(--paper);
-  box-shadow:0 10px 22px -16px rgba(0,0,0,.6)}
-.bdf-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
-.bdf-nick{display:flex;align-items:center;gap:7px;min-width:0}
-.bdf-nick span{font-family:var(--f-mono);font-size:7px;letter-spacing:.18em;color:var(--blue-soft)}
-.bdf-nick input{width:96px;max-width:44vw;border:0;border-bottom:1px dashed #cbdfee;background:transparent;
-  font-family:var(--f-body);font-size:12px;color:var(--blue-deep);padding:3px 2px}
-.bdf-nick input:focus{outline:none;border-bottom-color:var(--blue)}
-.bdf-cnt{font-family:var(--f-mono);font-size:8px;letter-spacing:.08em;color:#aec0cd;white-space:nowrap}
-.bdf-cnt b{font-weight:400;color:var(--blue-soft)}
-.bdf-write{display:flex;align-items:flex-end;gap:8px}
-.bdf-write textarea{flex:1;min-width:0;height:58px;resize:none;border:1px solid #dfeaf3;border-radius:12px;
-  background:#fff;padding:9px 11px;font-family:var(--f-body);font-size:12.5px;line-height:1.5;
-  color:var(--ink);-webkit-appearance:none}
-.bdf-write textarea::placeholder{color:#b3c4d1}
-.bdf-write textarea:focus{outline:none;border-color:var(--blue-soft);box-shadow:0 0 0 3px rgba(126,168,207,.16)}
-.bdf-write button{flex:0 0 auto;height:58px;padding:0 15px;border-radius:12px;background:var(--blue);color:#fff;
-  font-size:12.5px;font-weight:700;letter-spacing:-.01em;box-shadow:0 8px 16px -10px rgba(42,81,130,.9);
-  transition:transform .15s,background .2s}
-.bdf-write button:active{transform:scale(.97);background:var(--blue-deep)}
-body.bd-open #page-home{overflow:hidden}
-body.bd-open .toast{bottom:calc(178px + env(safe-area-inset-bottom))}
-
 /* game cta */
 .game-cta{position:relative;margin:28px 20px 6px;border-radius:26px;overflow:hidden;padding:26px 22px 22px;
   background:linear-gradient(165deg,#7fb8e2,#a6d2ef 46%,#cfe9fa);text-align:center;
@@ -603,23 +483,6 @@ body.in-game #page-home{display:none}
 /* ---- special gift label ---- */
 #page-home .gift-card .gr-sub{font-family:var(--f-mono);font-size:9px;letter-spacing:.04em;color:#6e5200;margin-left:4px;font-weight:700}
 
-/* ---- 메시지 보드 시트: 카페셉트 파스텔 톤 ---- */
-.bdw-sheet{background:linear-gradient(180deg,#e8f5fe 0%,#d6ecfb 55%,#c6e3f7 100%);
-  box-shadow:0 -20px 50px -16px rgba(60,110,150,.5)}
-.bdw-chalk{background:
-    radial-gradient(130% 90% at 12% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 58%),
-    linear-gradient(180deg,#ffffff 0%,#f4fbff 62%,#eaf6ff 100%);
-  box-shadow:inset 0 0 0 1px rgba(190,220,240,.9),inset 0 10px 26px rgba(150,190,220,.18)}
-.bdw-chalk::before{opacity:.35;background:repeating-linear-gradient(103deg,rgba(150,195,230,.10) 0 2px,rgba(255,255,255,0) 2px 7px)}
-.bdh{border-bottom:1px dashed rgba(160,200,230,.5)}
-.bdh .lb{color:#a9c8e0}
-.bdh h2{color:#5d8db4;text-shadow:0 1px 0 #fff}
-.bdh h2 em{color:#e79ab8;text-shadow:0 1px 0 #fff}
-.bdh .cnt{color:#a9c2d6}
-.bdx{background:rgba(150,195,230,.22);color:#5d8db4}
-.bdx:active{background:rgba(150,195,230,.36)}
-.bdn-none{color:#9fbdd4;border-color:rgba(160,200,230,.55)}
-
 
 /* =========================================================
    CAFE SEPT THEME (2026-12-11) — 홈 화면 전용
@@ -758,17 +621,6 @@ body.in-game #page-home{display:none}
 #page-home .notice li::before{content:"·";position:absolute;left:2px;color:#dca91a;font-weight:700}
 #page-home .notice li b{font-weight:400;color:var(--sx-ink)}
 
-/* message board card */
-#page-home .event{background:var(--sx-card);border:1px solid var(--sx-line);border-radius:16px;
-  padding:14px;box-shadow:0 14px 26px -24px rgba(34,84,128,.85)}
-#page-home .ev-ic{background:#fff6cc;border-radius:12px}
-#page-home .event b{font-weight:400;color:var(--sx-ink);font-size:13px}
-#page-home .event p{color:var(--sx-mid);font-size:11px}
-#page-home .event.open{border-color:#efd88c;background:linear-gradient(180deg,#fffdf5,#fffbe9)}
-#page-home .event.open .ev-go{background:linear-gradient(180deg,var(--sx-y-soft),var(--sx-y));color:var(--sx-y-ink);
-  font-family:var(--f-body);font-size:10px;font-weight:700;letter-spacing:.02em;padding:6px 11px;
-  box-shadow:0 6px 12px -8px rgba(170,128,20,.9)}
-#page-home .event.open .ev-cnt{color:var(--sx-meta);font-size:7.5px}
 
 /* mini game */
 #page-home .game-cta{margin:46px 20px 8px;border-radius:20px;padding:24px 20px 21px;
@@ -805,32 +657,6 @@ body.in-game #page-home{display:none}
 .tabbar button{color:var(--sx-meta,#4e718c)}
 .tabbar button.on{color:var(--sx-ink,#143350)}
 .tabbar button.on svg{stroke:var(--sx-ink,#143350)}
-
-/* ---- 메시지 보드 시트: 가독성 + 여유 있는 줄 간격 ---- */
-.bdw-sheet{background:linear-gradient(180deg,#eaf6fe 0%,#d9edfb 55%,#cbe6f9 100%);
-  box-shadow:0 -20px 50px -16px rgba(40,90,130,.5)}
-.bdw-chalk{background:
-    radial-gradient(130% 90% at 12% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 58%),
-    linear-gradient(180deg,#ffffff 0%,#f7fcff 62%,#eef8ff 100%);
-  box-shadow:inset 0 0 0 1px rgba(172,206,232,.95),inset 0 10px 26px rgba(150,190,220,.16)}
-.bdw-chalk::before{opacity:.3;background:repeating-linear-gradient(103deg,rgba(150,195,230,.10) 0 2px,rgba(255,255,255,0) 2px 7px)}
-.bdh{border-bottom:1px dashed rgba(150,192,225,.55);padding:19px 16px 15px}
-.bdh .lb{font-family:var(--f-mono);font-size:7.5px;letter-spacing:.22em;color:var(--sx-meta,#4e718c)}
-.bdh h2{margin:9px 0 0;font-family:var(--f-body);font-size:22px;line-height:1.42;color:var(--sx-ink,#143350);
-  letter-spacing:-.005em;text-shadow:none}
-.bdh h2 em{display:block;margin-top:9px;font-family:var(--f-body);font-style:normal;font-size:13px;line-height:1.55;
-  color:var(--sx-mid,#3d6182);letter-spacing:.01em;text-shadow:none}
-.bdh .cnt{display:inline-block;margin:11px 0 0;font-family:var(--f-body);font-size:10px;font-weight:700;letter-spacing:.02em;
-  color:var(--sx-y-ink,#3d3210);background:#fff6cc;border:1px solid #f0d97e;border-radius:20px;padding:3px 10px}
-.bdx{background:#eef7ff;color:var(--sx-ink,#143350);box-shadow:inset 0 0 0 1px #cfe4f4}
-.bdx:active{background:#dcecfb}
-.bdn-none,.bdn-item p,.bdn-item .who,.bdn-del,.bdn-pw span,.bdn-pw input,.bdm-box,.bdm-box b,.bdm-box input,.bdm-box p,.bdf-nick span,.bdf-nick input,.bdf-cnt,.bdf-write textarea,.bdf-btn{font-family:'Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif!important;font-weight:500}
-.bdn-none{color:var(--sx-mid,#3d6182);border-color:rgba(150,192,225,.6);font-size:13px;line-height:1.65}
-.bdn-item p{color:#3a352c;font-size:13.5px;line-height:1.6}
-.bdn-item .who{color:#6b604a;font-size:11.5px}
-.bdn-pw span,.bdf-nick span,.bdf-cnt{color:var(--sx-meta,#4e718c)}
-.bdf-write textarea::placeholder{color:#93a9bb}
-.bdm-box p{color:var(--sx-mid,#3d6182)}
 
 
 #page-home > *:not(.sky-deco){position:relative;z-index:1}
@@ -870,7 +696,6 @@ body.in-game #page-home{display:none}
 /* 만화 컷 패널 카드 공통 */
 #page-home .card,
 #page-home .gift-card,
-#page-home .event.open,
 #page-home .notice{
   position:relative;
   border:4px solid #fff;
@@ -988,16 +813,8 @@ body.in-game #page-home{display:none}
 }
 #page-home .hash span i{color:#f0b932;font-weight:400;margin-right:2px}
 
-/* 포토부스 & 메시지 보드 & 유의사항 */
+/* 포토부스 & 유의사항 */
 #page-home .booth p{font-family:var(--f-comic);font-size:14.5px;color:#264c70}
-#page-home .event.open{
-  background:radial-gradient(rgba(244,208,92,.2) 1.1px,transparent 1.1px),linear-gradient(180deg,#fffef6,#fff8de);
-  background-size:12px 12px,auto;
-  box-shadow:0 0 0 1.5px #ebd37a,0 8px 0 rgba(232,200,96,.38);
-}
-#page-home .event b{font-family:var(--f-comic);font-weight:400;font-size:16.5px;color:#20496e}
-#page-home .event p{font-family:var(--f-comic);font-size:13px;color:#4f799e}
-#page-home .event.open .ev-go{font-family:var(--f-comic);font-weight:400;font-size:12.5px;padding:7px 13px}
 #page-home .notice{padding:16px 18px}
 #page-home .notice li{font-family:var(--f-comic);font-size:13.5px;line-height:1.75;color:#264c70}
 #page-home .notice li b{font-family:var(--f-comic);font-weight:400;color:#3c7fb8}
@@ -1091,7 +908,6 @@ body.in-game #page-home{display:none}
 
 #page-home .card,
 #page-home .gift-card,
-#page-home .event.open,
 #page-home .notice{
   border:1.5px solid rgba(255,255,255,.92)!important;
   background:radial-gradient(rgba(164,210,242,.15) 1px,transparent 1px),rgba(255,255,255,.84)!important;
@@ -1099,8 +915,7 @@ body.in-game #page-home{display:none}
   box-shadow:0 0 22px 2px rgba(154,206,242,.36),0 10px 26px -14px rgba(72,134,186,.26)!important;
   backdrop-filter:blur(6px);
 }
-#page-home .gift-card.hi,
-#page-home .event.open{
+#page-home .gift-card.hi{
   background:radial-gradient(rgba(244,208,92,.14) 1px,transparent 1px),rgba(255,252,238,.88)!important;
   box-shadow:0 0 22px 2px rgba(235,204,110,.32),0 10px 26px -14px rgba(150,120,20,.2)!important;
 }
@@ -1147,9 +962,6 @@ body.in-game #page-home{display:none}
   box-shadow:0 0 14px rgba(154,206,242,.32)!important;
 }
 #page-home .booth p{font-size:12.5px!important}
-#page-home .event b{font-size:14px!important}
-#page-home .event p{font-size:11.5px!important}
-#page-home .event.open .ev-go{font-size:11.5px!important;padding:6px 11px!important}
 #page-home .notice li{font-size:12px!important;line-height:1.7!important}
 #page-home .game-cta{
   border:2px solid rgba(255,255,255,.92)!important;
@@ -1323,19 +1135,6 @@ body.in-game #page-home{display:none}
       </div>
     </section>
 
-    <section id="event" class="sec">
-      <div class="sec-head"><span class="sec-en">Special Event</span><h2>생일 메시지 보드</h2></div>
-      <button class="event open" id="btnBoard" type="button">
-        <span class="ev-ic">💌</span>
-        <div>
-          <b>한음 선배에게 한마디</b>
-          <p>생일 축하 쪽지를 남겨 주세요</p>
-          <span class="ev-cnt" id="bdTeaser">쪽지 0장</span>
-        </div>
-        <em class="ev-go">쪽지 남기기 <u>→</u></em>
-      </button>
-    </section>
-
     <section class="game-cta">
       <img class="cta-logo" src="assets/game_title_logo.png" alt="선배에게 떨릴 수는 없는 거잖아!">
       <div class="cta-dlg">
@@ -1456,53 +1255,6 @@ body.in-game #page-home{display:none}
       <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg>게임
     </button>
   </nav>
-
-  <!-- ================= BIRTHDAY MESSAGE BOARD ================= -->
-  <div class="bdw" id="bdw" hidden>
-    <div class="bdw-veil" data-bd-close></div>
-    <section class="bdw-sheet" id="bdwSheet" role="dialog" aria-modal="true" aria-labelledby="bdwTitle">
-      <div class="bdw-chalk">
-        <header class="bdh">
-          <div class="bdh-txt">
-            <span class="lb">BIRTHDAY MESSAGE BOARD</span>
-            <h2 id="bdwTitle">한음 선배에게<em>생일 축하 메시지 남기기</em></h2>
-            <p class="cnt" id="bdwCnt">쪽지 0장</p>
-          </div>
-          <button class="bdx" type="button" id="bdwClose" aria-label="보드 닫기">✕</button>
-        </header>
-        <div class="bdsc" id="bdwScroll">
-          <div class="bdn" id="bdwNotes"></div>
-        </div>
-      </div>
-      <form class="bdw-form" id="bdwForm" autocomplete="off">
-        <div class="bdf-row">
-          <label class="bdf-nick"><span>FROM</span>
-            <input id="bdwName" type="text" maxlength="10" value="" placeholder="닉네임">
-          </label>
-          <label class="bdn-pw"><span>PW</span>
-            <input id="bdwPw" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="4자리">
-          </label>
-          <span class="bdf-cnt"><b id="bdwLen">0</b>/80</span>
-        </div>
-        <div class="bdf-write">
-          <textarea id="bdwText" maxlength="80" rows="2" placeholder="한음 선배에게 남기는 생일 축하 한마디"></textarea>
-          <button type="submit" id="bdwSend">남기기</button>
-        </div>
-      </form>
-      <div class="bdm" id="bdmDel" hidden>
-        <div class="bdm-veil" data-bdm-close></div>
-        <div class="bdm-box" role="dialog" aria-modal="true" aria-labelledby="bdmTitle">
-          <b id="bdmTitle">쪽지 삭제</b>
-          <p id="bdmMsg">비밀번호 4자리</p>
-          <input id="bdmPw" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="••••">
-          <div class="bdm-btns">
-            <button type="button" id="bdmCancel">취소</button>
-            <button type="button" id="bdmOk">삭제</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
 
   <div class="toast" id="toast"></div>
 </div>
@@ -2599,265 +2351,6 @@ body.in-game #page-home{display:none}
       if(!elStage.hidden && elEnd.hidden){ e.preventDefault(); advance(); }
     }
   });
-
-  /* =========================================================
-     BIRTHDAY MESSAGE BOARD
-     ========================================================= */
-  (function(){
-    const KEY = 'hbday_msg_board_v2';
-    const MAX = 80;
-    const COLORS = ['#fff2b2','#d8edff','#ffe0ea','#e4f6d9','#ece2ff','#ffefd3'];
-
-    const wrap   = document.getElementById('bdw');
-    const notesEl= document.getElementById('bdwNotes');
-    const scrollEl=document.getElementById('bdwScroll');
-    const cntEl  = document.getElementById('bdwCnt');
-    const teaser = document.getElementById('bdTeaser');
-    const form   = document.getElementById('bdwForm');
-    const nameEl = document.getElementById('bdwName');
-    const textEl = document.getElementById('bdwText');
-    const pwEl   = document.getElementById('bdwPw');
-    const lenEl  = document.getElementById('bdwLen');
-    const openBtn= document.getElementById('btnBoard');
-    const sendBtn= document.getElementById('bdwSend');
-    const delWrap= document.getElementById('bdmDel');
-    const delPw  = document.getElementById('bdmPw');
-    const delMsg = document.getElementById('bdmMsg');
-    const delOk  = document.getElementById('bdmOk');
-    const delCancel = document.getElementById('bdmCancel');
-
-    let state = null;
-    let lastFocus = null;
-    let delId = null;
-
-    /* 4자리 비밀번호를 그대로 저장하지 않고 짧은 해시로 */
-    function hash(str){
-      let h = 5381;
-      for(let i=0;i<str.length;i++){ h = ((h * 33) ^ str.charCodeAt(i)) >>> 0; }
-      return 'h' + h.toString(36);
-    }
-    function isPw(v){ return /^[0-9]{4}$/.test(v); }
-
-    function read(){
-      try{
-        const raw = localStorage.getItem(KEY);
-        if(!raw) return null;
-        const o = JSON.parse(raw);
-        if(!o || !Array.isArray(o.notes)) return null;
-        const notes = o.notes
-          .filter(n => n && typeof n.text === 'string' && n.text.trim())
-          .slice(-200)
-          .map((n,i) => ({
-            id: typeof n.id === 'string' ? n.id : 'n' + i,
-            name: (typeof n.name === 'string' && n.name.trim()) ? n.name.trim().slice(0,10) : '후배',
-            text: n.text.trim().slice(0, MAX),
-            at: Number.isFinite(n.at) ? n.at : Date.now(),
-            pw: (typeof n.pw === 'string') ? n.pw : ''
-          }));
-        return {name: (typeof o.name === 'string' && o.name.trim()) ? o.name.trim().slice(0,10) : '', notes};
-      }catch(e){ return null; }
-    }
-    function write(){
-      try{ localStorage.setItem(KEY, JSON.stringify({v:2, name:state.name, notes:state.notes})); }
-      catch(e){ /* 저장이 막혀도 이번 화면에서는 유지 */ }
-    }
-    function ensure(){
-      if(state) return;
-      state = read() || {name:'', notes: []};
-    }
-    function fmt(at){
-      const d = new Date(at);
-      return (d.getMonth() + 1) + '.' + String(d.getDate()).padStart(2,'0');
-    }
-    function render(popLast){
-      notesEl.innerHTML = '';
-      if(!state.notes.length){
-        const p = document.createElement('p');
-        p.className = 'bdn-none';
-        p.innerHTML = '아직 붙은 쪽지가 없어요.<br>한음 선배에게 첫 번째 생일 축하<br>메시지를 남겨 주세요 ♡';
-        notesEl.appendChild(p);
-      }
-      state.notes.forEach((n, i) => {
-        const card = document.createElement('article');
-        card.className = 'bdn-item' + (popLast && i === state.notes.length - 1 ? ' new' : '');
-        card.style.background = COLORS[i % COLORS.length];
-        const p = document.createElement('p');
-        p.textContent = n.text;
-        const foot = document.createElement('div');
-        foot.className = 'bdn-foot';
-        const m = document.createElement('span');
-        m.className = 'who';
-        m.textContent = (n.name || '후배') + ' · ' + fmt(n.at);
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'bdn-del';
-        del.textContent = '삭제';
-        del.setAttribute('data-del', n.id);
-        del.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          askDelete(n.id);
-        });
-        foot.appendChild(m);
-        foot.appendChild(del);
-        card.appendChild(p);
-        card.appendChild(foot);
-        notesEl.appendChild(card);
-      });
-      const label = '쪽지 ' + state.notes.length + '장';
-      cntEl.textContent = label;
-      if(teaser) teaser.textContent = label;
-    }
-    function updLen(){
-      lenEl.textContent = Array.from(textEl.value).length;
-    }
-
-    /* ---- 삭제 비밀번호 시트 (prompt 대신 페이지 안 UI) ---- */
-    function askDelete(id){
-      delId = id;
-      if(typeof toastEl !== 'undefined' && toastEl) toastEl.classList.remove('on');   /* 안내 문구가 가리지 않게 */
-      delPw.value = '';
-      delMsg.textContent = '비밀번호 4자리';
-      delWrap.hidden = false;
-      setTimeout(()=>delPw.focus(), 40);
-    }
-    function closeDelete(){
-      delWrap.hidden = true;
-      delId = null;
-      delPw.value = '';
-    }
-    function submitDelete(){
-      if(!delId) return;
-      const v = (delPw.value || '').trim();
-      const idx = state.notes.findIndex(n => n.id === delId);
-      if(idx < 0){ closeDelete(); render(false); return; }
-      const n = state.notes[idx];
-      if(!isPw(v)){ delMsg.textContent = '숫자 4자리'; delPw.focus(); return; }
-      /* 작성자가 정한 비밀번호로만 삭제 (관리자 마스터 비밀번호 없음) */
-      if(!n.pw){ delMsg.textContent = '지울 수 없는 쪽지예요'; return; }
-      if(hash(v) !== n.pw){ delMsg.textContent = '비밀번호가 달라요'; delPw.value = ''; delPw.focus(); return; }
-      const delTargetId = n.id;
-      state.notes.splice(idx, 1);
-      write();
-      closeDelete();
-      render(false);
-      toast('쪽지를 지웠어요');
-      if(String(delTargetId).startsWith('bcn_')){
-        fetch(SB_URL + '/rest/v1/winter_snow_creations?id=eq.' + encodeURIComponent(delTargetId), {
-          method: 'DELETE',
-          headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
-        }).catch(()=>{});
-      }
-    }
-
-    async function syncNotesRemote(pop){
-      try{
-        ensure();
-        const r = await fetch(SB_URL + '/rest/v1/winter_snow_creations?kind=eq.bday_cafe_note&select=id,nickname,species,owner_id,created_at&order=created_at.asc&limit=500', {
-          headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }, cache: 'no-store'
-        });
-        const rows = await r.json();
-        if(!Array.isArray(rows)) return;
-        const remoteNotes = rows.filter(x => x && x.species).map(x => ({
-          id: x.id,
-          name: (x.nickname || '후배').slice(0,10),
-          text: String(x.species).slice(0, MAX),
-          at: x.created_at ? Date.parse(x.created_at) : Date.now(),
-          pw: x.owner_id || ''
-        }));
-        const remoteIds = new Set(remoteNotes.map(n => n.id));
-        const localOnly = (state.notes || []).filter(n => !String(n.id).startsWith('bcn_') && !remoteIds.has(n.id));
-        for(const ln of localOnly){
-          const nid = 'bcn_' + (ln.at || Date.now()).toString(36) + '_' + Math.random().toString(36).slice(2,7);
-          ln.id = nid;
-          remoteNotes.push(ln);
-          fetch(SB_URL + '/rest/v1/winter_snow_creations', {
-            method: 'POST',
-            headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ id: nid, kind: 'bday_cafe_note', x: 0, z: 0, rot: 0, scarf: 0, nickname: ln.name || '후배', species: ln.text, owner_id: ln.pw || '' })
-          }).catch(()=>{});
-        }
-        state.notes = remoteNotes;
-        write();
-        render(!!pop);
-      }catch(e){}
-    }
-
-    function open(){
-      ensure();
-      nameEl.value = state.name;
-      render(false);
-      syncNotesRemote(false);
-      updLen();
-      lastFocus = document.activeElement;
-      wrap.hidden = false;
-      requestAnimationFrame(() => wrap.classList.add('on'));
-      document.body.classList.add('bd-open');
-      scrollEl.scrollTop = 0;
-    }
-    function close(){
-      if(wrap.hidden) return;
-      closeDelete();
-      wrap.classList.remove('on');
-      document.body.classList.remove('bd-open');
-      setTimeout(() => { wrap.hidden = true; }, 260);
-      if(lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({preventScroll:true});
-    }
-
-    openBtn.addEventListener('click', open);
-    document.querySelectorAll('[data-bd-close]').forEach(el => el.addEventListener('click', close));
-    document.getElementById('bdwClose').addEventListener('click', close);
-
-    textEl.addEventListener('input', updLen);
-    pwEl.addEventListener('input', () => { pwEl.value = pwEl.value.replace(/[^0-9]/g,'').slice(0,4); });
-    delPw.addEventListener('input', () => { delPw.value = delPw.value.replace(/[^0-9]/g,'').slice(0,4); });
-    delPw.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); submitDelete(); } });
-    delOk.addEventListener('click', submitDelete);
-    delCancel.addEventListener('click', closeDelete);
-    document.querySelectorAll('[data-bdm-close]').forEach(el => el.addEventListener('click', closeDelete));
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      ensure();
-      const name = (nameEl.value || '').trim().slice(0,10) || '후배';
-      const text = (textEl.value || '').replace(/\s+$/,'').trim();
-      const pw = (pwEl.value || '').trim();
-      if(!text){ toast('선배에게 남길 한마디를 적어 주세요'); textEl.focus(); return; }
-      if(!isPw(pw)){ toast('숫자 4자리만 넣어 주세요'); pwEl.focus(); return; }
-      state.name = name;
-      const nid = 'bcn_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7);
-      const item = {id: nid, name, text: text.slice(0, MAX), at: Date.now(), pw: hash(pw)};
-      state.notes.push(item);
-      write();
-      textEl.value = '';
-      pwEl.value = '';
-      updLen();
-      sendBtn.blur();
-      render(true);
-      toast('쪽지를 붙였어요');
-      fetch(SB_URL + '/rest/v1/winter_snow_creations', {
-        method: 'POST',
-        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: nid, kind: 'bday_cafe_note', x: 0, z: 0, rot: 0, scarf: 0, nickname: name, species: item.text, owner_id: item.pw })
-      }).catch(()=>{});
-      const last = notesEl.lastElementChild;
-      if(last) setTimeout(() => last.scrollIntoView({block:'nearest', behavior:'smooth'}), 80);
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if(e.key !== 'Escape' || wrap.hidden) return;
-      if(!delWrap.hidden){ closeDelete(); return; }
-      close();
-    });
-
-    /* 카드에 쪽지 수 표시 + 서버 동기화 */
-    try{
-      const saved = read();
-      const n = saved ? saved.notes.length : 0;
-      if(teaser) teaser.textContent = '쪽지 ' + n + '장';
-      if(cntEl) cntEl.textContent = '쪽지 ' + n + '장';
-    }catch(e){}
-    syncNotesRemote(false);
-  })();
 
   /* init */
   renderLove();
